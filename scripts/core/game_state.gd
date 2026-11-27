@@ -60,6 +60,7 @@ var inventory_service: Node
 var crafting_service: Node
 var build_service: Node
 var save_service: Node
+var sfx: Node
 
 var _autosave_accumulator: float = 0.0
 var _building_seq: int = 1
@@ -73,6 +74,8 @@ func _ready() -> void:
 	add_child(inventory_service)
 	add_child(build_service)
 	add_child(save_service)
+	sfx = load("res://scripts/core/sfx.gd").new()
+	add_child(sfx)
 
 
 func reset_for_new_game() -> void:
@@ -220,6 +223,7 @@ func _enter_dead() -> void:
 	if mode == Mode.DEAD:
 		return
 	set_mode(Mode.DEAD)
+	sfx.play("fail")
 	died.emit()
 
 
@@ -253,6 +257,7 @@ func harvest(node_id: String) -> bool:
 	inventory_changed.emit()
 	nodes_changed.emit(node_id)
 	quest_changed.emit()
+	sfx.play("harvest")
 	notify_transaction("harvest")
 	return true
 
@@ -280,6 +285,7 @@ func consume_food(item_id: String) -> bool:
 	thirst = minf(max_t, thirst + float(def.effect_thirst))
 	inventory_changed.emit()
 	stats_changed.emit()
+	sfx.play("craft")
 	message.emit(def.name + " +" + str(def.effect_hunger) + "饱食" + (" +" + str(def.effect_thirst) + "饮水" if def.effect_thirst > 0 else ""), "success")
 	notify_transaction("consume")
 	return true
@@ -291,6 +297,7 @@ func drink_full() -> void:
 	thirst = max_t
 	stats_changed.emit()
 	message.emit("饮水已补满", "success")
+	sfx.play("drink")
 	notify_transaction("drink")
 
 
@@ -303,6 +310,7 @@ func ignite(building_id: String) -> bool:
 			buildings_changed.emit()
 			quest_changed.emit()
 			message.emit("篝火已点燃", "success")
+			sfx.play("success")
 			notify_transaction("ignite")
 			return true
 	return false
@@ -322,6 +330,7 @@ func sleep_to_next_day() -> bool:
 	stats_changed.emit()
 	clock_changed.emit()
 	quest_changed.emit()
+	sfx.play("success")
 	save_service.persist_ever_completed()
 	save_service.save_main(false)
 	notify_transaction("sleep")

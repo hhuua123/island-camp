@@ -193,6 +193,7 @@ func place(kind_id: String, origin: Vector2i) -> bool:
 	rt.lit = def.lit_initially
 	State.register_building(rt)
 	State.message.emit("已建造：" + def.name, "success")
+	State.sfx.play("build")
 	State.notify_transaction("place")
 	return true
 
@@ -214,5 +215,6 @@ func dismantle(instance_id: String) -> bool:
 	State.inventory_service.grant(refund)
 	State.remove_building(instance_id)
 	State.message.emit("已拆除并返还材料：" + def.name, "success")
+	State.sfx.play("success")
 	State.notify_transaction("dismantle")
 	return true

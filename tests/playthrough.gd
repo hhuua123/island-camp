@@ -325,6 +325,28 @@ func fire_id_near() -> String:
 	return ""
 
 
+func _dump_bodies_near(root: Node, center: Vector2, radius: float) -> void:
+	var found: Array = []
+	_collect_bodies(root, center, radius, found)
+	print("DIAG bodies_near(%s r=%d) count=%d" % [str(center), int(radius), found.size()])
+	for entry: Dictionary in found:
+		print("DIAG body ", entry["info"])
+
+
+func _collect_bodies(node: Node, center: Vector2, radius: float, out: Array) -> void:
+	if node is CollisionObject2D:
+		var obj := node as CollisionObject2D
+		var pos: Vector2 = obj.global_position
+		if pos.distance_to(center) <= radius:
+			var shape_info := ""
+			for c: Node in obj.get_children():
+				if c is CollisionShape2D and (c as CollisionShape2D).shape != null:
+					shape_info += " shape=" + str((c as CollisionShape2D).shape)
+			out.append({"info": "%s pos=%s cell=%s%s" % [obj.name, str(pos), str(Data.world_to_cell(pos)), shape_info)]})
+	for c: Node in node.get_children():
+		_collect_bodies(c, center, radius, out)
+
+
 func _run() -> void:
 	if shot_only_1080:
 		await _run_1080_shots()
@@ -368,6 +390,10 @@ func _run() -> void:
 	Input.action_release("move_right")
 	await _wait(10)
 	var straight: float = State.player_position.distance_to(p0)
+	# 诊断：冻结点附近的物理体清单
+	if straight < 400.0:
+		var scene_root: Node = State.world
+		_dump_bodies_near(scene_root, State.player_position, 400.0)
 	var p1 := State.player_position
 	Input.action_press("move_right")
 	Input.action_press("move_down")

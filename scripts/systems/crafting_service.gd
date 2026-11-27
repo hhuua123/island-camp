@@ -45,5 +45,6 @@ func craft(recipe_id: String) -> bool:
 	State.inventory_changed.emit()
 	State.quest_changed.emit()
 	State.message.emit("制作完成：" + recipe.name, "success")
+	State.sfx.play("craft")
 	State.notify_transaction("craft")
 	return true

@@ -365,7 +365,7 @@ func _make_centered_panel(title_text: String, panel_size: Vector2) -> PanelConta
 # ================= 模态卡（暂停/交互/确认/死亡/通关/睡眠） =================
 
 func _build_modal_cards() -> void:
-	pause_card = _make_centered_panel("暂停", Vector2(360, 240))
+	pause_card = _make_centered_panel("暂停", Vector2(360, 300))
 	var pv: VBoxContainer = pause_card.get_node("Body")
 	var resume := UIKit.mk_button("继续游戏", Vector2(0, 0), 19)
 	resume.pressed.connect(func() -> void: _close_panel())
@@ -376,6 +376,22 @@ func _build_modal_cards() -> void:
 	pv.add_child(resume)
 	pv.add_child(restart)
 	pv.add_child(title_btn)
+	# 音量可调（规格：默认适中）
+	var vol_row := HBoxContainer.new()
+	vol_row.add_theme_constant_override("separation", 8)
+	var vol_label := UIKit.mk_label("音量", 17)
+	vol_label.custom_minimum_size = Vector2(44, 0)
+	vol_row.add_child(vol_label)
+	var vol_slider := HSlider.new()
+	vol_slider.min_value = 0.0
+	vol_slider.max_value = 1.0
+	vol_slider.step = 0.05
+	vol_slider.value = State.sfx.call("get_volume")
+	vol_slider.custom_minimum_size = Vector2(180, 24)
+	vol_slider.focus_mode = Control.FOCUS_NONE
+	vol_slider.value_changed.connect(func(v: float) -> void: State.sfx.call("set_volume", v))
+	vol_row.add_child(vol_slider)
+	pv.add_child(vol_row)
 
 	interaction_card = _make_centered_panel("交互", Vector2(420, 0))
 	interaction_body = interaction_card.get_node("Body")
@@ -554,6 +570,8 @@ func _refresh_build_select() -> void:
 
 
 func _on_message(text: String, kind: String) -> void:
+	if kind == "warn" or kind == "error":
+		State.sfx.play("fail")
 	_show_toast(text)
 
 

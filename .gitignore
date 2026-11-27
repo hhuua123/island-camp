@@ -4,3 +4,5 @@
 .DS_Store
 # 临时与产物
 *.tmp
+# 大体积字体不入库：来源与获取方式见 assets/fonts/FETCH_INSTRUCTIONS.md
+assets/fonts/*.otf
