@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "grid_size_px": 64,
+  "buildings": [
+    {
+      "id": "campfire",
+      "name": "篝火",
+      "asset_id": "building_campfire",
+      "cost": {
+        "wood": 6,
+        "stone": 4
+      },
+      "footprint": [
+        2,
+        2
+      ],
+      "max_count": 1,
+      "requires": [
+        "has_axe"
+      ],
+      "rotation_allowed": false,
+      "lit_initially": false,
+      "ignite_cost": {},
+      "fuel_timer": null,
+      "dismantle_refund_ratio": 1.0
+    },
+    {
+      "id": "hut",
+      "name": "简易木屋",
+      "asset_id": "building_hut",
+      "cost": {
+        "wood": 20,
+        "stone": 8,
+        "rope": 4
+      },
+      "footprint": [
+        3,
+        3
+      ],
+      "max_count": 1,
+      "requires": [
+        "has_axe",
+        "campfire_exists"
+      ],
+      "rotation_allowed": false,
+      "requires_campfire_within_cells": 6,
+      "interior_scene": false,
+      "dismantle_refund_ratio": 1.0
+    }
+  ]
+}

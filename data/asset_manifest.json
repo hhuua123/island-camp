@@ -1,0 +1,516 @@
+{
+  "schema_version": 1,
+  "asset_count": 21,
+  "note": "当前交接包只有概念参考图；以下21张是待生产的游戏资产，不是已交付素材。",
+  "assets": [
+    {
+      "asset_id": "hero_down",
+      "category": "characters",
+      "path": "assets/characters/hero_down.png",
+      "required_for_visual_demo": true,
+      "status": "planned_not_generated",
+      "source_canvas_px": [
+        512,
+        512
+      ],
+      "display_canvas_px": [
+        96,
+        96
+      ],
+      "pivot_source_px": [
+        256,
+        448
+      ],
+      "alpha_required": true,
+      "origin": "to_be_generated",
+      "prompt_file": "docs/ART_PROMPTS.md",
+      "version": 1
+    },
+    {
+      "asset_id": "hero_up",
+      "category": "characters",
+      "path": "assets/characters/hero_up.png",
+      "required_for_visual_demo": true,
+      "status": "planned_not_generated",
+      "source_canvas_px": [
+        512,
+        512
+      ],
+      "display_canvas_px": [
+        96,
+        96
+      ],
+      "pivot_source_px": [
+        256,
+        448
+      ],
+      "alpha_required": true,
+      "origin": "to_be_generated",
+      "prompt_file": "docs/ART_PROMPTS.md",
+      "version": 1
+    },
+    {
+      "asset_id": "hero_left",
+      "category": "characters",
+      "path": "assets/characters/hero_left.png",
+      "required_for_visual_demo": true,
+      "status": "planned_not_generated",
+      "source_canvas_px": [
+        512,
+        512
+      ],
+      "display_canvas_px": [
+        96,
+        96
+      ],
+      "pivot_source_px": [
+        256,
+        448
+      ],
+      "alpha_required": true,
+      "origin": "to_be_generated",
+      "prompt_file": "docs/ART_PROMPTS.md",
+      "version": 1
+    },
+    {
+      "asset_id": "hero_right",
+      "category": "characters",
+      "path": "assets/characters/hero_right.png",
+      "required_for_visual_demo": true,
+      "status": "planned_not_generated",
+      "source_canvas_px": [
+        512,
+        512
+      ],
+      "display_canvas_px": [
+        96,
+        96
+      ],
+      "pivot_source_px": [
+        256,
+        448
+      ],
+      "alpha_required": true,
+      "origin": "to_be_generated",
+      "prompt_file": "docs/ART_PROMPTS.md",
+      "version": 1
+    },
+    {
+      "asset_id": "terrain_grass",
+      "category": "terrain",
+      "path": "assets/terrain/terrain_grass.png",
+      "required_for_visual_demo": true,
+      "status": "planned_not_generated",
+      "source_canvas_px": [
+        256,
+        256
+      ],
+      "display_canvas_px": [
+        64,
+        64
+      ],
+      "pivot_source_px": [
+        0,
+        0
+      ],
+      "alpha_required": false,
+      "origin": "to_be_generated",
+      "prompt_file": "docs/ART_PROMPTS.md",
+      "version": 1
+    },
+    {
+      "asset_id": "terrain_sand",
+      "category": "terrain",
+      "path": "assets/terrain/terrain_sand.png",
+      "required_for_visual_demo": true,
+      "status": "planned_not_generated",
+      "source_canvas_px": [
+        256,
+        256
+      ],
+      "display_canvas_px": [
+        64,
+        64
+      ],
+      "pivot_source_px": [
+        0,
+        0
+      ],
+      "alpha_required": false,
+      "origin": "to_be_generated",
+      "prompt_file": "docs/ART_PROMPTS.md",
+      "version": 1
+    },
+    {
+      "asset_id": "terrain_water",
+      "category": "terrain",
+      "path": "assets/terrain/terrain_water.png",
+      "required_for_visual_demo": true,
+      "status": "planned_not_generated",
+      "source_canvas_px": [
+        256,
+        256
+      ],
+      "display_canvas_px": [
+        64,
+        64
+      ],
+      "pivot_source_px": [
+        0,
+        0
+      ],
+      "alpha_required": false,
+      "origin": "to_be_generated",
+      "prompt_file": "docs/ART_PROMPTS.md",
+      "version": 1
+    },
+    {
+      "asset_id": "node_tree",
+      "category": "nodes",
+      "path": "assets/nodes/node_tree.png",
+      "required_for_visual_demo": true,
+      "status": "planned_not_generated",
+      "source_canvas_px": [
+        512,
+        768
+      ],
+      "display_canvas_px": [
+        128,
+        192
+      ],
+      "pivot_source_px": [
+        256,
+        672
+      ],
+      "alpha_required": true,
+      "origin": "to_be_generated",
+      "prompt_file": "docs/ART_PROMPTS.md",
+      "version": 1
+    },
+    {
+      "asset_id": "node_stone",
+      "category": "nodes",
+      "path": "assets/nodes/node_stone.png",
+      "required_for_visual_demo": true,
+      "status": "planned_not_generated",
+      "source_canvas_px": [
+        512,
+        512
+      ],
+      "display_canvas_px": [
+        96,
+        96
+      ],
+      "pivot_source_px": [
+        256,
+        448
+      ],
+      "alpha_required": true,
+      "origin": "to_be_generated",
+      "prompt_file": "docs/ART_PROMPTS.md",
+      "version": 1
+    },
+    {
+      "asset_id": "node_fiber",
+      "category": "nodes",
+      "path": "assets/nodes/node_fiber.png",
+      "required_for_visual_demo": true,
+      "status": "planned_not_generated",
+      "source_canvas_px": [
+        512,
+        512
+      ],
+      "display_canvas_px": [
+        96,
+        96
+      ],
+      "pivot_source_px": [
+        256,
+        448
+      ],
+      "alpha_required": true,
+      "origin": "to_be_generated",
+      "prompt_file": "docs/ART_PROMPTS.md",
+      "version": 1
+    },
+    {
+      "asset_id": "node_berry",
+      "category": "nodes",
+      "path": "assets/nodes/node_berry.png",
+      "required_for_visual_demo": true,
+      "status": "planned_not_generated",
+      "source_canvas_px": [
+        512,
+        512
+      ],
+      "display_canvas_px": [
+        96,
+        96
+      ],
+      "pivot_source_px": [
+        256,
+        448
+      ],
+      "alpha_required": true,
+      "origin": "to_be_generated",
+      "prompt_file": "docs/ART_PROMPTS.md",
+      "version": 1
+    },
+    {
+      "asset_id": "node_coconut",
+      "category": "nodes",
+      "path": "assets/nodes/node_coconut.png",
+      "required_for_visual_demo": true,
+      "status": "planned_not_generated",
+      "source_canvas_px": [
+        512,
+        512
+      ],
+      "display_canvas_px": [
+        96,
+        96
+      ],
+      "pivot_source_px": [
+        256,
+        448
+      ],
+      "alpha_required": true,
+      "origin": "to_be_generated",
+      "prompt_file": "docs/ART_PROMPTS.md",
+      "version": 1
+    },
+    {
+      "asset_id": "building_campfire",
+      "category": "buildings",
+      "path": "assets/buildings/building_campfire.png",
+      "required_for_visual_demo": true,
+      "status": "planned_not_generated",
+      "source_canvas_px": [
+        512,
+        512
+      ],
+      "display_canvas_px": [
+        128,
+        128
+      ],
+      "pivot_source_px": [
+        256,
+        448
+      ],
+      "alpha_required": true,
+      "origin": "to_be_generated",
+      "prompt_file": "docs/ART_PROMPTS.md",
+      "version": 1,
+      "footprint_cells": [
+        2,
+        2
+      ]
+    },
+    {
+      "asset_id": "building_hut",
+      "category": "buildings",
+      "path": "assets/buildings/building_hut.png",
+      "required_for_visual_demo": true,
+      "status": "planned_not_generated",
+      "source_canvas_px": [
+        1024,
+        1024
+      ],
+      "display_canvas_px": [
+        256,
+        256
+      ],
+      "pivot_source_px": [
+        512,
+        896
+      ],
+      "alpha_required": true,
+      "origin": "to_be_generated",
+      "prompt_file": "docs/ART_PROMPTS.md",
+      "version": 1,
+      "footprint_cells": [
+        3,
+        3
+      ]
+    },
+    {
+      "asset_id": "icon_axe",
+      "category": "icons",
+      "path": "assets/icons/icon_axe.png",
+      "required_for_visual_demo": true,
+      "status": "planned_not_generated",
+      "source_canvas_px": [
+        256,
+        256
+      ],
+      "display_canvas_px": [
+        40,
+        40
+      ],
+      "pivot_source_px": [
+        128,
+        128
+      ],
+      "alpha_required": true,
+      "origin": "to_be_generated",
+      "prompt_file": "docs/ART_PROMPTS.md",
+      "version": 1
+    },
+    {
+      "asset_id": "icon_wood",
+      "category": "icons",
+      "path": "assets/icons/icon_wood.png",
+      "required_for_visual_demo": true,
+      "status": "planned_not_generated",
+      "source_canvas_px": [
+        256,
+        256
+      ],
+      "display_canvas_px": [
+        40,
+        40
+      ],
+      "pivot_source_px": [
+        128,
+        128
+      ],
+      "alpha_required": true,
+      "origin": "to_be_generated",
+      "prompt_file": "docs/ART_PROMPTS.md",
+      "version": 1
+    },
+    {
+      "asset_id": "icon_stone",
+      "category": "icons",
+      "path": "assets/icons/icon_stone.png",
+      "required_for_visual_demo": true,
+      "status": "planned_not_generated",
+      "source_canvas_px": [
+        256,
+        256
+      ],
+      "display_canvas_px": [
+        40,
+        40
+      ],
+      "pivot_source_px": [
+        128,
+        128
+      ],
+      "alpha_required": true,
+      "origin": "to_be_generated",
+      "prompt_file": "docs/ART_PROMPTS.md",
+      "version": 1
+    },
+    {
+      "asset_id": "icon_fiber",
+      "category": "icons",
+      "path": "assets/icons/icon_fiber.png",
+      "required_for_visual_demo": true,
+      "status": "planned_not_generated",
+      "source_canvas_px": [
+        256,
+        256
+      ],
+      "display_canvas_px": [
+        40,
+        40
+      ],
+      "pivot_source_px": [
+        128,
+        128
+      ],
+      "alpha_required": true,
+      "origin": "to_be_generated",
+      "prompt_file": "docs/ART_PROMPTS.md",
+      "version": 1
+    },
+    {
+      "asset_id": "icon_rope",
+      "category": "icons",
+      "path": "assets/icons/icon_rope.png",
+      "required_for_visual_demo": true,
+      "status": "planned_not_generated",
+      "source_canvas_px": [
+        256,
+        256
+      ],
+      "display_canvas_px": [
+        40,
+        40
+      ],
+      "pivot_source_px": [
+        128,
+        128
+      ],
+      "alpha_required": true,
+      "origin": "to_be_generated",
+      "prompt_file": "docs/ART_PROMPTS.md",
+      "version": 1
+    },
+    {
+      "asset_id": "icon_berry",
+      "category": "icons",
+      "path": "assets/icons/icon_berry.png",
+      "required_for_visual_demo": true,
+      "status": "planned_not_generated",
+      "source_canvas_px": [
+        256,
+        256
+      ],
+      "display_canvas_px": [
+        40,
+        40
+      ],
+      "pivot_source_px": [
+        128,
+        128
+      ],
+      "alpha_required": true,
+      "origin": "to_be_generated",
+      "prompt_file": "docs/ART_PROMPTS.md",
+      "version": 1
+    },
+    {
+      "asset_id": "icon_coconut",
+      "category": "icons",
+      "path": "assets/icons/icon_coconut.png",
+      "required_for_visual_demo": true,
+      "status": "planned_not_generated",
+      "source_canvas_px": [
+        256,
+        256
+      ],
+      "display_canvas_px": [
+        40,
+        40
+      ],
+      "pivot_source_px": [
+        128,
+        128
+      ],
+      "alpha_required": true,
+      "origin": "to_be_generated",
+      "prompt_file": "docs/ART_PROMPTS.md",
+      "version": 1
+    }
+  ],
+  "engine_drawn": [
+    "UI panels",
+    "Chinese text",
+    "selection outline",
+    "building preview",
+    "placement grid",
+    "ground shadows",
+    "water waves",
+    "campfire flame",
+    "freshwater spring",
+    "simple minimap"
+  ],
+  "font": {
+    "path": "assets/fonts/NotoSansCJKsc-Regular.otf",
+    "status": "required_not_bundled",
+    "official_source": "https://github.com/notofonts/noto-cjk",
+    "license_file": "assets/fonts/LICENSE.txt"
+  }
+}

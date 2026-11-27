@@ -1,0 +1,6 @@
+# Godot 自动生成的导入缓存不提交；.import 元数据随仓库保留
+.godot/
+# macOS
+.DS_Store
+# 临时与产物
+*.tmp

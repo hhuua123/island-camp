@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "map_version": 1,
+  "grid_size_px": 64,
+  "size_cells": [
+    64,
+    48
+  ],
+  "terrain_rule": {
+    "kind": "ellipse",
+    "center_cell": [
+      31.5,
+      23.5
+    ],
+    "radii_cells": [
+      28,
+      20
+    ],
+    "land_max_r2": 1,
+    "grass_max_r2": 0.72,
+    "sand_between": [
+      0.72,
+      1.0
+    ],
+    "outside": "water",
+    "visual_edge_rounding_allowed": true,
+    "evaluation": "cell_index_coordinates"
+  },
+  "spawn_cell": [
+    31,
+    28
+  ],
+  "camp_zone": {
+    "x": 22,
+    "y": 18,
+    "w": 20,
+    "h": 16
+  },
+  "freshwater": {
+    "id": "spring_01",
+    "cell": [
+      25,
+      22
+    ],
+    "interaction_cell": [
+      25,
+      23
+    ],
+    "drink_seconds": 1,
+    "thirst_set_to": 100,
+    "infinite": true,
+    "visual": "code_drawn_small_spring"
+  },
+  "protected_cells": [
+    [
+      30,
+      27
+    ],
+    [
+      30,
+      28
+    ],
+    [
+      30,
+      29
+    ],
+    [
+      31,
+      27
+    ],
+    [
+      31,
+      28
+    ],
+    [
+      31,
+      29
+    ],
+    [
+      32,
+      27
+    ],
+    [
+      32,
+      28
+    ],
+    [
+      32,
+      29
+    ],
+    [
+      25,
+      22
+    ],
+    [
+      25,
+      23
+    ]
+  ],
+  "suggested_build_origins": {
+    "campfire": [
+      31,
+      23
+    ],
+    "hut": [
+      34,
+      23
+    ]
+  },
+  "profiles": {
+    "tree": {
+      "name": "树木",
+      "asset_id": "node_tree",
+      "requires_tool": "axe",
+      "harvest_seconds": 2.4,
+      "charges": 1,
+      "yield": {
+        "wood": 4
+      },
+      "respawn_seconds": null,
+      "solid": true,
+      "footprint": [
+        1,
+        1
+      ],
+      "collision_radius_px": 20
+    },
+    "stone": {
+      "name": "石堆",
+      "asset_id": "node_stone",
+      "harvest_seconds": 1.0,
+      "charges": 1,
+      "yield": {
+        "stone": 3
+      },
+      "respawn_seconds": null,
+      "solid": true,
+      "footprint": [
+        1,
+        1
+      ],
+      "collision_radius_px": 20
+    },
+    "fiber": {
+      "name": "纤维丛",
+      "asset_id": "node_fiber",
+      "harvest_seconds": 0.8,
+      "charges": 1,
+      "yield": {
+        "fiber": 3
+      },
+      "respawn_seconds": null,
+      "solid": true,
+      "footprint": [
+        1,
+        1
+      ],
+      "collision_radius_px": 20
+    },
+    "berry": {
+      "name": "浆果丛",
+      "asset_id": "node_berry",
+      "harvest_seconds": 0.6,
+      "charges": 3,
+      "yield": {
+        "berry": 1
+      },
+      "respawn_seconds": 90,
+      "solid": true,
+      "footprint": [
+        1,
+        1
+      ],
+      "collision_radius_px": 20
+    },
+    "coconut": {
+      "name": "落地椰子",
+      "asset_id": "node_coconut",
+      "harvest_seconds": 0.6,
+      "charges": 2,
+      "yield": {
+        "coconut": 1
+      },
+      "respawn_seconds": 90,
+      "solid": true,
+      "footprint": [
+        1,
+        1
+      ],
+      "collision_radius_px": 20
+    }
+  },
+  "nodes": [
+    {
+      "instance_id": "tree_01",
+      "kind": "tree",
+      "cell": [
+        18,
+        16
+      ]
+    },
+    {
+      "instance_id": "tree_02",
+      "kind": "tree",
+      "cell": [
+        20,
+        14
+      ]
+    },
+    {
+      "instance_id": "tree_03",
+      "kind": "tree",
+      "cell": [
+        23,
+        14
+      ]
+    },
+    {
+      "instance_id": "tree_04",
+      "kind": "tree",
+      "cell": [
+        27,
+        13
+      ]
+    },
+    {
+      "instance_id": "tree_05",
+      "kind": "tree",
+      "cell": [
+        32,
+        13
+      ]
+    },
+    {
+      "instance_id": "tree_06",
+      "kind": "tree",
+      "cell": [
+        37,
+        14
+      ]
+    },
+    {
+      "instance_id": "tree_07",
+      "kind": "tree",
+      "cell": [
+        42,
+        16
+      ]
+    },
+    {
+      "instance_id": "tree_08",
+      "kind": "tree",
+      "cell": [
+        45,
+        19
+      ]
+    },
+    {
+      "instance_id": "tree_09",
+      "kind": "tree",
+      "cell": [
+        46,
+        24
+      ]
+    },
+    {
+      "instance_id": "tree_10",
+      "kind": "tree",
+      "cell": [
+        44,
+        29
+      ]
+    },
+    {
+      "instance_id": "tree_11",
+      "kind": "tree",
+      "cell": [
+        19,
+        28
+      ]
+    },
+    {
+      "instance_id": "tree_12",
+      "kind": "tree",
+      "cell": [
+        17,
+        23
+      ]
+    },
+    {
+      "instance_id": "stone_01",
+      "kind": "stone",
+      "cell": [
+        19,
+        19
+      ]
+    },
+    {
+      "instance_id": "stone_02",
+      "kind": "stone",
+      "cell": [
+        18,
+        21
+      ]
+    },
+    {
+      "instance_id": "stone_03",
+      "kind": "stone",
+      "cell": [
+        22,
+        15
+      ]
+    },
+    {
+      "instance_id": "stone_04",
+      "kind": "stone",
+      "cell": [
+        39,
+        15
+      ]
+    },
+    {
+      "instance_id": "stone_05",
+      "kind": "stone",
+      "cell": [
+        44,
+        17
+      ]
+    },
+    {
+      "instance_id": "stone_06",
+      "kind": "stone",
+      "cell": [
+        46,
+        21
+      ]
+    },
+    {
+      "instance_id": "stone_07",
+      "kind": "stone",
+      "cell": [
+        45,
+        27
+      ]
+    },
+    {
+      "instance_id": "stone_08",
+      "kind": "stone",
+      "cell": [
+        42,
+        30
+      ]
+    },
+    {
+      "instance_id": "fiber_01",
+      "kind": "fiber",
+      "cell": [
+        20,
+        17
+      ]
+    },
+    {
+      "instance_id": "fiber_02",
+      "kind": "fiber",
+      "cell": [
+        19,
+        25
+      ]
+    },
+    {
+      "instance_id": "fiber_03",
+      "kind": "fiber",
+      "cell": [
+        21,
+        29
+      ]
+    },
+    {
+      "instance_id": "fiber_04",
+      "kind": "fiber",
+      "cell": [
+        24,
+        34
+      ]
+    },
+    {
+      "instance_id": "fiber_05",
+      "kind": "fiber",
+      "cell": [
+        29,
+        35
+      ]
+    },
+    {
+      "instance_id": "fiber_06",
+      "kind": "fiber",
+      "cell": [
+        35,
+        35
+      ]
+    },
+    {
+      "instance_id": "fiber_07",
+      "kind": "fiber",
+      "cell": [
+        41,
+        34
+      ]
+    },
+    {
+      "instance_id": "fiber_08",
+      "kind": "fiber",
+      "cell": [
+        44,
+        25
+      ]
+    },
+    {
+      "instance_id": "berry_01",
+      "kind": "berry",
+      "cell": [
+        21,
+        22
+      ]
+    },
+    {
+      "instance_id": "berry_02",
+      "kind": "berry",
+      "cell": [
+        31,
+        16
+      ]
+    },
+    {
+      "instance_id": "berry_03",
+      "kind": "berry",
+      "cell": [
+        43,
+        22
+      ]
+    },
+    {
+      "instance_id": "coconut_01",
+      "kind": "coconut",
+      "cell": [
+        16,
+        27
+      ]
+    },
+    {
+      "instance_id": "coconut_02",
+      "kind": "coconut",
+      "cell": [
+        24,
+        37
+      ]
+    },
+    {
+      "instance_id": "coconut_03",
+      "kind": "coconut",
+      "cell": [
+        43,
+        32
+      ]
+    }
+  ]
+}

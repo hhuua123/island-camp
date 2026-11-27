@@ -1,0 +1,118 @@
+{
+  "spec_version": "1.0.0",
+  "save_version": 1,
+  "map_version": 1,
+  "game_title": "荒岛小营地",
+  "engine": {
+    "family": "Godot 4 standard",
+    "verified_stable_at_design": "4.7.2",
+    "design_date": "2026-11-26",
+    "language": "typed GDScript",
+    "renderer": "gl_compatibility"
+  },
+  "display": {
+    "base_size": [
+      1280,
+      720
+    ],
+    "stretch_mode": "canvas_items",
+    "stretch_aspect": "keep",
+    "min_window_size": [
+      1280,
+      720
+    ]
+  },
+  "player": {
+    "speed_px_s": 220,
+    "collision_radius_px": 12,
+    "interaction_range_px": 96,
+    "build_range_px": 320
+  },
+  "initial": {
+    "health": 100,
+    "hunger": 60,
+    "thirst": 50,
+    "day": 1,
+    "minute_of_day": 480,
+    "has_axe": false,
+    "completed": false,
+    "inventory": {
+      "wood": 3,
+      "stone": 2,
+      "fiber": 2,
+      "rope": 0,
+      "berry": 0,
+      "coconut": 1
+    }
+  },
+  "survival": {
+    "max_health": 100,
+    "max_hunger": 100,
+    "max_thirst": 100,
+    "hunger_loss_per_second": 0.08333333333333333,
+    "thirst_loss_per_second": 0.125,
+    "health_loss_per_second_when_any_empty": 1,
+    "damage_stacks": false,
+    "natural_health_regeneration": false
+  },
+  "clock": {
+    "game_minutes_per_real_second": 2,
+    "dusk_minute": 1080,
+    "night_minute": 1200,
+    "dawn_minute": 360,
+    "night_overlay_max_alpha": 0.35
+  },
+  "time": {
+    "runs_only_in_states": [
+      "PLAYING"
+    ],
+    "no_offline_progress": true,
+    "harvest_repeats_while_held": false
+  },
+  "sleep": {
+    "min_health_exclusive": 0,
+    "min_hunger": 20,
+    "min_thirst": 25,
+    "cost_hunger": 10,
+    "cost_thirst": 15,
+    "health_restore": 0,
+    "campfire_center_max_distance_cells": 6,
+    "requires_lit_campfire": true,
+    "requires_night": false,
+    "transition_seconds": 3,
+    "target_next_day_minute": 360,
+    "set_completed_once": true,
+    "simulate_skipped_time": false
+  },
+  "save": {
+    "autosave_seconds": 30,
+    "safe_min_hunger": 20,
+    "safe_min_thirst": 25,
+    "safe_min_health_exclusive": 0,
+    "files": {
+      "active": "user://active_run_v1.json",
+      "main": "user://runs/{run_id}/save_v1.json",
+      "backup": "user://runs/{run_id}/save_v1.bak.json",
+      "safe": "user://runs/{run_id}/safe_v1.json",
+      "meta": "user://runs/{run_id}/run_meta_v1.json"
+    },
+    "transaction_events": [
+      "craft",
+      "harvest",
+      "consume",
+      "drink",
+      "place",
+      "dismantle",
+      "ignite",
+      "sleep"
+    ],
+    "run_identity": {
+      "new_id_each_game": true,
+      "current_slot_count": 1,
+      "active_pointer_updated_last": true,
+      "allow_cross_run_restore": false,
+      "completion_is_monotonic_per_run": true,
+      "meta_flag": "ever_completed"
+    }
+  }
+}

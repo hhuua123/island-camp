@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "inventory_capacity": "unlimited_counter_per_item",
+  "items": [
+    {
+      "id": "wood",
+      "name": "木材",
+      "category": "material",
+      "asset_id": "icon_wood"
+    },
+    {
+      "id": "stone",
+      "name": "石头",
+      "category": "material",
+      "asset_id": "icon_stone"
+    },
+    {
+      "id": "fiber",
+      "name": "纤维",
+      "category": "material",
+      "asset_id": "icon_fiber"
+    },
+    {
+      "id": "rope",
+      "name": "绳索",
+      "category": "material",
+      "asset_id": "icon_rope"
+    },
+    {
+      "id": "berry",
+      "name": "浆果",
+      "category": "food",
+      "asset_id": "icon_berry",
+      "effects": {
+        "hunger": 20,
+        "thirst": 0
+      }
+    },
+    {
+      "id": "coconut",
+      "name": "椰子",
+      "category": "food",
+      "asset_id": "icon_coconut",
+      "effects": {
+        "hunger": 15,
+        "thirst": 25
+      }
+    }
+  ],
+  "permanent_tools": [
+    {
+      "id": "axe",
+      "name": "石斧",
+      "asset_id": "icon_axe",
+      "stored_as": "has_axe",
+      "durability": null,
+      "discardable": false
+    }
+  ]
+}

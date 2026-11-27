@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "recipes": [
+    {
+      "id": "craft_axe",
+      "name": "制作石斧",
+      "cost": {
+        "wood": 3,
+        "stone": 2,
+        "fiber": 2
+      },
+      "requires": [],
+      "sets_flag": "has_axe",
+      "max_times": 1,
+      "duration_seconds": 0
+    },
+    {
+      "id": "craft_rope",
+      "name": "编织绳索",
+      "cost": {
+        "fiber": 2
+      },
+      "requires": [
+        "has_axe"
+      ],
+      "output": {
+        "rope": 1
+      },
+      "duration_seconds": 0
+    }
+  ]
+}
