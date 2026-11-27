@@ -104,12 +104,18 @@ func _make_terrain_atlas() -> Texture2D:
 		if tex == null:
 			continue
 		var img := tex.get_image()
+		if img.is_compressed():
+			img.decompress()
+		# 源 PNG 为 RGB8（无alpha通道）；blit_rect 跨格式会静默失败，先统一转 RGBA8
+		img.convert(Image.FORMAT_RGBA8)
 		img.resize(64, 64, Image.INTERPOLATE_LANCZOS)
 		atlas.blit_rect(img, Rect2i(0, 0, 64, 64), Vector2i(i * 64, 0))
 		any_loaded = true
-	if any_loaded:
-		return ImageTexture.create_from_image(atlas)
-	return PlaceholderArt.make_terrain_texture()  # 兜底：代码占位瓦片
+	# 健全性：任一瓦片中心全透明则回退占位图集
+	var probe_px: Color = atlas.get_pixel(32, 32)
+	if not any_loaded or probe_px.a < 0.01:
+		return PlaceholderArt.make_terrain_texture()
+	return ImageTexture.create_from_image(atlas)
 
 
 func _build_night_layer() -> void:
