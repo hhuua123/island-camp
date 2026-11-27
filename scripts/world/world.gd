@@ -23,6 +23,7 @@ var preview_cell: Vector2i = Vector2i.MIN   # 记录的世界预览格（鼠标�
 var preview_ok: bool = false
 var preview_reason: String = ""
 var mouse_over_ui_card: bool = false
+var _last_validate_player_pos: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
@@ -216,13 +217,16 @@ func set_mouse_over_ui(over: bool) -> void:
 
 
 func _update_preview_cell() -> void:
-	if mouse_over_ui_card:
-		return  # 鼠标进入UI卡时保留最后的世界预览格
+	var player_moved: bool = State.player_position.distance_to(_last_validate_player_pos) > 2.0
+	if mouse_over_ui_card and not player_moved:
+		return  # 鼠标进入UI卡时保留最后的世界预览格；玩家移动则仍需重算合法性
 	var mpos := get_global_mouse_position()
 	var cell := Data.world_to_cell(mpos)
-	if cell != preview_cell:
-		preview_cell = cell
-		var check: Dictionary = State.build_service.validate_placement(preview_kind, cell)
+	if cell != preview_cell or player_moved:
+		if not mouse_over_ui_card:
+			preview_cell = cell
+		_last_validate_player_pos = State.player_position
+		var check: Dictionary = State.build_service.validate_placement(preview_kind, preview_cell)
 		preview_ok = bool(check["ok"])
 		preview_reason = str(check["reason"])
 

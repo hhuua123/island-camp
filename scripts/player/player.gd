@@ -34,7 +34,10 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if State.mode != State.Mode.PLAYING:
+	# PLAYING 与 BUILDING 允许移动（用户试玩反馈：建造中应可走动改变位置）；
+	# BUILDING 下世界时间仍冻结（State.tick 只在 PLAYING 推进）。
+	var can_move: bool = State.mode == State.Mode.PLAYING or State.mode == State.Mode.BUILDING
+	if not can_move:
 		velocity = Vector2.ZERO
 		_moving = false
 		return
