@@ -60,7 +60,9 @@ func _ready() -> void:
 	_sync_all_from_state()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	# 世界时钟/生存/再生/自动存档：由世界驱动，PLAYING 之外在 State.tick 内冻结
+	State.tick(delta)
 	_update_night_alpha()
 	if State.mode == State.Mode.BUILDING and not preview_kind.is_empty():
 		_update_preview_cell()
@@ -95,6 +97,8 @@ func _build_night_layer() -> void:
 	night_rect = ColorRect.new()
 	night_rect.color = Color(0.05, 0.08, 0.2, 0.0)
 	night_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	# 夜幕只是视觉调色，不参与鼠标路由（否则拦截世界放置点击）
+	night_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	night_layer.add_child(night_rect)
 	add_child(night_layer)
 

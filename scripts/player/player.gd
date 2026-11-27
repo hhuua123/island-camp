@@ -11,6 +11,7 @@ var _moving: bool = false
 
 func _ready() -> void:
 	State.player_facing = "down"
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	var shape := CollisionShape2D.new()
 	var circle := CircleShape2D.new()
 	circle.radius = float(Data.player_collision_radius)
@@ -26,8 +27,8 @@ func _ready() -> void:
 	camera.limit_top = 0
 	camera.limit_right = Data.map_cells.x * Data.grid_px
 	camera.limit_bottom = Data.map_cells.y * Data.grid_px
-	camera.make_current()
 	add_child(camera)
+	camera.make_current()
 	position = State.player_position
 	_apply_facing(State.player_facing)
 

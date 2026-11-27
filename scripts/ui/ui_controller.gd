@@ -115,6 +115,7 @@ func _build_hud() -> void:
 	for item_id: String in ["wood", "stone", "fiber", "rope"]:
 		var cap := UIKit.mk_panel()
 		var h := HBoxContainer.new()
+		h.name = "HBox"
 		h.add_theme_constant_override("separation", 6)
 		cap.add_child(h)
 		h.add_child(UIKit.PlaceholderIcon.new("icon_" + item_id))
@@ -138,7 +139,7 @@ func _build_hud() -> void:
 	# 底部操作条：居中 底边距16 高64
 	var ab := HBoxContainer.new()
 	ab.add_theme_constant_override("separation", 10)
-	ab.position = Vector2(1280.0 / 2.0 - 320.0, 720 - 16 - 64)
+	ab.position = Vector2(1280.0 / 2.0 - 383.0, 720 - 16 - 64)
 	action_axe = UIKit.mk_button("石斧", Vector2(96, 64), 16)
 	action_axe.disabled = true
 	action_berry = UIKit.mk_button("浆果(1)", Vector2(120, 64), 16)
@@ -222,6 +223,25 @@ func _confirm_build() -> void:
 		_cancel_build(true)
 	else:
 		_show_toast("放置失败，请查看原因")
+
+
+func _confirm_build_at_screen(screen_pos: Vector2) -> void:
+	## 世界点击确认：以点击事件自身坐标为准（不依赖悬停预览格），
+	## 与卡片确认共用同一校验路径。
+	if State.mode != State.Mode.BUILDING:
+		return
+	var world: Node = State.world
+	var world_pos: Vector2 = (world as Node2D).get_canvas_transform().affine_inverse() * screen_pos
+	var cell := Data.world_to_cell(world_pos)
+	var kind_id := str(world.get("preview_kind"))
+	if kind_id.is_empty():
+		return
+	var check: Dictionary = State.build_service.validate_placement(kind_id, cell)
+	if not check["ok"]:
+		State.message.emit(str(check["reason"]), "warn")
+		return
+	if State.build_service.place(kind_id, cell):
+		_cancel_build(true)
 
 
 func _cancel_build(silent := false) -> void:
@@ -397,6 +417,8 @@ func _build_modal_cards() -> void:
 	sleep_dim.color = Color(0, 0, 0, 0.0)
 	sleep_dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	sleep_dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	# 关键：创建时必须隐藏；否则 alpha=0 的全屏 STOP 遮罩会拦截所有UI点击
+	sleep_dim.visible = false
 	add_child(sleep_dim)
 	sleep_label = UIKit.mk_label("夜幕落下……", 20, Color(1, 1, 1))
 	sleep_label.set_anchors_preset(Control.PRESET_CENTER)
@@ -438,7 +460,7 @@ func _refresh_stats() -> void:
 func _refresh_inventory_ui() -> void:
 	for item_id: String in resource_caps:
 		var cap: PanelContainer = resource_caps[item_id]
-		var l: Label = cap.get_node("HBoxContainer/Count")
+		var l: Label = cap.get_node("HBox/Count")
 		l.text = str(State.inventory.get(item_id, 0))
 	var berry_n: int = State.inventory.get("berry", 0)
 	var coco_n: int = State.inventory.get("coconut", 0)
@@ -906,7 +928,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if State.mode == State.Mode.BUILDING:
 			if event.button_index == MOUSE_BUTTON_LEFT:
 				get_viewport().set_input_as_handled()
-				_confirm_build()
+				_confirm_build_at_screen(event.position)
 			elif event.is_action("cancel_action"):
 				get_viewport().set_input_as_handled()
 				_cancel_build()

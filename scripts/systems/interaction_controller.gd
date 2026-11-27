@@ -22,10 +22,10 @@ var _prompt: Label
 
 func _ready() -> void:
 	State.mode_changed.connect(_on_mode_changed)
-	_highlight = Node2D.new()
+	_highlight = HighlightView.new()
 	_highlight.name = "Highlight"
 	_highlight.z_index = 80
-	_highlight.draw.connect(_draw_highlight)
+	_highlight.controller = self
 	State.world.add_child(_highlight)
 	_prompt = Label.new()
 	_prompt.add_theme_font_size_override("font_size", 17)
@@ -33,6 +33,16 @@ func _ready() -> void:
 	_prompt.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))
 	_prompt.add_theme_constant_override("outline_size", 5)
 	_highlight.add_child(_prompt)
+
+
+## 高亮画布：把绘制委托给 Node2D 子类，避免在非 CanvasItem 上调用 draw_*。
+class HighlightView:
+	extends Node2D
+	var controller: Node = null
+
+	func _draw() -> void:
+		if controller != null:
+			controller.draw_highlight(self)
 
 
 func _on_mode_changed(_m: int) -> void:
@@ -180,29 +190,29 @@ func _set_prompt(text: String) -> void:
 
 # ---- 高亮绘制 ----
 
-func _draw_highlight() -> void:
+func draw_highlight(canvas: Node2D) -> void:
 	if State.mode != State.Mode.PLAYING or target_kind == KIND_NONE:
 		return
 	var color := Color(1, 1, 1, 0.75)
 	match target_kind:
 		KIND_NODE:
-			draw_circle(target_anchor, 30.0, Color(1, 1, 1, 0.12))
-			draw_arc(target_anchor, 30.0, 0, TAU, 32, color, 2.0)
+			canvas.draw_circle(target_anchor, 30.0, Color(1, 1, 1, 0.12))
+			canvas.draw_arc(target_anchor, 30.0, 0, TAU, 32, color, 2.0)
 		KIND_BUILDING:
 			var b: State.BuildingRuntime = State.building_by_id(target_id)
 			if b != null:
 				var def: Data.BuildingDef = Data.buildings[b.kind]
 				var rect := Rect2(Vector2(b.origin) * float(Data.grid_px), Vector2(def.footprint) * float(Data.grid_px))
-				draw_rect(rect.grow(4.0), Color(1, 1, 1, 0.12))
-				draw_rect(rect.grow(4.0), color, false, 2.0)
+				canvas.draw_rect(rect.grow(4.0), Color(1, 1, 1, 0.12))
+				canvas.draw_rect(rect.grow(4.0), color, false, 2.0)
 		KIND_SPRING:
-			draw_circle(Data.cell_center(Data.freshwater_cell), 26.0, Color(1, 1, 1, 0.12))
-			draw_arc(Data.cell_center(Data.freshwater_cell), 26.0, 0, TAU, 32, color, 2.0)
+			canvas.draw_circle(Data.cell_center(Data.freshwater_cell), 26.0, Color(1, 1, 1, 0.12))
+			canvas.draw_arc(Data.cell_center(Data.freshwater_cell), 26.0, 0, TAU, 32, color, 2.0)
 	# 进度条
 	if progress > 0.0 and progress_needed > 0.0:
 		var bar_pos := target_anchor + Vector2(-28.0, -46.0)
-		draw_rect(Rect2(bar_pos, Vector2(56.0, 7.0)), Color(0, 0, 0, 0.6))
-		draw_rect(Rect2(bar_pos + Vector2(1.0, 1.0), Vector2(54.0 * progress / progress_needed, 5.0)), Palette.UI_SELECT)
+		canvas.draw_rect(Rect2(bar_pos, Vector2(56.0, 7.0)), Color(0, 0, 0, 0.6))
+		canvas.draw_rect(Rect2(bar_pos + Vector2(1.0, 1.0), Vector2(54.0 * progress / progress_needed, 5.0)), Palette.UI_SELECT)
 	# 提示文字
 	match target_kind:
 		KIND_NODE:

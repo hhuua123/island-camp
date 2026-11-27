@@ -46,3 +46,10 @@
 - 版本差异说明：规格核查版本 4.7.2；本机为 4.6.3 稳定小版本。按 AGENTS.md 允许沿用并记录：本项目用到的 TileMapLayer、gl_compatibility 渲染、canvas_items 缩放在 4.6.3 均受支持，未升级工程。
 - 字体：工程内 `assets/fonts/NotoSansCJKsc-Regular.otf`（Noto CJK，OFL 1.1，许可证见同目录 LICENSE.txt）。
 
+## 验收与测试入口
+
+- 无头逻辑验收（57 项，规则/存档/数值）：`/Applications/Godot.app/Contents/MacOS/Godot --headless --path ~/Documents/godot/island-camp tests/logic_tests.tscn`
+- 渲染完整流程验收（50 项，正常输入管线驱动从新开局到通关读档；运行时请勿操作鼠标键盘）：`/Applications/Godot.app/Contents/MacOS/Godot --path ~/Documents/godot/island-camp tests/playthrough.tscn`
+- 逐项验收结果与受限项：`docs/ACCEPTANCE_REPORT.md`
+- 当前进度与修复记录：`PROGRESS.md`
+

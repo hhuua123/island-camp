@@ -53,6 +53,8 @@ func _clear_title() -> void:
 
 
 func start_new_game() -> void:
+	if world_view != null or ui_view != null:
+		return  # 已在游戏中：忽略标题按钮的重复点击
 	State.reset_for_new_game()
 	if not State.save_service.start_new_run():
 		push_error("新轮初始化失败：保留旧指针与进度")
@@ -63,6 +65,8 @@ func start_new_game() -> void:
 
 
 func continue_game() -> void:
+	if world_view != null or ui_view != null:
+		return
 	var r: Dictionary = State.save_service.load_active_run()
 	if not r["ok"]:
 		if title_view != null:
