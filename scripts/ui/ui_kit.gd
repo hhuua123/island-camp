@@ -1,0 +1,188 @@
+class_name UIKit
+## UI 基础件：奶油色样式、状态条、占位图标、小地图。
+
+const MARGIN := 16
+const GAP := 12
+const RADIUS := 14
+
+
+static func panel_style(bg: Color = Palette.UI_BASE, radius: int = RADIUS) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = bg
+	s.set_corner_radius_all(radius)
+	s.set_border_width_all(2)
+	s.border_color = Color(0.0, 0.0, 0.0, 0.08)
+	s.set_content_margin_all(10)
+	return s
+
+
+static func button_style(normal: Color, hover: Color, pressed: Color) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = normal
+	s.set_corner_radius_all(10)
+	s.content_margin_left = 14.0
+	s.content_margin_right = 14.0
+	s.content_margin_top = 8.0
+	s.content_margin_bottom = 8.0
+	s.set_border_width_all(1)
+	s.border_color = Color(0.0, 0.0, 0.0, 0.1)
+	return s
+
+
+static func mk_button(text: String, size := Vector2.ZERO, font_size := 20) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.add_theme_font_size_override("font_size", font_size)
+	b.add_theme_color_override("font_color", Palette.UI_TEXT)
+	b.add_theme_color_override("font_hover_color", Palette.UI_TEXT)
+	b.add_theme_color_override("font_pressed_color", Palette.UI_TEXT)
+	b.add_theme_color_override("font_disabled_color", Color(Palette.UI_TEXT, 0.5))
+	var normal := Palette.UI_BASE.darkened(0.05)
+	b.add_theme_stylebox_override("normal", button_style(normal, normal, normal))
+	var hover := Palette.UI_BASE.lightened(0.08)
+	b.add_theme_stylebox_override("hover", button_style(hover, hover, hover))
+	var pressed := Palette.UI_SELECT
+	b.add_theme_stylebox_override("pressed", button_style(pressed, pressed, pressed))
+	b.add_theme_stylebox_override("disabled", button_style(Color(0.85, 0.83, 0.78), Color(0.85, 0.83, 0.78), Color(0.85, 0.83, 0.78)))
+	b.focus_mode = Control.FOCUS_NONE
+	if size.x > 0.0:
+		b.custom_minimum_size = size
+	return b
+
+
+static func mk_label(text: String, font_size := 18, color: Color = Palette.UI_TEXT) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", font_size)
+	l.add_theme_color_override("font_color", color)
+	l.focus_mode = Control.FOCUS_NONE
+	return l
+
+
+static func mk_panel() -> PanelContainer:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", panel_style())
+	p.focus_mode = Control.FOCUS_NONE
+	return p
+
+
+## 状态条：背景+填充+数值+低位文字。颜色变化不是唯一提醒（附文字）。
+class BarControl:
+	extends Control
+	var value: float = 100.0
+	var max_value: float = 100.0
+	var fill_color: Color = Palette.BUILD_OK
+	var low_text: String = ""
+
+	func _init(p_max: float = 100.0, p_color: Color = Palette.BUILD_OK, p_low: String = "") -> void:
+		max_value = p_max
+		fill_color = p_color
+		low_text = p_low
+		custom_minimum_size = Vector2(160, 22)
+
+	func set_value(v: float) -> void:
+		value = v
+		queue_redraw()
+
+	func _draw() -> void:
+		var r := Rect2(Vector2.ZERO, size)
+		draw_rect(r, Color(0, 0, 0, 0.25))
+		var frac := clampf(value / max_value, 0.0, 1.0)
+		var fill := Rect2(Vector2.ZERO, Vector2(size.x * frac, size.y))
+		var c := fill_color
+		if value <= 25.0:
+			c = Palette.BUILD_DENY
+		draw_rect(fill, c)
+		var text := str(ceili(value))
+		draw_string(ThemeDB.fallback_font, Vector2(6, size.y - 6), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color.WHITE)
+		if value <= 25.0 and not low_text.is_empty():
+			draw_string(ThemeDB.fallback_font, Vector2(size.x - 44, size.y - 6), low_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Palette.BUILD_DENY)
+
+
+## 40×40 占位物品图标（正式素材接入时由 manifest 替换）。
+class PlaceholderIcon:
+	extends Control
+	var asset_id: String = ""
+
+	func _init(p_id: String = "") -> void:
+		asset_id = p_id
+		custom_minimum_size = Vector2(40, 40)
+
+	func _draw() -> void:
+		var c := Vector2(20, 20)
+		match asset_id:
+			"icon_axe":
+				draw_line(Vector2(8, 32), Vector2(28, 10), Palette.WOOD, 4.0)
+				draw_rect(Rect2(18, 4, 16, 12), Palette.STONE)
+			"icon_wood":
+				draw_rect(Rect2(8, 14, 24, 8), Palette.WOOD)
+				draw_rect(Rect2(10, 24, 20, 8), Palette.WOOD.darkened(0.12))
+			"icon_stone":
+				draw_circle(Vector2(15, 22), 7.0, Palette.STONE)
+				draw_circle(Vector2(25, 18), 8.0, Palette.STONE.darkened(0.08))
+			"icon_fiber":
+				for i: int in range(5):
+					var x := 12.0 + float(i) * 4.0
+					draw_line(Vector2(x, 34), Vector2(x - 3 + float(i) * 1.5, 8), Palette.FIBER, 2.5)
+			"icon_rope":
+				draw_arc(Vector2(20, 20), 9.0, 0, TAU, 24, Palette.ROPE, 5.0)
+				draw_line(Vector2(26, 24), Vector2(32, 32), Palette.ROPE, 4.0)
+			"icon_berry":
+				for p: Vector2 in [Vector2(15, 22), Vector2(23, 18), Vector2(19, 27)]:
+					draw_circle(p, 4.5, Palette.BERRY_RED)
+				draw_rect(Rect2(19, 8, 2, 8), Palette.FIBER)
+			"icon_coconut":
+				draw_circle(Vector2(20, 22), 10.0, Palette.COCONUT)
+				for p: Vector2 in [Vector2(17, 20), Vector2(21, 19), Vector2(19, 23)]:
+					draw_circle(p, 1.0, Color("#4A3A20"))
+			_:
+				draw_rect(Rect2(Vector2(8, 8), Vector2(24, 24)), Color.MAGENTA)
+
+
+## 简化小地图：静态岛屿底图 + 每帧人物/泉眼/建筑标记。
+class Minimap:
+	extends Control
+	var terrain_tex: ImageTexture
+	var map_scale := Vector2(2.5, 2.5)
+
+	func _init() -> void:
+		custom_minimum_size = Vector2(160, 120)
+		var img := Image.create(160, 120, false, Image.FORMAT_RGBA8)
+		for y: int in range(Data.map_cells.y):
+			for x: int in range(Data.map_cells.x):
+				var t: Data.Terrain = Data.terrain_at(Vector2i(x, y))
+				var col := Palette.WATER
+				if t == Data.Terrain.GRASS:
+					col = Palette.GRASS
+				elif t == Data.Terrain.SAND:
+					col = Palette.SAND
+				var px := int(floor(float(x) * map_scale.x))
+				var py := int(floor(float(y) * map_scale.y))
+				for dy: int in range(3):
+					for dx: int in range(3):
+						if px + dx < 160 and py + dy < 120:
+							img.set_pixel(px + dx, py + dy, col)
+		terrain_tex = ImageTexture.create_from_image(img)
+
+	func _process(_d: float) -> void:
+		queue_redraw()
+
+	func world_to_map(p: Vector2) -> Vector2:
+		return p / float(Data.grid_px) * map_scale
+
+	func _draw() -> void:
+		draw_texture_rect(terrain_tex, Rect2(Vector2.ZERO, size), false)
+		# 营地区
+		var zone := Rect2(Vector2(Data.camp_zone.position) * map_scale, Vector2(Data.camp_zone.size) * map_scale)
+		draw_rect(zone, Color(1, 1, 1, 0.35), false, 1.0)
+		# 泉眼
+		var spring := world_to_map(Data.cell_center(Data.freshwater_cell))
+		draw_circle(spring, 3.0, Color("#3AA6DD"))
+		# 建筑
+		for b: State.BuildingRuntime in State.buildings:
+			var p := world_to_map(Data.building_center_world(b.kind, b.origin))
+			draw_circle(p, 3.0, Palette.UI_SELECT if not b.lit else Palette.FLAME)
+		# 人物
+		var me := world_to_map(State.player_position)
+		draw_circle(me, 3.5, Color.WHITE)
+		draw_arc(me, 5.0, 0, TAU, 16, Color(0, 0, 0, 0.6), 1.0)

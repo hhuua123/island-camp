@@ -11,6 +11,11 @@ config/description="Q版2D荒岛生存建造Demo（功能占位版）"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 
+[autoload]
+
+Data="*res://scripts/core/game_data.gd"
+State="*res://scripts/core/game_state.gd"
+
 [display]
 
 window/size/viewport_width=1280

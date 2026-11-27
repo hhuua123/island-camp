@@ -1,0 +1,268 @@
+class_name PlaceholderArt
+extends Node2D
+## 占位视觉：按 asset_id 代码绘制；锚点(0,0)=脚底/地面锚点。
+## 若未来正式 PNG 存在（M5），自动改用贴图，不改碰撞与占地。
+
+var asset_id: String = ""
+var empty_state: bool = false  # 资源采空后的低饱和外观
+var wiggle_t: float = 0.0
+
+static var _rng := RandomNumberGenerator.new()
+
+
+func setup(p_asset_id: String, p_empty := false) -> void:
+	asset_id = p_asset_id
+	empty_state = p_empty
+	_try_real_texture()
+	queue_redraw()
+
+
+func _try_real_texture() -> void:
+	# 正式素材接入点：素材清单状态与文件同时有效时才使用。
+	if not Data.assets.has(asset_id):
+		return
+	var spec: Data.AssetSpec = Data.assets[asset_id]
+	if spec.status != "planned_not_generated" and spec.path.begins_with("res://") and ResourceLoader.exists(spec.path):
+		var sprite := Sprite2D.new()
+		sprite.name = "RealArt"
+		var tex := load(spec.path) as Texture2D
+		sprite.texture = tex
+		var src := tex.get_size()
+		var scale_x := float(spec.display_px.x) / src.x
+		var scale_y := float(spec.display_px.y) / src.y
+		sprite.scale = Vector2(scale_x, scale_y)
+		# 源画布 pivot 对齐本节点原点（地面锚点）
+		var pivot := _source_pivot(spec, src)
+		sprite.position = -pivot * Vector2(scale_x, scale_y)
+		sprite.centered = false
+		add_child(sprite)
+
+
+func _source_pivot(spec: Data.AssetSpec, src: Vector2) -> Vector2:
+	# asset_manifest 的 pivot_source_px；图标类按中心处理。
+	if spec.display_px == Vector2i(40, 40):
+		return src * 0.5
+	return Vector2.ZERO
+
+
+func set_wiggle(t: float) -> void:
+	wiggle_t = t
+	queue_redraw()
+
+
+func _draw() -> void:
+	if has_node("RealArt"):
+		return
+	match asset_id:
+		"hero_down", "hero_up", "hero_left", "hero_right":
+			_draw_hero(asset_id.substr(5))
+		"node_tree":
+			_draw_tree()
+		"node_stone":
+			_draw_stone()
+		"node_fiber":
+			_draw_fiber()
+		"node_berry":
+			_draw_berry()
+		"node_coconut":
+			_draw_coconut()
+		"building_campfire":
+			_draw_campfire()
+		"building_hut":
+			_draw_hut()
+		"spring":
+			_draw_spring()
+		_:
+			draw_circle(Vector2.ZERO, 10.0, Color.MAGENTA)
+
+
+# ---------- 人物（三头身，脚底为原点） ----------
+
+func _draw_hero(dir: String) -> void:
+	var dim := 1.0 if not empty_state else 0.75
+	_draw_contact_shadow(16.0, 6.0)
+	var skin := Color(0.95, 0.80, 0.65).darkened(0.0)
+	var shirt := Color("#6FA85E").darkened(0.0) if dir != "none" else Color.GRAY
+	var pants := Color("#F2E7C9")
+	var hat := Color("#D9B96C")
+	var hair := Color("#5B4126")
+	var shoes := Color("#7A5230")
+	var body_shift := 0.0
+	if dir == "left":
+		body_shift = -4.0
+	elif dir == "right":
+		body_shift = 4.0
+	# 腿与鞋
+	draw_rect(Rect2(-12.0 + body_shift, -22.0, 9.0, 16.0), pants.darkened(dim))
+	draw_rect(Rect2(3.0 + body_shift, -22.0, 9.0, 16.0), pants.darkened(dim))
+	draw_rect(Rect2(-12.0 + body_shift, -8.0, 9.0, 6.0), shoes)
+	draw_rect(Rect2(3.0 + body_shift, -8.0, 9.0, 6.0), shoes)
+	# 躯干
+	draw_rect(Rect2(-15.0 + body_shift, -48.0, 30.0, 27.0), shirt.darkened(dim))
+	# 背包（背面/侧面可见）
+	if dir == "up":
+		draw_rect(Rect2(-11.0, -46.0, 22.0, 18.0), Color("#A9805A"))
+	elif dir == "left":
+		draw_rect(Rect2(-19.0, -45.0, 8.0, 16.0), Color("#A9805A"))
+	elif dir == "right":
+		draw_rect(Rect2(11.0, -45.0, 8.0, 16.0), Color("#A9805A"))
+	# 头
+	draw_circle(Vector2(body_shift, -62.0), 15.0, skin)
+	if dir == "up":
+		draw_circle(Vector2(body_shift, -63.0), 13.0, hair)
+	# 草帽：帽冠+帽檐
+	draw_circle(Vector2(body_shift, -70.0), 11.0, hat)
+	draw_rect(Rect2(-22.0 + body_shift, -64.0, 44.0, 5.0), hat)
+	draw_rect(Rect2(-22.0 + body_shift, -64.0, 44.0, 2.0), Color("#8A6239"))
+	# 表情
+	if dir == "down":
+		draw_circle(Vector2(-5.0 + body_shift, -60.0), 2.0, Color("#3A2A1A"))
+		draw_circle(Vector2(5.0 + body_shift, -60.0), 2.0, Color("#3A2A1A"))
+		draw_arc(Vector2(body_shift, -55.0), 4.0, 0.3, PI - 0.3, 12, Color("#3A2A1A"), 1.5)
+	elif dir == "left":
+		draw_circle(Vector2(-8.0, -60.0), 2.0, Color("#3A2A1A"))
+	elif dir == "right":
+		draw_circle(Vector2(8.0, -60.0), 2.0, Color("#3A2A1A"))
+
+
+# ---------- 资源 ----------
+
+func _draw_tree() -> void:
+	_draw_contact_shadow(22.0, 8.0)
+	var dim := 0.55 if empty_state else 1.0
+	# 树干
+	draw_rect(Rect2(-9.0, -80.0, 18.0, 80.0), Palette.WOOD.darkened(dim))
+	draw_rect(Rect2(-9.0, -80.0, 5.0, 80.0), Palette.WOOD.darkened(dim + 0.15))
+	# 树冠三层
+	draw_circle(Vector2(0.0, -130.0), 40.0, Palette.DEEP_VEGETATION.darkened(dim))
+	draw_circle(Vector2(-22.0, -108.0), 26.0, Palette.GRASS.darkened(dim))
+	draw_circle(Vector2(22.0, -108.0), 26.0, Palette.GRASS.darkened(dim))
+	draw_circle(Vector2(0.0, -98.0), 24.0, Palette.GRASS.lightened(0.05).darkened(dim))
+
+
+func _draw_stone() -> void:
+	_draw_contact_shadow(20.0, 7.0)
+	var dim := 0.55 if empty_state else 1.0
+	var c := Palette.STONE.darkened(dim)
+	draw_circle(Vector2(-12.0, -8.0), 11.0, c)
+	draw_circle(Vector2(11.0, -9.0), 13.0, c)
+	draw_circle(Vector2(0.0, -20.0), 12.0, c.lightened(0.08))
+	draw_circle(Vector2(-4.0, -24.0), 4.0, c.lightened(0.2))
+
+
+func _draw_fiber() -> void:
+	_draw_contact_shadow(16.0, 6.0)
+	var dim := 0.55 if empty_state else 1.0
+	var base := Palette.FIBER.darkened(dim)
+	for i: int in range(7):
+		var x := -18.0 + float(i) * 6.0
+		var lean := (float(i) - 3.0) * 3.0
+		draw_line(Vector2(x, -2.0), Vector2(x + lean, -30.0 - absf(lean) * 0.4), base, 3.0)
+	draw_line(Vector2(0.0, -2.0), Vector2(0.0, -26.0), base.lightened(0.1), 2.0)
+
+
+func _draw_berry() -> void:
+	_draw_contact_shadow(18.0, 7.0)
+	var dim := 0.55 if empty_state else 1.0
+	draw_circle(Vector2(0.0, -16.0), 20.0, Palette.GRASS.darkened(dim))
+	draw_circle(Vector2(-8.0, -24.0), 12.0, Palette.DEEP_VEGETATION.darkened(dim))
+	if not empty_state:
+		for p: Vector2 in [Vector2(-10.0, -12.0), Vector2(2.0, -18.0), Vector2(9.0, -8.0), Vector2(-2.0, -6.0), Vector2(6.0, -24.0)]:
+			draw_circle(p, 3.5, Palette.BERRY_RED)
+			draw_circle(p + Vector2(-1.0, -1.0), 1.0, Palette.BERRY_RED.lightened(0.3))
+
+
+func _draw_coconut() -> void:
+	_draw_contact_shadow(12.0, 5.0)
+	if empty_state:
+		return
+	draw_circle(Vector2(-7.0, -7.0), 7.5, Palette.COCONUT)
+	draw_circle(Vector2(7.0, -6.0), 6.0, Palette.COCONUT.darkened(0.1))
+	for p: Vector2 in [Vector2(-9.0, -8.0), Vector2(-6.0, -9.0), Vector2(-7.5, -6.0)]:
+		draw_circle(p, 0.9, Color("#4A3A20"))
+
+
+func _draw_campfire() -> void:
+	_draw_contact_shadow(26.0, 9.0)
+	# 石圈
+	for i: int in range(8):
+		var ang := TAU * float(i) / 8.0
+		var p := Vector2(cos(ang) * 26.0, sin(ang) * 15.0 - 8.0)
+		draw_circle(p, 6.5, Palette.STONE)
+		draw_circle(p + Vector2(-1.5, -1.5), 2.0, Palette.STONE.lightened(0.15))
+	# 交错木柴（无火焰，火焰由代码在点燃时叠加）
+	draw_set_transform(Vector2(0.0, -10.0), -0.5, Vector2.ONE)
+	draw_rect(Rect2(-16.0, -3.0, 32.0, 6.0), Palette.WOOD)
+	draw_set_transform(Vector2(0.0, -10.0), 0.5, Vector2.ONE)
+	draw_rect(Rect2(-16.0, -3.0, 32.0, 6.0), Palette.WOOD.darkened(0.1))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+func _draw_hut() -> void:
+	_draw_contact_shadow(60.0, 14.0)
+	# 墙体（占地3×3=192px，墙略窄于占地）
+	var wall := Rect2(-72.0, -118.0, 144.0, 88.0)
+	draw_rect(wall, Palette.WOOD)
+	for i: int in range(6):
+		var y := -118.0 + float(i) * 15.0
+		draw_line(Vector2(-72.0, y), Vector2(72.0, y), Palette.WOOD.darkened(0.2), 2.0)
+	draw_rect(Rect2(-72.0, -118.0, 144.0, 4.0), Palette.WOOD.darkened(0.25))
+	# 门（朝屏幕下方）
+	draw_rect(Rect2(-20.0, -70.0, 40.0, 40.0), Color("#5E3F22"))
+	draw_rect(Rect2(-16.0, -66.0, 32.0, 36.0), Color("#71502E"))
+	draw_circle(Vector2(10.0, -50.0), 2.5, Palette.UI_SELECT)
+	# 茅草屋顶
+	var roof := PackedVector2Array([Vector2(-88.0, -118.0), Vector2(0.0, -178.0), Vector2(88.0, -118.0), Vector2(72.0, -108.0), Vector2(0.0, -160.0), Vector2(-72.0, -108.0)])
+	draw_colored_polygon(roof, Color("#C9A36A"))
+	var roof2 := PackedVector2Array([Vector2(-88.0, -118.0), Vector2(0.0, -178.0), Vector2(88.0, -118.0)])
+	draw_polyline(roof2, Color("#8A6239"), 4.0)
+	# 顶饰
+	draw_circle(Vector2(0.0, -178.0), 6.0, Palette.DEEP_VEGETATION)
+
+
+func _draw_spring() -> void:
+	# 泉眼：易认的小水潭 + 蓝色水滴标记
+	draw_circle(Vector2.ZERO, 22.0, Palette.WATER_DEEP)
+	draw_circle(Vector2.ZERO, 16.0, Palette.WATER)
+	draw_circle(Vector2(-4.0, -3.0), 4.0, Color.WHITE * Color(1, 1, 1, 0.4))
+	# 水滴
+	var drop := PackedVector2Array([Vector2(0.0, -52.0), Vector2(9.0, -38.0), Vector2(-9.0, -38.0)])
+	draw_colored_polygon(drop, Color("#3AA6DD"))
+	draw_circle(Vector2(0.0, -38.0), 9.0, Color("#3AA6DD"))
+	draw_circle(Vector2(-3.0, -40.0), 2.5, Color(1, 1, 1, 0.5))
+
+
+func _draw_contact_shadow(rx: float, ry: float) -> void:
+	var n := 18
+	var pts := PackedVector2Array()
+	for i: int in range(n):
+		var a := TAU * float(i) / float(n)
+		pts.append(Vector2(cos(a) * rx, sin(a) * ry - 1.0))
+	draw_colored_polygon(pts, Palette.SHADOW)
+
+
+# ---------- 地表瓦片（程序化，供 TileMapLayer） ----------
+
+static func make_terrain_texture() -> ImageTexture:
+	## 192×64：三格 64×64（草地/沙地/海水），低对比噪声，占位用。
+	_rng.seed = 20261126
+	var img := Image.create(192, 64, false, Image.FORMAT_RGBA8)
+	var grass := Palette.GRASS
+	var sand := Palette.SAND
+	var water := Palette.WATER
+	var deep := Palette.WATER_DEEP
+	for y: int in range(64):
+		for x: int in range(192):
+			var c := grass
+			if x >= 64 and x < 128:
+				c = sand
+			elif x >= 128:
+				c = water
+			var n := _rng.randf_range(-0.035, 0.035)
+			var col := Color(c.r + n, c.g + n, c.b + n, 1.0)
+			if x >= 128 and _rng.randf() < 0.06:
+				col = deep
+			if x < 64 and _rng.randf() < 0.05:
+				col = grass.darkened(0.08)
+			img.set_pixel(x, y, col)
+	return ImageTexture.create_from_image(img)
