@@ -99,16 +99,25 @@ class BarControl:
 			draw_string(ThemeDB.fallback_font, Vector2(size.x - 44, size.y - 6), low_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Palette.BUILD_DENY)
 
 
-## 40×40 占位物品图标（正式素材接入时由 manifest 替换）。
+## 40×40 物品图标：正式素材走 TextureRect（素材包 apply_icon），占位走代码绘制。
 class PlaceholderIcon:
 	extends Control
 	var asset_id: String = ""
+	var _tex_rect: TextureRect = null
 
 	func _init(p_id: String = "") -> void:
 		asset_id = p_id
 		custom_minimum_size = Vector2(40, 40)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if Data.is_generated_art(p_id) and Data.art_library != null:
+			_tex_rect = TextureRect.new()
+			Data.art_library.apply_icon(_tex_rect, p_id)
+			_tex_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			add_child(_tex_rect)
 
 	func _draw() -> void:
+		if _tex_rect != null:
+			return
 		var c := Vector2(20, 20)
 		match asset_id:
 			"icon_axe":
@@ -137,6 +146,21 @@ class PlaceholderIcon:
 					draw_circle(p, 1.0, Color("#4A3A20"))
 			_:
 				draw_rect(Rect2(Vector2(8, 8), Vector2(24, 24)), Color.MAGENTA)
+
+
+## 建筑缩略图：直接复用建筑图等比缩放（规格：不额外生成按钮缩略图）。
+static func building_thumb(asset_id: String, thumb_size := Vector2(84, 84)) -> Control:
+	if Data.is_generated_art(asset_id) and Data.art_library != null:
+		var rect := TextureRect.new()
+		rect.texture = Data.art_library.texture_for(asset_id)
+		rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		rect.custom_minimum_size = thumb_size
+		rect.size = thumb_size
+		rect.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		return rect
+	return PlaceholderIcon.new("icon_" + asset_id)
 
 
 ## 简化小地图：静态岛屿底图 + 每帧人物/泉眼/建筑标记。

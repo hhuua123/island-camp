@@ -1,109 +1,205 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "asset_count": 21,
-  "note": "当前交接包只有概念参考图；以下21张是待生产的游戏资产，不是已交付素材。",
+  "note": "21张核心PNG已逐件生成并完成文件与静态视觉检查。保留原始像素；实际尺寸、等比缩放和近似视觉锚点见本清单。实际游戏中的遮挡、碰撞与通关验收应在接入项目后执行。",
   "assets": [
     {
       "asset_id": "hero_down",
       "category": "characters",
       "path": "assets/characters/hero_down.png",
       "required_for_visual_demo": true,
-      "status": "planned_not_generated",
+      "status": "generated_visual_checked",
       "source_canvas_px": [
-        512,
-        512
+        1254,
+        1254
       ],
       "display_canvas_px": [
         96,
         96
       ],
       "pivot_source_px": [
+        624,
+        1167
+      ],
+      "alpha_required": true,
+      "origin": "original_AI_generated",
+      "prompt_file": "docs/PRODUCTION_PROMPTS.md",
+      "version": 1,
+      "requested_source_canvas_px": [
+        512,
+        512
+      ],
+      "requested_pivot_source_px": [
         256,
         448
       ],
-      "alpha_required": true,
-      "origin": "to_be_generated",
-      "prompt_file": "docs/ART_PROMPTS.md",
-      "version": 1
+      "pivot_precision": "approximate_visual_reviewed",
+      "uniform_scale": 0.07655502392344497,
+      "sprite_centered": true,
+      "sprite_offset_source_px": [
+        3.0,
+        -540.0
+      ],
+      "runtime_validation": "Godot_texture_import_passed; consumer_game_validation_pending",
+      "generation_tool": "built-in imagegen",
+      "sha256": "230cf1b9d890d4b149b7e7b92ae937d599c92613233b3e7e3cc7f4239c9658e5",
+      "size_bytes": 826256,
+      "png_mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
     },
     {
       "asset_id": "hero_up",
       "category": "characters",
       "path": "assets/characters/hero_up.png",
       "required_for_visual_demo": true,
-      "status": "planned_not_generated",
+      "status": "generated_visual_checked",
       "source_canvas_px": [
-        512,
-        512
+        1254,
+        1254
       ],
       "display_canvas_px": [
         96,
         96
       ],
       "pivot_source_px": [
+        625,
+        1166
+      ],
+      "alpha_required": true,
+      "origin": "original_AI_generated",
+      "prompt_file": "docs/PRODUCTION_PROMPTS.md",
+      "version": 1,
+      "requested_source_canvas_px": [
+        512,
+        512
+      ],
+      "requested_pivot_source_px": [
         256,
         448
       ],
-      "alpha_required": true,
-      "origin": "to_be_generated",
-      "prompt_file": "docs/ART_PROMPTS.md",
-      "version": 1
+      "pivot_precision": "approximate_visual_reviewed",
+      "uniform_scale": 0.07655502392344497,
+      "sprite_centered": true,
+      "sprite_offset_source_px": [
+        2.0,
+        -539.0
+      ],
+      "runtime_validation": "Godot_texture_import_passed; consumer_game_validation_pending",
+      "generation_tool": "built-in imagegen",
+      "sha256": "32181b7aa273ae6de06c186d532c7c8aafe563eed146d2aad96bb82767ab24ed",
+      "size_bytes": 795513,
+      "png_mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
     },
     {
       "asset_id": "hero_left",
       "category": "characters",
       "path": "assets/characters/hero_left.png",
       "required_for_visual_demo": true,
-      "status": "planned_not_generated",
+      "status": "generated_visual_checked",
       "source_canvas_px": [
-        512,
-        512
+        1254,
+        1254
       ],
       "display_canvas_px": [
         96,
         96
       ],
       "pivot_source_px": [
+        571,
+        1167
+      ],
+      "alpha_required": true,
+      "origin": "original_AI_generated",
+      "prompt_file": "docs/PRODUCTION_PROMPTS.md",
+      "version": 1,
+      "requested_source_canvas_px": [
+        512,
+        512
+      ],
+      "requested_pivot_source_px": [
         256,
         448
       ],
-      "alpha_required": true,
-      "origin": "to_be_generated",
-      "prompt_file": "docs/ART_PROMPTS.md",
-      "version": 1
+      "pivot_precision": "approximate_visual_reviewed",
+      "uniform_scale": 0.07655502392344497,
+      "sprite_centered": true,
+      "sprite_offset_source_px": [
+        56.0,
+        -540.0
+      ],
+      "runtime_validation": "Godot_texture_import_passed; consumer_game_validation_pending",
+      "generation_tool": "built-in imagegen",
+      "sha256": "3f6a30e18f76d2b69f63433453562b68cbe8ca52970de0603c38f38e18e6ae7e",
+      "size_bytes": 652183,
+      "png_mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
     },
     {
       "asset_id": "hero_right",
       "category": "characters",
       "path": "assets/characters/hero_right.png",
       "required_for_visual_demo": true,
-      "status": "planned_not_generated",
+      "status": "generated_visual_checked",
       "source_canvas_px": [
-        512,
-        512
+        1254,
+        1254
       ],
       "display_canvas_px": [
         96,
         96
       ],
       "pivot_source_px": [
+        660,
+        1167
+      ],
+      "alpha_required": true,
+      "origin": "original_AI_generated",
+      "prompt_file": "docs/PRODUCTION_PROMPTS.md",
+      "version": 1,
+      "requested_source_canvas_px": [
+        512,
+        512
+      ],
+      "requested_pivot_source_px": [
         256,
         448
       ],
-      "alpha_required": true,
-      "origin": "to_be_generated",
-      "prompt_file": "docs/ART_PROMPTS.md",
-      "version": 1
+      "pivot_precision": "approximate_visual_reviewed",
+      "uniform_scale": 0.07655502392344497,
+      "sprite_centered": true,
+      "sprite_offset_source_px": [
+        -33.0,
+        -540.0
+      ],
+      "runtime_validation": "Godot_texture_import_passed; consumer_game_validation_pending",
+      "generation_tool": "built-in imagegen",
+      "sha256": "a445d4ad41799e41d65189829c596685060f11a022e88814c1f258e3e0c65e46",
+      "size_bytes": 654704,
+      "png_mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
     },
     {
       "asset_id": "terrain_grass",
       "category": "terrain",
       "path": "assets/terrain/terrain_grass.png",
       "required_for_visual_demo": true,
-      "status": "planned_not_generated",
+      "status": "generated_visual_checked",
       "source_canvas_px": [
-        256,
-        256
+        1254,
+        1254
       ],
       "display_canvas_px": [
         64,
@@ -114,19 +210,44 @@
         0
       ],
       "alpha_required": false,
-      "origin": "to_be_generated",
-      "prompt_file": "docs/ART_PROMPTS.md",
-      "version": 1
+      "origin": "original_AI_generated",
+      "prompt_file": "docs/PRODUCTION_PROMPTS.md",
+      "version": 1,
+      "requested_source_canvas_px": [
+        256,
+        256
+      ],
+      "requested_pivot_source_px": [
+        0,
+        0
+      ],
+      "pivot_precision": "top_left_draw_rect",
+      "uniform_scale": 0.051036682615629984,
+      "sprite_centered": true,
+      "sprite_offset_source_px": [
+        627.0,
+        627.0
+      ],
+      "runtime_validation": "Godot_texture_import_passed; consumer_game_validation_pending",
+      "generation_tool": "built-in imagegen",
+      "sha256": "ed9793f1a12d1de9fcedfcdd7771dfb5f7c61fde713747520826441523208cc7",
+      "size_bytes": 1641037,
+      "png_mode": "RGB",
+      "alpha_range": [
+        255,
+        255
+      ],
+      "draw_method": "draw_texture_rect into 64x64 world rect; do not treat the high-resolution PNG as a 64px atlas cell"
     },
     {
       "asset_id": "terrain_sand",
       "category": "terrain",
       "path": "assets/terrain/terrain_sand.png",
       "required_for_visual_demo": true,
-      "status": "planned_not_generated",
+      "status": "generated_visual_checked",
       "source_canvas_px": [
-        256,
-        256
+        1254,
+        1254
       ],
       "display_canvas_px": [
         64,
@@ -137,19 +258,44 @@
         0
       ],
       "alpha_required": false,
-      "origin": "to_be_generated",
-      "prompt_file": "docs/ART_PROMPTS.md",
-      "version": 1
+      "origin": "original_AI_generated",
+      "prompt_file": "docs/PRODUCTION_PROMPTS.md",
+      "version": 1,
+      "requested_source_canvas_px": [
+        256,
+        256
+      ],
+      "requested_pivot_source_px": [
+        0,
+        0
+      ],
+      "pivot_precision": "top_left_draw_rect",
+      "uniform_scale": 0.051036682615629984,
+      "sprite_centered": true,
+      "sprite_offset_source_px": [
+        627.0,
+        627.0
+      ],
+      "runtime_validation": "Godot_texture_import_passed; consumer_game_validation_pending",
+      "generation_tool": "built-in imagegen",
+      "sha256": "970fedbc78d7532f9f0cfcee9836eee5241ff3d99e392f4249667da613e9f1e7",
+      "size_bytes": 1610420,
+      "png_mode": "RGB",
+      "alpha_range": [
+        255,
+        255
+      ],
+      "draw_method": "draw_texture_rect into 64x64 world rect; do not treat the high-resolution PNG as a 64px atlas cell"
     },
     {
       "asset_id": "terrain_water",
       "category": "terrain",
       "path": "assets/terrain/terrain_water.png",
       "required_for_visual_demo": true,
-      "status": "planned_not_generated",
+      "status": "generated_visual_checked",
       "source_canvas_px": [
-        256,
-        256
+        1254,
+        1254
       ],
       "display_canvas_px": [
         64,
@@ -160,339 +306,702 @@
         0
       ],
       "alpha_required": false,
-      "origin": "to_be_generated",
-      "prompt_file": "docs/ART_PROMPTS.md",
-      "version": 1
+      "origin": "original_AI_generated",
+      "prompt_file": "docs/PRODUCTION_PROMPTS.md",
+      "version": 1,
+      "requested_source_canvas_px": [
+        256,
+        256
+      ],
+      "requested_pivot_source_px": [
+        0,
+        0
+      ],
+      "pivot_precision": "top_left_draw_rect",
+      "uniform_scale": 0.051036682615629984,
+      "sprite_centered": true,
+      "sprite_offset_source_px": [
+        627.0,
+        627.0
+      ],
+      "runtime_validation": "Godot_texture_import_passed; consumer_game_validation_pending",
+      "generation_tool": "built-in imagegen",
+      "sha256": "12fcb95872fcdf915bba697368f25c14056551d7e7bfd59c74b50af033f02e0c",
+      "size_bytes": 1484287,
+      "png_mode": "RGB",
+      "alpha_range": [
+        255,
+        255
+      ],
+      "draw_method": "draw_texture_rect into 64x64 world rect; do not treat the high-resolution PNG as a 64px atlas cell"
     },
     {
       "asset_id": "node_tree",
       "category": "nodes",
       "path": "assets/nodes/node_tree.png",
       "required_for_visual_demo": true,
-      "status": "planned_not_generated",
+      "status": "generated_visual_checked",
       "source_canvas_px": [
-        512,
-        768
+        1024,
+        1536
       ],
       "display_canvas_px": [
         128,
         192
       ],
       "pivot_source_px": [
+        504,
+        1270
+      ],
+      "alpha_required": true,
+      "origin": "original_AI_generated",
+      "prompt_file": "docs/PRODUCTION_PROMPTS.md",
+      "version": 1,
+      "requested_source_canvas_px": [
+        512,
+        768
+      ],
+      "requested_pivot_source_px": [
         256,
         672
       ],
-      "alpha_required": true,
-      "origin": "to_be_generated",
-      "prompt_file": "docs/ART_PROMPTS.md",
-      "version": 1
+      "pivot_precision": "approximate_visual_reviewed",
+      "uniform_scale": 0.125,
+      "sprite_centered": true,
+      "sprite_offset_source_px": [
+        8.0,
+        -502.0
+      ],
+      "runtime_validation": "Godot_texture_import_passed; consumer_game_validation_pending",
+      "generation_tool": "built-in imagegen",
+      "sha256": "71dfb1d0790b10e075e20779805c008a39f3a8a5f2d7f276f40628b2db05e444",
+      "size_bytes": 1798011,
+      "png_mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ]
     },
     {
       "asset_id": "node_stone",
       "category": "nodes",
       "path": "assets/nodes/node_stone.png",
       "required_for_visual_demo": true,
-      "status": "planned_not_generated",
+      "status": "generated_visual_checked",
       "source_canvas_px": [
-        512,
-        512
+        1254,
+        1254
       ],
       "display_canvas_px": [
         96,
         96
       ],
       "pivot_source_px": [
+        627,
+        1120
+      ],
+      "alpha_required": true,
+      "origin": "original_AI_generated",
+      "prompt_file": "docs/PRODUCTION_PROMPTS.md",
+      "version": 1,
+      "requested_source_canvas_px": [
+        512,
+        512
+      ],
+      "requested_pivot_source_px": [
         256,
         448
       ],
-      "alpha_required": true,
-      "origin": "to_be_generated",
-      "prompt_file": "docs/ART_PROMPTS.md",
-      "version": 1
+      "pivot_precision": "approximate_visual_reviewed",
+      "uniform_scale": 0.07655502392344497,
+      "sprite_centered": true,
+      "sprite_offset_source_px": [
+        0.0,
+        -493.0
+      ],
+      "runtime_validation": "Godot_texture_import_passed; consumer_game_validation_pending",
+      "generation_tool": "built-in imagegen",
+      "sha256": "d787a411d0bf0434e451cc078a055333f5266838c570856070c5f3f6d742caec",
+      "size_bytes": 371140,
+      "png_mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
     },
     {
       "asset_id": "node_fiber",
       "category": "nodes",
       "path": "assets/nodes/node_fiber.png",
       "required_for_visual_demo": true,
-      "status": "planned_not_generated",
+      "status": "generated_visual_checked",
       "source_canvas_px": [
-        512,
-        512
+        1254,
+        1254
       ],
       "display_canvas_px": [
         96,
         96
       ],
       "pivot_source_px": [
+        608,
+        1084
+      ],
+      "alpha_required": true,
+      "origin": "original_AI_generated",
+      "prompt_file": "docs/PRODUCTION_PROMPTS.md",
+      "version": 1,
+      "requested_source_canvas_px": [
+        512,
+        512
+      ],
+      "requested_pivot_source_px": [
         256,
         448
       ],
-      "alpha_required": true,
-      "origin": "to_be_generated",
-      "prompt_file": "docs/ART_PROMPTS.md",
-      "version": 1
+      "pivot_precision": "approximate_visual_reviewed",
+      "uniform_scale": 0.07655502392344497,
+      "sprite_centered": true,
+      "sprite_offset_source_px": [
+        19.0,
+        -457.0
+      ],
+      "runtime_validation": "Godot_texture_import_passed; consumer_game_validation_pending",
+      "generation_tool": "built-in imagegen",
+      "sha256": "23d3f892ccf2d7e0e2e81fc5c59ae841ac48f231b273800884e874185c19d7b9",
+      "size_bytes": 808976,
+      "png_mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
     },
     {
       "asset_id": "node_berry",
       "category": "nodes",
       "path": "assets/nodes/node_berry.png",
       "required_for_visual_demo": true,
-      "status": "planned_not_generated",
+      "status": "generated_visual_checked",
       "source_canvas_px": [
-        512,
-        512
+        1254,
+        1254
       ],
       "display_canvas_px": [
         96,
         96
       ],
       "pivot_source_px": [
+        620,
+        1020
+      ],
+      "alpha_required": true,
+      "origin": "original_AI_generated",
+      "prompt_file": "docs/PRODUCTION_PROMPTS.md",
+      "version": 1,
+      "requested_source_canvas_px": [
+        512,
+        512
+      ],
+      "requested_pivot_source_px": [
         256,
         448
       ],
-      "alpha_required": true,
-      "origin": "to_be_generated",
-      "prompt_file": "docs/ART_PROMPTS.md",
-      "version": 1
+      "pivot_precision": "approximate_visual_reviewed",
+      "uniform_scale": 0.07655502392344497,
+      "sprite_centered": true,
+      "sprite_offset_source_px": [
+        7.0,
+        -393.0
+      ],
+      "runtime_validation": "Godot_texture_import_passed; consumer_game_validation_pending",
+      "generation_tool": "built-in imagegen",
+      "sha256": "7bfad128f4c89794ae4e1ee1dc402f5f611bd88ca0951d675a5e8a6471d54381",
+      "size_bytes": 970327,
+      "png_mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
     },
     {
       "asset_id": "node_coconut",
       "category": "nodes",
       "path": "assets/nodes/node_coconut.png",
       "required_for_visual_demo": true,
-      "status": "planned_not_generated",
+      "status": "generated_visual_checked",
       "source_canvas_px": [
-        512,
-        512
+        1254,
+        1254
       ],
       "display_canvas_px": [
         96,
         96
       ],
       "pivot_source_px": [
+        625,
+        1080
+      ],
+      "alpha_required": true,
+      "origin": "original_AI_generated",
+      "prompt_file": "docs/PRODUCTION_PROMPTS.md",
+      "version": 1,
+      "requested_source_canvas_px": [
+        512,
+        512
+      ],
+      "requested_pivot_source_px": [
         256,
         448
       ],
-      "alpha_required": true,
-      "origin": "to_be_generated",
-      "prompt_file": "docs/ART_PROMPTS.md",
-      "version": 1
+      "pivot_precision": "approximate_visual_reviewed",
+      "uniform_scale": 0.07655502392344497,
+      "sprite_centered": true,
+      "sprite_offset_source_px": [
+        2.0,
+        -453.0
+      ],
+      "runtime_validation": "Godot_texture_import_passed; consumer_game_validation_pending",
+      "generation_tool": "built-in imagegen",
+      "sha256": "185c533280c49966504c68bc6478d8c1e24077f229cc47a07403c269069ce6ed",
+      "size_bytes": 265957,
+      "png_mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
     },
     {
       "asset_id": "building_campfire",
       "category": "buildings",
       "path": "assets/buildings/building_campfire.png",
       "required_for_visual_demo": true,
-      "status": "planned_not_generated",
+      "status": "generated_visual_checked",
       "source_canvas_px": [
-        512,
-        512
+        1254,
+        1254
       ],
       "display_canvas_px": [
         128,
         128
       ],
       "pivot_source_px": [
-        256,
-        448
+        610,
+        1020
       ],
       "alpha_required": true,
-      "origin": "to_be_generated",
-      "prompt_file": "docs/ART_PROMPTS.md",
+      "origin": "original_AI_generated",
+      "prompt_file": "docs/PRODUCTION_PROMPTS.md",
       "version": 1,
       "footprint_cells": [
         2,
         2
-      ]
+      ],
+      "requested_source_canvas_px": [
+        512,
+        512
+      ],
+      "requested_pivot_source_px": [
+        256,
+        448
+      ],
+      "pivot_precision": "approximate_visual_reviewed",
+      "uniform_scale": 0.10207336523125997,
+      "sprite_centered": true,
+      "sprite_offset_source_px": [
+        17.0,
+        -393.0
+      ],
+      "runtime_validation": "Godot_texture_import_passed; consumer_game_validation_pending",
+      "generation_tool": "built-in imagegen",
+      "sha256": "d8221bfa8cd9514e6c166e88afb55c04224bb26f4301e7dfb942af940764a8b9",
+      "size_bytes": 829089,
+      "png_mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "world_anchor": "south_edge_midpoint_of_logical_footprint"
     },
     {
       "asset_id": "building_hut",
       "category": "buildings",
       "path": "assets/buildings/building_hut.png",
       "required_for_visual_demo": true,
-      "status": "planned_not_generated",
+      "status": "generated_visual_checked",
       "source_canvas_px": [
-        1024,
-        1024
+        1254,
+        1254
       ],
       "display_canvas_px": [
         256,
         256
       ],
       "pivot_source_px": [
-        512,
-        896
+        617,
+        1100
       ],
       "alpha_required": true,
-      "origin": "to_be_generated",
-      "prompt_file": "docs/ART_PROMPTS.md",
+      "origin": "original_AI_generated",
+      "prompt_file": "docs/PRODUCTION_PROMPTS.md",
       "version": 1,
       "footprint_cells": [
         3,
         3
-      ]
+      ],
+      "requested_source_canvas_px": [
+        1024,
+        1024
+      ],
+      "requested_pivot_source_px": [
+        512,
+        896
+      ],
+      "pivot_precision": "approximate_visual_reviewed",
+      "uniform_scale": 0.20414673046251994,
+      "sprite_centered": true,
+      "sprite_offset_source_px": [
+        10.0,
+        -473.0
+      ],
+      "runtime_validation": "Godot_texture_import_passed; consumer_game_validation_pending",
+      "generation_tool": "built-in imagegen",
+      "sha256": "b42dd96e4a777d3e3d9a910814fa0fc79f2a6c7cedcbc23622a6db85397eb58d",
+      "size_bytes": 1169008,
+      "png_mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "world_anchor": "south_edge_midpoint_of_logical_footprint"
     },
     {
       "asset_id": "icon_axe",
       "category": "icons",
       "path": "assets/icons/icon_axe.png",
       "required_for_visual_demo": true,
-      "status": "planned_not_generated",
+      "status": "generated_visual_checked",
       "source_canvas_px": [
-        256,
-        256
+        1254,
+        1254
       ],
       "display_canvas_px": [
         40,
         40
       ],
       "pivot_source_px": [
+        627.0,
+        627.0
+      ],
+      "alpha_required": true,
+      "origin": "original_AI_generated",
+      "prompt_file": "docs/PRODUCTION_PROMPTS.md",
+      "version": 1,
+      "requested_source_canvas_px": [
+        256,
+        256
+      ],
+      "requested_pivot_source_px": [
         128,
         128
       ],
-      "alpha_required": true,
-      "origin": "to_be_generated",
-      "prompt_file": "docs/ART_PROMPTS.md",
-      "version": 1
+      "pivot_precision": "canvas_center",
+      "uniform_scale": 0.03189792663476874,
+      "sprite_centered": true,
+      "sprite_offset_source_px": [
+        0.0,
+        0.0
+      ],
+      "runtime_validation": "Godot_texture_import_passed; consumer_game_validation_pending",
+      "generation_tool": "built-in imagegen",
+      "sha256": "45dde0632077b5643e7ab037e5b1d19f84c6ded1cc281089f9d091c19deaeb0c",
+      "size_bytes": 543190,
+      "png_mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
     },
     {
       "asset_id": "icon_wood",
       "category": "icons",
       "path": "assets/icons/icon_wood.png",
       "required_for_visual_demo": true,
-      "status": "planned_not_generated",
+      "status": "generated_visual_checked",
       "source_canvas_px": [
-        256,
-        256
+        1254,
+        1254
       ],
       "display_canvas_px": [
         40,
         40
       ],
       "pivot_source_px": [
+        627.0,
+        627.0
+      ],
+      "alpha_required": true,
+      "origin": "original_AI_generated",
+      "prompt_file": "docs/PRODUCTION_PROMPTS.md",
+      "version": 1,
+      "requested_source_canvas_px": [
+        256,
+        256
+      ],
+      "requested_pivot_source_px": [
         128,
         128
       ],
-      "alpha_required": true,
-      "origin": "to_be_generated",
-      "prompt_file": "docs/ART_PROMPTS.md",
-      "version": 1
+      "pivot_precision": "canvas_center",
+      "uniform_scale": 0.03189792663476874,
+      "sprite_centered": true,
+      "sprite_offset_source_px": [
+        0.0,
+        0.0
+      ],
+      "runtime_validation": "Godot_texture_import_passed; consumer_game_validation_pending",
+      "generation_tool": "built-in imagegen",
+      "sha256": "090014bde2b9174ebedfb4b43747aba3e3cfb66771b62da21344c0d443546d7d",
+      "size_bytes": 846601,
+      "png_mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
     },
     {
       "asset_id": "icon_stone",
       "category": "icons",
       "path": "assets/icons/icon_stone.png",
       "required_for_visual_demo": true,
-      "status": "planned_not_generated",
+      "status": "generated_visual_checked",
       "source_canvas_px": [
-        256,
-        256
+        1254,
+        1254
       ],
       "display_canvas_px": [
         40,
         40
       ],
       "pivot_source_px": [
+        627.0,
+        627.0
+      ],
+      "alpha_required": true,
+      "origin": "original_AI_generated",
+      "prompt_file": "docs/PRODUCTION_PROMPTS.md",
+      "version": 1,
+      "requested_source_canvas_px": [
+        256,
+        256
+      ],
+      "requested_pivot_source_px": [
         128,
         128
       ],
-      "alpha_required": true,
-      "origin": "to_be_generated",
-      "prompt_file": "docs/ART_PROMPTS.md",
-      "version": 1
+      "pivot_precision": "canvas_center",
+      "uniform_scale": 0.03189792663476874,
+      "sprite_centered": true,
+      "sprite_offset_source_px": [
+        0.0,
+        0.0
+      ],
+      "runtime_validation": "Godot_texture_import_passed; consumer_game_validation_pending",
+      "generation_tool": "built-in imagegen",
+      "sha256": "320d1708bd5d58dd4fddab0f134d7c4ed18adcbf21cc2160144f51c8fdcd4b5c",
+      "size_bytes": 760714,
+      "png_mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
     },
     {
       "asset_id": "icon_fiber",
       "category": "icons",
       "path": "assets/icons/icon_fiber.png",
       "required_for_visual_demo": true,
-      "status": "planned_not_generated",
+      "status": "generated_visual_checked",
       "source_canvas_px": [
-        256,
-        256
+        1254,
+        1254
       ],
       "display_canvas_px": [
         40,
         40
       ],
       "pivot_source_px": [
+        627.0,
+        627.0
+      ],
+      "alpha_required": true,
+      "origin": "original_AI_generated",
+      "prompt_file": "docs/PRODUCTION_PROMPTS.md",
+      "version": 1,
+      "requested_source_canvas_px": [
+        256,
+        256
+      ],
+      "requested_pivot_source_px": [
         128,
         128
       ],
-      "alpha_required": true,
-      "origin": "to_be_generated",
-      "prompt_file": "docs/ART_PROMPTS.md",
-      "version": 1
+      "pivot_precision": "canvas_center",
+      "uniform_scale": 0.03189792663476874,
+      "sprite_centered": true,
+      "sprite_offset_source_px": [
+        0.0,
+        0.0
+      ],
+      "runtime_validation": "Godot_texture_import_passed; consumer_game_validation_pending",
+      "generation_tool": "built-in imagegen",
+      "sha256": "cc96759b5f42a3ed4b85e7c700f6f95f7ddf10275ee87c1ac14add7fa865181c",
+      "size_bytes": 641928,
+      "png_mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
     },
     {
       "asset_id": "icon_rope",
       "category": "icons",
       "path": "assets/icons/icon_rope.png",
       "required_for_visual_demo": true,
-      "status": "planned_not_generated",
+      "status": "generated_visual_checked",
       "source_canvas_px": [
-        256,
-        256
+        1254,
+        1254
       ],
       "display_canvas_px": [
         40,
         40
       ],
       "pivot_source_px": [
+        627.0,
+        627.0
+      ],
+      "alpha_required": true,
+      "origin": "original_AI_generated",
+      "prompt_file": "docs/PRODUCTION_PROMPTS.md",
+      "version": 1,
+      "requested_source_canvas_px": [
+        256,
+        256
+      ],
+      "requested_pivot_source_px": [
         128,
         128
       ],
-      "alpha_required": true,
-      "origin": "to_be_generated",
-      "prompt_file": "docs/ART_PROMPTS.md",
-      "version": 1
+      "pivot_precision": "canvas_center",
+      "uniform_scale": 0.03189792663476874,
+      "sprite_centered": true,
+      "sprite_offset_source_px": [
+        0.0,
+        0.0
+      ],
+      "runtime_validation": "Godot_texture_import_passed; consumer_game_validation_pending",
+      "generation_tool": "built-in imagegen",
+      "sha256": "3f5563ed905aac6e3c1c323245934f4dea6f066d2b3ea0eaf5d9c90e014fad81",
+      "size_bytes": 977348,
+      "png_mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
     },
     {
       "asset_id": "icon_berry",
       "category": "icons",
       "path": "assets/icons/icon_berry.png",
       "required_for_visual_demo": true,
-      "status": "planned_not_generated",
+      "status": "generated_visual_checked",
       "source_canvas_px": [
-        256,
-        256
+        1254,
+        1254
       ],
       "display_canvas_px": [
         40,
         40
       ],
       "pivot_source_px": [
+        627.0,
+        627.0
+      ],
+      "alpha_required": true,
+      "origin": "original_AI_generated",
+      "prompt_file": "docs/PRODUCTION_PROMPTS.md",
+      "version": 1,
+      "requested_source_canvas_px": [
+        256,
+        256
+      ],
+      "requested_pivot_source_px": [
         128,
         128
       ],
-      "alpha_required": true,
-      "origin": "to_be_generated",
-      "prompt_file": "docs/ART_PROMPTS.md",
-      "version": 1
+      "pivot_precision": "canvas_center",
+      "uniform_scale": 0.03189792663476874,
+      "sprite_centered": true,
+      "sprite_offset_source_px": [
+        0.0,
+        0.0
+      ],
+      "runtime_validation": "Godot_texture_import_passed; consumer_game_validation_pending",
+      "generation_tool": "built-in imagegen",
+      "sha256": "eb8d216486b84a88ae1f78b137db2ac3f8fec863a3c87e08f049d79a3976d43e",
+      "size_bytes": 857470,
+      "png_mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
     },
     {
       "asset_id": "icon_coconut",
       "category": "icons",
       "path": "assets/icons/icon_coconut.png",
       "required_for_visual_demo": true,
-      "status": "planned_not_generated",
+      "status": "generated_visual_checked",
       "source_canvas_px": [
-        256,
-        256
+        1254,
+        1254
       ],
       "display_canvas_px": [
         40,
         40
       ],
       "pivot_source_px": [
+        627.0,
+        627.0
+      ],
+      "alpha_required": true,
+      "origin": "original_AI_generated",
+      "prompt_file": "docs/PRODUCTION_PROMPTS.md",
+      "version": 1,
+      "requested_source_canvas_px": [
+        256,
+        256
+      ],
+      "requested_pivot_source_px": [
         128,
         128
       ],
-      "alpha_required": true,
-      "origin": "to_be_generated",
-      "prompt_file": "docs/ART_PROMPTS.md",
-      "version": 1
+      "pivot_precision": "canvas_center",
+      "uniform_scale": 0.03189792663476874,
+      "sprite_centered": true,
+      "sprite_offset_source_px": [
+        0.0,
+        0.0
+      ],
+      "runtime_validation": "Godot_texture_import_passed; consumer_game_validation_pending",
+      "generation_tool": "built-in imagegen",
+      "sha256": "fe2db3c7ba70dad3e67c0188f5f3aac6e8a77d5881645772050c101dc0f34df3",
+      "size_bytes": 1069373,
+      "png_mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
     }
   ],
   "engine_drawn": [
@@ -512,5 +1021,10 @@
     "status": "required_not_bundled",
     "official_source": "https://github.com/notofonts/noto-cjk",
     "license_file": "assets/fonts/LICENSE.txt"
-  }
+  },
+  "pack_version": "1.0.0",
+  "production_date": "2026-11-28",
+  "pixel_processing": "none; original generated PNG pixels preserved",
+  "generation_method": "built-in imagegen; one call per asset, with one tree revision",
+  "runtime_integration_status": "isolated_Godot_4.7.2_import_and_visual_mapping_passed; consumer_game_validation_pending"
 }

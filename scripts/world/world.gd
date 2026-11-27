@@ -76,7 +76,7 @@ func _build_terrain() -> void:
 	var ts := TileSet.new()
 	ts.tile_size = Vector2i(Data.grid_px, Data.grid_px)
 	var src := TileSetAtlasSource.new()
-	src.texture = PlaceholderArt.make_terrain_texture()
+	src.texture = _make_terrain_atlas()
 	src.texture_region_size = Vector2i(Data.grid_px, Data.grid_px)
 	src.create_tile(Vector2i(0, 0))
 	src.create_tile(Vector2i(1, 0))
@@ -89,6 +89,27 @@ func _build_terrain() -> void:
 			var t: Data.Terrain = Data.terrain_at(Vector2i(x, y))
 			var atlas := Vector2i(int(t), 0)
 			tile_layer.set_cell(Vector2i(x, y), 0, atlas)
+
+
+func _make_terrain_atlas() -> Texture2D:
+	## 正式地表：三张高分辨率整图（1254×1254）各缩为一张 64×64 瓦片。
+	## 逻辑格子/碰撞/海岸规则仍按 64×64 设计（素材包 GODOT_INTEGRATION §3）。
+	var ids: Array[String] = ["terrain_grass", "terrain_sand", "terrain_water"]
+	var atlas := Image.create(192, 64, false, Image.FORMAT_RGBA8)
+	var any_loaded := false
+	for i: int in range(ids.size()):
+		if not Data.is_generated_art(ids[i]):
+			continue
+		var tex: Texture2D = Data.art_library.texture_for(ids[i])
+		if tex == null:
+			continue
+		var img := tex.get_image()
+		img.resize(64, 64, Image.INTERPOLATE_LANCZOS)
+		atlas.blit_rect(img, Rect2i(0, 0, 64, 64), Vector2i(i * 64, 0))
+		any_loaded = true
+	if any_loaded:
+		return ImageTexture.create_from_image(atlas)
+	return PlaceholderArt.make_terrain_texture()  # 兜底：代码占位瓦片
 
 
 func _build_night_layer() -> void:

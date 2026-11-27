@@ -47,11 +47,11 @@ func _process(delta: float) -> void:
 
 
 func _draw_flame() -> void:
-	# 程序火焰：篝火点燃后常亮并轻微变化（素材基底不含火焰）
-	var base_y := -34.0
-	var flicker := sin(flame_t * 9.0) * 4.0 + sin(flame_t * 13.7) * 3.0
-	var h := 40.0 + flicker
-	var w := 18.0 + flicker * 0.3
+	# 程序火焰：素材篝火只含石圈木柴；点燃后常亮并轻微变化
+	var base_y := -24.0
+	var flicker := sin(flame_t * 9.0) * 3.5 + sin(flame_t * 13.7) * 2.5
+	var h := 34.0 + flicker
+	var w := 15.0 + flicker * 0.3
 	var pts := PackedVector2Array([
 		Vector2(-w, base_y),
 		Vector2(0.0, base_y - h),
@@ -65,4 +65,4 @@ func _draw_flame() -> void:
 	])
 	draw_colored_polygon(pts2, Color("#FBD37A"))
 	# 光晕
-	draw_circle(Vector2(0.0, base_y - 6.0), 52.0 + flicker, Color(1.0, 0.72, 0.35, 0.12))
+	draw_circle(Vector2(0.0, base_y - 4.0), 46.0 + flicker, Color(1.0, 0.72, 0.35, 0.12))

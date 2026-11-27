@@ -1,0 +1,1529 @@
+{
+  "read_only": true,
+  "source_manifest": "original handoff v1 / data/asset_manifest.json",
+  "expected_count": 21,
+  "png_file_count_under_assets": 21,
+  "present_expected_count": 21,
+  "missing_count": 0,
+  "failed_count": 0,
+  "unexpected_png_files": [],
+  "assets": [
+    {
+      "asset_id": "hero_down",
+      "path": "assets/characters/hero_down.png",
+      "bytes": 826256,
+      "sha256": "230cf1b9d890d4b149b7e7b92ae937d599c92613233b3e7e3cc7f4239c9658e5",
+      "format": "PNG",
+      "mode": "RGBA",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frame_count": 1,
+      "alpha_channel_present": true,
+      "transparency_metadata_present": false,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 1198363,
+      "semitransparent_pixels": 373823,
+      "opaque_pixels": 330,
+      "transparent_fraction": 0.762067,
+      "nonopaque_fraction": 0.99979,
+      "alpha_bounds": {
+        "gt_16": [
+          316,
+          71,
+          923,
+          1169
+        ],
+        "gt_128": [
+          317,
+          72,
+          922,
+          1168
+        ]
+      },
+      "edge_pixels": {
+        "gt_16": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "gt_128": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "requested_source_canvas_px": [
+        512,
+        512
+      ],
+      "matches_requested_canvas": false,
+      "display_canvas_px": [
+        96,
+        96
+      ],
+      "raw_canvas_fit_scale_xy": [
+        0.07655502,
+        0.07655502
+      ],
+      "uniform_canvas_fit_scale": 0.07655502,
+      "anchor_validation": "visual_review_required_not_inferred_from_alpha_bounds",
+      "status": "inspected",
+      "errors": [],
+      "warnings": [
+        "actual_canvas_differs_from_design_target_use_import_mapping"
+      ]
+    },
+    {
+      "asset_id": "hero_up",
+      "path": "assets/characters/hero_up.png",
+      "bytes": 795513,
+      "sha256": "32181b7aa273ae6de06c186d532c7c8aafe563eed146d2aad96bb82767ab24ed",
+      "format": "PNG",
+      "mode": "RGBA",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frame_count": 1,
+      "alpha_channel_present": true,
+      "transparency_metadata_present": false,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 1217263,
+      "semitransparent_pixels": 354534,
+      "opaque_pixels": 719,
+      "transparent_fraction": 0.774086,
+      "nonopaque_fraction": 0.999543,
+      "alpha_bounds": {
+        "gt_16": [
+          339,
+          70,
+          913,
+          1167
+        ],
+        "gt_128": [
+          340,
+          71,
+          912,
+          1167
+        ]
+      },
+      "edge_pixels": {
+        "gt_16": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "gt_128": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "requested_source_canvas_px": [
+        512,
+        512
+      ],
+      "matches_requested_canvas": false,
+      "display_canvas_px": [
+        96,
+        96
+      ],
+      "raw_canvas_fit_scale_xy": [
+        0.07655502,
+        0.07655502
+      ],
+      "uniform_canvas_fit_scale": 0.07655502,
+      "anchor_validation": "visual_review_required_not_inferred_from_alpha_bounds",
+      "status": "inspected",
+      "errors": [],
+      "warnings": [
+        "actual_canvas_differs_from_design_target_use_import_mapping"
+      ]
+    },
+    {
+      "asset_id": "hero_left",
+      "path": "assets/characters/hero_left.png",
+      "bytes": 652183,
+      "sha256": "3f6a30e18f76d2b69f63433453562b68cbe8ca52970de0603c38f38e18e6ae7e",
+      "format": "PNG",
+      "mode": "RGBA",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frame_count": 1,
+      "alpha_channel_present": true,
+      "transparency_metadata_present": false,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 1278374,
+      "semitransparent_pixels": 293421,
+      "opaque_pixels": 721,
+      "transparent_fraction": 0.812948,
+      "nonopaque_fraction": 0.999541,
+      "alpha_bounds": {
+        "gt_16": [
+          348,
+          62,
+          909,
+          1168
+        ],
+        "gt_128": [
+          349,
+          63,
+          908,
+          1168
+        ]
+      },
+      "edge_pixels": {
+        "gt_16": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "gt_128": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "requested_source_canvas_px": [
+        512,
+        512
+      ],
+      "matches_requested_canvas": false,
+      "display_canvas_px": [
+        96,
+        96
+      ],
+      "raw_canvas_fit_scale_xy": [
+        0.07655502,
+        0.07655502
+      ],
+      "uniform_canvas_fit_scale": 0.07655502,
+      "anchor_validation": "visual_review_required_not_inferred_from_alpha_bounds",
+      "status": "inspected",
+      "errors": [],
+      "warnings": [
+        "actual_canvas_differs_from_design_target_use_import_mapping"
+      ]
+    },
+    {
+      "asset_id": "hero_right",
+      "path": "assets/characters/hero_right.png",
+      "bytes": 654704,
+      "sha256": "a445d4ad41799e41d65189829c596685060f11a022e88814c1f258e3e0c65e46",
+      "format": "PNG",
+      "mode": "RGBA",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frame_count": 1,
+      "alpha_channel_present": true,
+      "transparency_metadata_present": false,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 1276193,
+      "semitransparent_pixels": 295208,
+      "opaque_pixels": 1115,
+      "transparent_fraction": 0.811561,
+      "nonopaque_fraction": 0.999291,
+      "alpha_bounds": {
+        "gt_16": [
+          326,
+          62,
+          884,
+          1169
+        ],
+        "gt_128": [
+          327,
+          62,
+          883,
+          1168
+        ]
+      },
+      "edge_pixels": {
+        "gt_16": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "gt_128": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "requested_source_canvas_px": [
+        512,
+        512
+      ],
+      "matches_requested_canvas": false,
+      "display_canvas_px": [
+        96,
+        96
+      ],
+      "raw_canvas_fit_scale_xy": [
+        0.07655502,
+        0.07655502
+      ],
+      "uniform_canvas_fit_scale": 0.07655502,
+      "anchor_validation": "visual_review_required_not_inferred_from_alpha_bounds",
+      "status": "inspected",
+      "errors": [],
+      "warnings": [
+        "actual_canvas_differs_from_design_target_use_import_mapping"
+      ]
+    },
+    {
+      "asset_id": "terrain_grass",
+      "path": "assets/terrain/terrain_grass.png",
+      "bytes": 1641037,
+      "sha256": "ed9793f1a12d1de9fcedfcdd7771dfb5f7c61fde713747520826441523208cc7",
+      "format": "PNG",
+      "mode": "RGB",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frame_count": 1,
+      "alpha_channel_present": false,
+      "transparency_metadata_present": false,
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "transparent_pixels": 0,
+      "semitransparent_pixels": 0,
+      "opaque_pixels": 1572516,
+      "transparent_fraction": 0.0,
+      "nonopaque_fraction": 0.0,
+      "alpha_bounds": {
+        "gt_16": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "gt_128": [
+          0,
+          0,
+          1254,
+          1254
+        ]
+      },
+      "edge_pixels": {
+        "gt_16": {
+          "top": 1254,
+          "bottom": 1254,
+          "left": 1254,
+          "right": 1254
+        },
+        "gt_128": {
+          "top": 1254,
+          "bottom": 1254,
+          "left": 1254,
+          "right": 1254
+        }
+      },
+      "requested_source_canvas_px": [
+        256,
+        256
+      ],
+      "matches_requested_canvas": false,
+      "display_canvas_px": [
+        64,
+        64
+      ],
+      "raw_canvas_fit_scale_xy": [
+        0.05103668,
+        0.05103668
+      ],
+      "uniform_canvas_fit_scale": 0.05103668,
+      "anchor_validation": "visual_review_required_not_inferred_from_alpha_bounds",
+      "status": "inspected",
+      "errors": [],
+      "warnings": [
+        "actual_canvas_differs_from_design_target_use_import_mapping"
+      ]
+    },
+    {
+      "asset_id": "terrain_sand",
+      "path": "assets/terrain/terrain_sand.png",
+      "bytes": 1610420,
+      "sha256": "970fedbc78d7532f9f0cfcee9836eee5241ff3d99e392f4249667da613e9f1e7",
+      "format": "PNG",
+      "mode": "RGB",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frame_count": 1,
+      "alpha_channel_present": false,
+      "transparency_metadata_present": false,
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "transparent_pixels": 0,
+      "semitransparent_pixels": 0,
+      "opaque_pixels": 1572516,
+      "transparent_fraction": 0.0,
+      "nonopaque_fraction": 0.0,
+      "alpha_bounds": {
+        "gt_16": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "gt_128": [
+          0,
+          0,
+          1254,
+          1254
+        ]
+      },
+      "edge_pixels": {
+        "gt_16": {
+          "top": 1254,
+          "bottom": 1254,
+          "left": 1254,
+          "right": 1254
+        },
+        "gt_128": {
+          "top": 1254,
+          "bottom": 1254,
+          "left": 1254,
+          "right": 1254
+        }
+      },
+      "requested_source_canvas_px": [
+        256,
+        256
+      ],
+      "matches_requested_canvas": false,
+      "display_canvas_px": [
+        64,
+        64
+      ],
+      "raw_canvas_fit_scale_xy": [
+        0.05103668,
+        0.05103668
+      ],
+      "uniform_canvas_fit_scale": 0.05103668,
+      "anchor_validation": "visual_review_required_not_inferred_from_alpha_bounds",
+      "status": "inspected",
+      "errors": [],
+      "warnings": [
+        "actual_canvas_differs_from_design_target_use_import_mapping"
+      ]
+    },
+    {
+      "asset_id": "terrain_water",
+      "path": "assets/terrain/terrain_water.png",
+      "bytes": 1484287,
+      "sha256": "12fcb95872fcdf915bba697368f25c14056551d7e7bfd59c74b50af033f02e0c",
+      "format": "PNG",
+      "mode": "RGB",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frame_count": 1,
+      "alpha_channel_present": false,
+      "transparency_metadata_present": false,
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "transparent_pixels": 0,
+      "semitransparent_pixels": 0,
+      "opaque_pixels": 1572516,
+      "transparent_fraction": 0.0,
+      "nonopaque_fraction": 0.0,
+      "alpha_bounds": {
+        "gt_16": [
+          0,
+          0,
+          1254,
+          1254
+        ],
+        "gt_128": [
+          0,
+          0,
+          1254,
+          1254
+        ]
+      },
+      "edge_pixels": {
+        "gt_16": {
+          "top": 1254,
+          "bottom": 1254,
+          "left": 1254,
+          "right": 1254
+        },
+        "gt_128": {
+          "top": 1254,
+          "bottom": 1254,
+          "left": 1254,
+          "right": 1254
+        }
+      },
+      "requested_source_canvas_px": [
+        256,
+        256
+      ],
+      "matches_requested_canvas": false,
+      "display_canvas_px": [
+        64,
+        64
+      ],
+      "raw_canvas_fit_scale_xy": [
+        0.05103668,
+        0.05103668
+      ],
+      "uniform_canvas_fit_scale": 0.05103668,
+      "anchor_validation": "visual_review_required_not_inferred_from_alpha_bounds",
+      "status": "inspected",
+      "errors": [],
+      "warnings": [
+        "actual_canvas_differs_from_design_target_use_import_mapping"
+      ]
+    },
+    {
+      "asset_id": "node_tree",
+      "path": "assets/nodes/node_tree.png",
+      "bytes": 1798011,
+      "sha256": "71dfb1d0790b10e075e20779805c008a39f3a8a5f2d7f276f40628b2db05e444",
+      "format": "PNG",
+      "mode": "RGBA",
+      "size_px": [
+        1024,
+        1536
+      ],
+      "frame_count": 1,
+      "alpha_channel_present": true,
+      "transparency_metadata_present": false,
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "transparent_pixels": 931424,
+      "semitransparent_pixels": 641440,
+      "opaque_pixels": 0,
+      "transparent_fraction": 0.592183,
+      "nonopaque_fraction": 1.0,
+      "alpha_bounds": {
+        "gt_16": [
+          23,
+          159,
+          1001,
+          1317
+        ],
+        "gt_128": [
+          24,
+          159,
+          1000,
+          1316
+        ]
+      },
+      "edge_pixels": {
+        "gt_16": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "gt_128": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "requested_source_canvas_px": [
+        512,
+        768
+      ],
+      "matches_requested_canvas": false,
+      "display_canvas_px": [
+        128,
+        192
+      ],
+      "raw_canvas_fit_scale_xy": [
+        0.125,
+        0.125
+      ],
+      "uniform_canvas_fit_scale": 0.125,
+      "anchor_validation": "visual_review_required_not_inferred_from_alpha_bounds",
+      "status": "inspected",
+      "errors": [],
+      "warnings": [
+        "actual_canvas_differs_from_design_target_use_import_mapping"
+      ]
+    },
+    {
+      "asset_id": "node_stone",
+      "path": "assets/nodes/node_stone.png",
+      "bytes": 371140,
+      "sha256": "d787a411d0bf0434e451cc078a055333f5266838c570856070c5f3f6d742caec",
+      "format": "PNG",
+      "mode": "RGBA",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frame_count": 1,
+      "alpha_channel_present": true,
+      "transparency_metadata_present": false,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 1386284,
+      "semitransparent_pixels": 185797,
+      "opaque_pixels": 435,
+      "transparent_fraction": 0.881571,
+      "nonopaque_fraction": 0.999723,
+      "alpha_bounds": {
+        "gt_16": [
+          297,
+          722,
+          956,
+          1130
+        ],
+        "gt_128": [
+          298,
+          722,
+          956,
+          1129
+        ]
+      },
+      "edge_pixels": {
+        "gt_16": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "gt_128": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "requested_source_canvas_px": [
+        512,
+        512
+      ],
+      "matches_requested_canvas": false,
+      "display_canvas_px": [
+        96,
+        96
+      ],
+      "raw_canvas_fit_scale_xy": [
+        0.07655502,
+        0.07655502
+      ],
+      "uniform_canvas_fit_scale": 0.07655502,
+      "anchor_validation": "visual_review_required_not_inferred_from_alpha_bounds",
+      "status": "inspected",
+      "errors": [],
+      "warnings": [
+        "actual_canvas_differs_from_design_target_use_import_mapping"
+      ]
+    },
+    {
+      "asset_id": "node_fiber",
+      "path": "assets/nodes/node_fiber.png",
+      "bytes": 808976,
+      "sha256": "23d3f892ccf2d7e0e2e81fc5c59ae841ac48f231b273800884e874185c19d7b9",
+      "format": "PNG",
+      "mode": "RGBA",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frame_count": 1,
+      "alpha_channel_present": true,
+      "transparency_metadata_present": false,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 1210053,
+      "semitransparent_pixels": 361387,
+      "opaque_pixels": 1076,
+      "transparent_fraction": 0.769501,
+      "nonopaque_fraction": 0.999316,
+      "alpha_bounds": {
+        "gt_16": [
+          142,
+          274,
+          1102,
+          1089
+        ],
+        "gt_128": [
+          143,
+          274,
+          1102,
+          1088
+        ]
+      },
+      "edge_pixels": {
+        "gt_16": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "gt_128": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "requested_source_canvas_px": [
+        512,
+        512
+      ],
+      "matches_requested_canvas": false,
+      "display_canvas_px": [
+        96,
+        96
+      ],
+      "raw_canvas_fit_scale_xy": [
+        0.07655502,
+        0.07655502
+      ],
+      "uniform_canvas_fit_scale": 0.07655502,
+      "anchor_validation": "visual_review_required_not_inferred_from_alpha_bounds",
+      "status": "inspected",
+      "errors": [],
+      "warnings": [
+        "actual_canvas_differs_from_design_target_use_import_mapping"
+      ]
+    },
+    {
+      "asset_id": "node_berry",
+      "path": "assets/nodes/node_berry.png",
+      "bytes": 970327,
+      "sha256": "7bfad128f4c89794ae4e1ee1dc402f5f611bd88ca0951d675a5e8a6471d54381",
+      "format": "PNG",
+      "mode": "RGBA",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frame_count": 1,
+      "alpha_channel_present": true,
+      "transparency_metadata_present": false,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 1076099,
+      "semitransparent_pixels": 495681,
+      "opaque_pixels": 736,
+      "transparent_fraction": 0.684317,
+      "nonopaque_fraction": 0.999532,
+      "alpha_bounds": {
+        "gt_16": [
+          133,
+          329,
+          1115,
+          1029
+        ],
+        "gt_128": [
+          134,
+          330,
+          1114,
+          1029
+        ]
+      },
+      "edge_pixels": {
+        "gt_16": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "gt_128": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "requested_source_canvas_px": [
+        512,
+        512
+      ],
+      "matches_requested_canvas": false,
+      "display_canvas_px": [
+        96,
+        96
+      ],
+      "raw_canvas_fit_scale_xy": [
+        0.07655502,
+        0.07655502
+      ],
+      "uniform_canvas_fit_scale": 0.07655502,
+      "anchor_validation": "visual_review_required_not_inferred_from_alpha_bounds",
+      "status": "inspected",
+      "errors": [],
+      "warnings": [
+        "actual_canvas_differs_from_design_target_use_import_mapping"
+      ]
+    },
+    {
+      "asset_id": "node_coconut",
+      "path": "assets/nodes/node_coconut.png",
+      "bytes": 265957,
+      "sha256": "185c533280c49966504c68bc6478d8c1e24077f229cc47a07403c269069ce6ed",
+      "format": "PNG",
+      "mode": "RGBA",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frame_count": 1,
+      "alpha_channel_present": true,
+      "transparency_metadata_present": false,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 1470816,
+      "semitransparent_pixels": 101625,
+      "opaque_pixels": 75,
+      "transparent_fraction": 0.935327,
+      "nonopaque_fraction": 0.999952,
+      "alpha_bounds": {
+        "gt_16": [
+          404,
+          778,
+          847,
+          1089
+        ],
+        "gt_128": [
+          405,
+          779,
+          846,
+          1088
+        ]
+      },
+      "edge_pixels": {
+        "gt_16": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "gt_128": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "requested_source_canvas_px": [
+        512,
+        512
+      ],
+      "matches_requested_canvas": false,
+      "display_canvas_px": [
+        96,
+        96
+      ],
+      "raw_canvas_fit_scale_xy": [
+        0.07655502,
+        0.07655502
+      ],
+      "uniform_canvas_fit_scale": 0.07655502,
+      "anchor_validation": "visual_review_required_not_inferred_from_alpha_bounds",
+      "status": "inspected",
+      "errors": [],
+      "warnings": [
+        "actual_canvas_differs_from_design_target_use_import_mapping"
+      ]
+    },
+    {
+      "asset_id": "building_campfire",
+      "path": "assets/buildings/building_campfire.png",
+      "bytes": 829089,
+      "sha256": "d8221bfa8cd9514e6c166e88afb55c04224bb26f4301e7dfb942af940764a8b9",
+      "format": "PNG",
+      "mode": "RGBA",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frame_count": 1,
+      "alpha_channel_present": true,
+      "transparency_metadata_present": false,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 1143619,
+      "semitransparent_pixels": 428345,
+      "opaque_pixels": 552,
+      "transparent_fraction": 0.727254,
+      "nonopaque_fraction": 0.999649,
+      "alpha_bounds": {
+        "gt_16": [
+          130,
+          436,
+          1121,
+          1022
+        ],
+        "gt_128": [
+          131,
+          437,
+          1120,
+          1021
+        ]
+      },
+      "edge_pixels": {
+        "gt_16": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "gt_128": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "requested_source_canvas_px": [
+        512,
+        512
+      ],
+      "matches_requested_canvas": false,
+      "display_canvas_px": [
+        128,
+        128
+      ],
+      "raw_canvas_fit_scale_xy": [
+        0.10207337,
+        0.10207337
+      ],
+      "uniform_canvas_fit_scale": 0.10207337,
+      "anchor_validation": "visual_review_required_not_inferred_from_alpha_bounds",
+      "status": "inspected",
+      "errors": [],
+      "warnings": [
+        "actual_canvas_differs_from_design_target_use_import_mapping"
+      ]
+    },
+    {
+      "asset_id": "building_hut",
+      "path": "assets/buildings/building_hut.png",
+      "bytes": 1169008,
+      "sha256": "b42dd96e4a777d3e3d9a910814fa0fc79f2a6c7cedcbc23622a6db85397eb58d",
+      "format": "PNG",
+      "mode": "RGBA",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frame_count": 1,
+      "alpha_channel_present": true,
+      "transparency_metadata_present": false,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 940432,
+      "semitransparent_pixels": 631654,
+      "opaque_pixels": 430,
+      "transparent_fraction": 0.598043,
+      "nonopaque_fraction": 0.999727,
+      "alpha_bounds": {
+        "gt_16": [
+          187,
+          121,
+          1067,
+          1104
+        ],
+        "gt_128": [
+          188,
+          122,
+          1067,
+          1103
+        ]
+      },
+      "edge_pixels": {
+        "gt_16": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "gt_128": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "requested_source_canvas_px": [
+        1024,
+        1024
+      ],
+      "matches_requested_canvas": false,
+      "display_canvas_px": [
+        256,
+        256
+      ],
+      "raw_canvas_fit_scale_xy": [
+        0.20414673,
+        0.20414673
+      ],
+      "uniform_canvas_fit_scale": 0.20414673,
+      "anchor_validation": "visual_review_required_not_inferred_from_alpha_bounds",
+      "status": "inspected",
+      "errors": [],
+      "warnings": [
+        "actual_canvas_differs_from_design_target_use_import_mapping"
+      ]
+    },
+    {
+      "asset_id": "icon_axe",
+      "path": "assets/icons/icon_axe.png",
+      "bytes": 543190,
+      "sha256": "45dde0632077b5643e7ab037e5b1d19f84c6ded1cc281089f9d091c19deaeb0c",
+      "format": "PNG",
+      "mode": "RGBA",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frame_count": 1,
+      "alpha_channel_present": true,
+      "transparency_metadata_present": false,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 1316074,
+      "semitransparent_pixels": 256090,
+      "opaque_pixels": 352,
+      "transparent_fraction": 0.836922,
+      "nonopaque_fraction": 0.999776,
+      "alpha_bounds": {
+        "gt_16": [
+          257,
+          224,
+          1038,
+          1056
+        ],
+        "gt_128": [
+          257,
+          225,
+          1037,
+          1056
+        ]
+      },
+      "edge_pixels": {
+        "gt_16": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "gt_128": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "requested_source_canvas_px": [
+        256,
+        256
+      ],
+      "matches_requested_canvas": false,
+      "display_canvas_px": [
+        40,
+        40
+      ],
+      "raw_canvas_fit_scale_xy": [
+        0.03189793,
+        0.03189793
+      ],
+      "uniform_canvas_fit_scale": 0.03189793,
+      "anchor_validation": "visual_review_required_not_inferred_from_alpha_bounds",
+      "status": "inspected",
+      "errors": [],
+      "warnings": [
+        "actual_canvas_differs_from_design_target_use_import_mapping"
+      ]
+    },
+    {
+      "asset_id": "icon_wood",
+      "path": "assets/icons/icon_wood.png",
+      "bytes": 846601,
+      "sha256": "090014bde2b9174ebedfb4b43747aba3e3cfb66771b62da21344c0d443546d7d",
+      "format": "PNG",
+      "mode": "RGBA",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frame_count": 1,
+      "alpha_channel_present": true,
+      "transparency_metadata_present": false,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 1120002,
+      "semitransparent_pixels": 452164,
+      "opaque_pixels": 350,
+      "transparent_fraction": 0.712236,
+      "nonopaque_fraction": 0.999777,
+      "alpha_bounds": {
+        "gt_16": [
+          234,
+          278,
+          1039,
+          1055
+        ],
+        "gt_128": [
+          235,
+          279,
+          1038,
+          1054
+        ]
+      },
+      "edge_pixels": {
+        "gt_16": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "gt_128": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "requested_source_canvas_px": [
+        256,
+        256
+      ],
+      "matches_requested_canvas": false,
+      "display_canvas_px": [
+        40,
+        40
+      ],
+      "raw_canvas_fit_scale_xy": [
+        0.03189793,
+        0.03189793
+      ],
+      "uniform_canvas_fit_scale": 0.03189793,
+      "anchor_validation": "visual_review_required_not_inferred_from_alpha_bounds",
+      "status": "inspected",
+      "errors": [],
+      "warnings": [
+        "actual_canvas_differs_from_design_target_use_import_mapping"
+      ]
+    },
+    {
+      "asset_id": "icon_stone",
+      "path": "assets/icons/icon_stone.png",
+      "bytes": 760714,
+      "sha256": "320d1708bd5d58dd4fddab0f134d7c4ed18adcbf21cc2160144f51c8fdcd4b5c",
+      "format": "PNG",
+      "mode": "RGBA",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frame_count": 1,
+      "alpha_channel_present": true,
+      "transparency_metadata_present": false,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 1140687,
+      "semitransparent_pixels": 431610,
+      "opaque_pixels": 219,
+      "transparent_fraction": 0.72539,
+      "nonopaque_fraction": 0.999861,
+      "alpha_bounds": {
+        "gt_16": [
+          195,
+          321,
+          1031,
+          1003
+        ],
+        "gt_128": [
+          197,
+          322,
+          1031,
+          1002
+        ]
+      },
+      "edge_pixels": {
+        "gt_16": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "gt_128": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "requested_source_canvas_px": [
+        256,
+        256
+      ],
+      "matches_requested_canvas": false,
+      "display_canvas_px": [
+        40,
+        40
+      ],
+      "raw_canvas_fit_scale_xy": [
+        0.03189793,
+        0.03189793
+      ],
+      "uniform_canvas_fit_scale": 0.03189793,
+      "anchor_validation": "visual_review_required_not_inferred_from_alpha_bounds",
+      "status": "inspected",
+      "errors": [],
+      "warnings": [
+        "actual_canvas_differs_from_design_target_use_import_mapping"
+      ]
+    },
+    {
+      "asset_id": "icon_fiber",
+      "path": "assets/icons/icon_fiber.png",
+      "bytes": 641928,
+      "sha256": "cc96759b5f42a3ed4b85e7c700f6f95f7ddf10275ee87c1ac14add7fa865181c",
+      "format": "PNG",
+      "mode": "RGBA",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frame_count": 1,
+      "alpha_channel_present": true,
+      "transparency_metadata_present": false,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 1276074,
+      "semitransparent_pixels": 296099,
+      "opaque_pixels": 343,
+      "transparent_fraction": 0.811486,
+      "nonopaque_fraction": 0.999782,
+      "alpha_bounds": {
+        "gt_16": [
+          183,
+          182,
+          1093,
+          1088
+        ],
+        "gt_128": [
+          184,
+          183,
+          1092,
+          1087
+        ]
+      },
+      "edge_pixels": {
+        "gt_16": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "gt_128": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "requested_source_canvas_px": [
+        256,
+        256
+      ],
+      "matches_requested_canvas": false,
+      "display_canvas_px": [
+        40,
+        40
+      ],
+      "raw_canvas_fit_scale_xy": [
+        0.03189793,
+        0.03189793
+      ],
+      "uniform_canvas_fit_scale": 0.03189793,
+      "anchor_validation": "visual_review_required_not_inferred_from_alpha_bounds",
+      "status": "inspected",
+      "errors": [],
+      "warnings": [
+        "actual_canvas_differs_from_design_target_use_import_mapping"
+      ]
+    },
+    {
+      "asset_id": "icon_rope",
+      "path": "assets/icons/icon_rope.png",
+      "bytes": 977348,
+      "sha256": "3f5563ed905aac6e3c1c323245934f4dea6f066d2b3ea0eaf5d9c90e014fad81",
+      "format": "PNG",
+      "mode": "RGBA",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frame_count": 1,
+      "alpha_channel_present": true,
+      "transparency_metadata_present": false,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 1087906,
+      "semitransparent_pixels": 484170,
+      "opaque_pixels": 440,
+      "transparent_fraction": 0.691825,
+      "nonopaque_fraction": 0.99972,
+      "alpha_bounds": {
+        "gt_16": [
+          188,
+          229,
+          1065,
+          1069
+        ],
+        "gt_128": [
+          188,
+          230,
+          1065,
+          1068
+        ]
+      },
+      "edge_pixels": {
+        "gt_16": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "gt_128": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "requested_source_canvas_px": [
+        256,
+        256
+      ],
+      "matches_requested_canvas": false,
+      "display_canvas_px": [
+        40,
+        40
+      ],
+      "raw_canvas_fit_scale_xy": [
+        0.03189793,
+        0.03189793
+      ],
+      "uniform_canvas_fit_scale": 0.03189793,
+      "anchor_validation": "visual_review_required_not_inferred_from_alpha_bounds",
+      "status": "inspected",
+      "errors": [],
+      "warnings": [
+        "actual_canvas_differs_from_design_target_use_import_mapping"
+      ]
+    },
+    {
+      "asset_id": "icon_berry",
+      "path": "assets/icons/icon_berry.png",
+      "bytes": 857470,
+      "sha256": "eb8d216486b84a88ae1f78b137db2ac3f8fec863a3c87e08f049d79a3976d43e",
+      "format": "PNG",
+      "mode": "RGBA",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frame_count": 1,
+      "alpha_channel_present": true,
+      "transparency_metadata_present": false,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 1120287,
+      "semitransparent_pixels": 451907,
+      "opaque_pixels": 322,
+      "transparent_fraction": 0.712417,
+      "nonopaque_fraction": 0.999795,
+      "alpha_bounds": {
+        "gt_16": [
+          234,
+          172,
+          1000,
+          1086
+        ],
+        "gt_128": [
+          234,
+          173,
+          1000,
+          1085
+        ]
+      },
+      "edge_pixels": {
+        "gt_16": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "gt_128": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "requested_source_canvas_px": [
+        256,
+        256
+      ],
+      "matches_requested_canvas": false,
+      "display_canvas_px": [
+        40,
+        40
+      ],
+      "raw_canvas_fit_scale_xy": [
+        0.03189793,
+        0.03189793
+      ],
+      "uniform_canvas_fit_scale": 0.03189793,
+      "anchor_validation": "visual_review_required_not_inferred_from_alpha_bounds",
+      "status": "inspected",
+      "errors": [],
+      "warnings": [
+        "actual_canvas_differs_from_design_target_use_import_mapping"
+      ]
+    },
+    {
+      "asset_id": "icon_coconut",
+      "path": "assets/icons/icon_coconut.png",
+      "bytes": 1069373,
+      "sha256": "fe2db3c7ba70dad3e67c0188f5f3aac6e8a77d5881645772050c101dc0f34df3",
+      "format": "PNG",
+      "mode": "RGBA",
+      "size_px": [
+        1254,
+        1254
+      ],
+      "frame_count": 1,
+      "alpha_channel_present": true,
+      "transparency_metadata_present": false,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "transparent_pixels": 1043410,
+      "semitransparent_pixels": 528904,
+      "opaque_pixels": 202,
+      "transparent_fraction": 0.663529,
+      "nonopaque_fraction": 0.999872,
+      "alpha_bounds": {
+        "gt_16": [
+          213,
+          211,
+          1037,
+          1052
+        ],
+        "gt_128": [
+          214,
+          212,
+          1036,
+          1051
+        ]
+      },
+      "edge_pixels": {
+        "gt_16": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "gt_128": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "requested_source_canvas_px": [
+        256,
+        256
+      ],
+      "matches_requested_canvas": false,
+      "display_canvas_px": [
+        40,
+        40
+      ],
+      "raw_canvas_fit_scale_xy": [
+        0.03189793,
+        0.03189793
+      ],
+      "uniform_canvas_fit_scale": 0.03189793,
+      "anchor_validation": "visual_review_required_not_inferred_from_alpha_bounds",
+      "status": "inspected",
+      "errors": [],
+      "warnings": [
+        "actual_canvas_differs_from_design_target_use_import_mapping"
+      ]
+    }
+  ],
+  "limits": [
+    "Pixel alpha cannot establish subject identity, style consistency, true foot anchors, or whether a ground shadow is baked in.",
+    "Canvas fit scale is a candidate mapping; confirm visible-size consistency and anchors in an actual preview.",
+    "Exact canvas mismatch is reported, not silently treated as normalized."
+  ]
+}

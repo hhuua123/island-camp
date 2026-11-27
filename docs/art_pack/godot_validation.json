@@ -1,0 +1,358 @@
+{
+  "assets": [
+    {
+      "asset_id": "hero_down",
+      "mapped_pivot_px": [
+        0.0,
+        0.0
+      ],
+      "pivot_maps_to_origin": true,
+      "size_matches_manifest": true,
+      "sprite_offset_source_px": [
+        3.0,
+        -540.0
+      ],
+      "sprite_scale": [
+        0.0765550211071968,
+        0.0765550211071968
+      ],
+      "texture_size_px": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "asset_id": "hero_up",
+      "mapped_pivot_px": [
+        0.0,
+        0.0
+      ],
+      "pivot_maps_to_origin": true,
+      "size_matches_manifest": true,
+      "sprite_offset_source_px": [
+        2.0,
+        -539.0
+      ],
+      "sprite_scale": [
+        0.0765550211071968,
+        0.0765550211071968
+      ],
+      "texture_size_px": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "asset_id": "hero_left",
+      "mapped_pivot_px": [
+        0.0,
+        0.0
+      ],
+      "pivot_maps_to_origin": true,
+      "size_matches_manifest": true,
+      "sprite_offset_source_px": [
+        56.0,
+        -540.0
+      ],
+      "sprite_scale": [
+        0.0765550211071968,
+        0.0765550211071968
+      ],
+      "texture_size_px": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "asset_id": "hero_right",
+      "mapped_pivot_px": [
+        0.0,
+        0.0
+      ],
+      "pivot_maps_to_origin": true,
+      "size_matches_manifest": true,
+      "sprite_offset_source_px": [
+        -33.0,
+        -540.0
+      ],
+      "sprite_scale": [
+        0.0765550211071968,
+        0.0765550211071968
+      ],
+      "texture_size_px": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "asset_id": "terrain_grass",
+      "draw_helper_compiled": true,
+      "size_matches_manifest": true,
+      "terrain_texture_loaded": true,
+      "texture_size_px": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "asset_id": "terrain_sand",
+      "draw_helper_compiled": true,
+      "size_matches_manifest": true,
+      "terrain_texture_loaded": true,
+      "texture_size_px": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "asset_id": "terrain_water",
+      "draw_helper_compiled": true,
+      "size_matches_manifest": true,
+      "terrain_texture_loaded": true,
+      "texture_size_px": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "asset_id": "node_tree",
+      "mapped_pivot_px": [
+        0.0,
+        0.0
+      ],
+      "pivot_maps_to_origin": true,
+      "size_matches_manifest": true,
+      "sprite_offset_source_px": [
+        8.0,
+        -502.0
+      ],
+      "sprite_scale": [
+        0.125,
+        0.125
+      ],
+      "texture_size_px": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "asset_id": "node_stone",
+      "mapped_pivot_px": [
+        0.0,
+        0.0
+      ],
+      "pivot_maps_to_origin": true,
+      "size_matches_manifest": true,
+      "sprite_offset_source_px": [
+        0.0,
+        -493.0
+      ],
+      "sprite_scale": [
+        0.0765550211071968,
+        0.0765550211071968
+      ],
+      "texture_size_px": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "asset_id": "node_fiber",
+      "mapped_pivot_px": [
+        0.0,
+        0.0
+      ],
+      "pivot_maps_to_origin": true,
+      "size_matches_manifest": true,
+      "sprite_offset_source_px": [
+        19.0,
+        -457.0
+      ],
+      "sprite_scale": [
+        0.0765550211071968,
+        0.0765550211071968
+      ],
+      "texture_size_px": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "asset_id": "node_berry",
+      "mapped_pivot_px": [
+        0.0,
+        0.0
+      ],
+      "pivot_maps_to_origin": true,
+      "size_matches_manifest": true,
+      "sprite_offset_source_px": [
+        7.0,
+        -393.0
+      ],
+      "sprite_scale": [
+        0.0765550211071968,
+        0.0765550211071968
+      ],
+      "texture_size_px": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "asset_id": "node_coconut",
+      "mapped_pivot_px": [
+        0.0,
+        0.0
+      ],
+      "pivot_maps_to_origin": true,
+      "size_matches_manifest": true,
+      "sprite_offset_source_px": [
+        2.0,
+        -453.0
+      ],
+      "sprite_scale": [
+        0.0765550211071968,
+        0.0765550211071968
+      ],
+      "texture_size_px": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "asset_id": "building_campfire",
+      "mapped_pivot_px": [
+        0.0,
+        0.0
+      ],
+      "pivot_maps_to_origin": true,
+      "size_matches_manifest": true,
+      "sprite_offset_source_px": [
+        17.0,
+        -393.0
+      ],
+      "sprite_scale": [
+        0.102073363959789,
+        0.102073363959789
+      ],
+      "texture_size_px": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "asset_id": "building_hut",
+      "mapped_pivot_px": [
+        0.0,
+        0.0
+      ],
+      "pivot_maps_to_origin": true,
+      "size_matches_manifest": true,
+      "sprite_offset_source_px": [
+        10.0,
+        -473.0
+      ],
+      "sprite_scale": [
+        0.204146727919579,
+        0.204146727919579
+      ],
+      "texture_size_px": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "asset_id": "icon_axe",
+      "icon_control_size_px": [
+        40.0,
+        40.0
+      ],
+      "size_matches_manifest": true,
+      "texture_size_px": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "asset_id": "icon_wood",
+      "icon_control_size_px": [
+        40.0,
+        40.0
+      ],
+      "size_matches_manifest": true,
+      "texture_size_px": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "asset_id": "icon_stone",
+      "icon_control_size_px": [
+        40.0,
+        40.0
+      ],
+      "size_matches_manifest": true,
+      "texture_size_px": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "asset_id": "icon_fiber",
+      "icon_control_size_px": [
+        40.0,
+        40.0
+      ],
+      "size_matches_manifest": true,
+      "texture_size_px": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "asset_id": "icon_rope",
+      "icon_control_size_px": [
+        40.0,
+        40.0
+      ],
+      "size_matches_manifest": true,
+      "texture_size_px": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "asset_id": "icon_berry",
+      "icon_control_size_px": [
+        40.0,
+        40.0
+      ],
+      "size_matches_manifest": true,
+      "texture_size_px": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "asset_id": "icon_coconut",
+      "icon_control_size_px": [
+        40.0,
+        40.0
+      ],
+      "size_matches_manifest": true,
+      "texture_size_px": [
+        1254,
+        1254
+      ]
+    }
+  ],
+  "engine_version": "4.7.2-stable (official)",
+  "errors": [],
+  "icon_control_count": 7,
+  "loaded_texture_count": 21,
+  "scope": "Isolated Godot import, Texture2D source size, declared visual pivot mapping, icon control size, and terrain helper compilation. Not consumer gameplay, collision, occlusion, or visual foot-pivot accuracy validation.",
+  "status": "pass",
+  "terrain_draw_helper_compiled": true,
+  "terrain_texture_count": 3,
+  "world_sprite_mapping_count": 11
+}

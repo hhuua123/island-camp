@@ -97,11 +97,30 @@ var recipes: Array[RecipeDef] = []
 var buildings: Dictionary[String, BuildingDef] = {}
 var building_order: Array[String] = []
 var assets: Dictionary[String, AssetSpec] = {}
+var art_library: RefCounted = null  # 美术包加载器（视觉映射专用，规则数值不经过它）
 
 
 func _ready() -> void:
 	_load_all()
+	_init_art_library()
 	data_ready.emit()
+
+
+func _init_art_library() -> void:
+	## 接入 island_mvp_art_assets_v1 素材包：加载器读取 data/asset_manifest.json 的
+	## 实际尺寸/等比缩放/视觉锚点，仅用于 Sprite2D 与 TextureRect 的视觉配置。
+	var lib_script := load("res://godot/island_art_library.gd")
+	if lib_script != null:
+		art_library = (lib_script as GDScript).new()
+	else:
+		push_error("未找到美术加载器 godot/island_art_library.gd")
+
+
+func is_generated_art(asset_id: String) -> bool:
+	## 正式素材已生成且接入；spring 等代码绘制对象返回 false 走占位路径。
+	if not assets.has(asset_id):
+		return false
+	return assets[asset_id].status != "planned_not_generated"
 
 
 func _parse_json(file_name: String) -> Dictionary:

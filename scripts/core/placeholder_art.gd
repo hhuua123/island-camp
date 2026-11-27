@@ -6,43 +6,58 @@ extends Node2D
 var asset_id: String = ""
 var empty_state: bool = false  # 资源采空后的低饱和外观
 var wiggle_t: float = 0.0
+var real_sprite: Sprite2D = null
+var shadow_node: Node2D = null
 
 static var _rng := RandomNumberGenerator.new()
+
+## 各资产的代码接触阴影尺寸（素材不烘焙投影，按 ART_GUIDE 由代码统一生成）
+const SHADOW_SIZES := {
+	"hero_down": [16.0, 6.0], "hero_up": [16.0, 6.0], "hero_left": [16.0, 6.0], "hero_right": [16.0, 6.0],
+	"node_tree": [24.0, 9.0], "node_stone": [20.0, 7.0], "node_fiber": [16.0, 6.0],
+	"node_berry": [18.0, 7.0], "node_coconut": [13.0, 5.0],
+	"building_campfire": [50.0, 16.0], "building_hut": [86.0, 20.0],
+}
 
 
 func setup(p_asset_id: String, p_empty := false) -> void:
 	asset_id = p_asset_id
 	empty_state = p_empty
-	_try_real_texture()
+	_apply_real_or_placeholder()
 	queue_redraw()
 
 
-func _try_real_texture() -> void:
-	# 正式素材接入点：素材清单状态与文件同时有效时才使用。
-	if not Data.assets.has(asset_id):
+func _apply_real_or_placeholder() -> void:
+	# 正式素材：Sprite2D 由素材包加载器按实际尺寸/等比缩放/图内锚点配置；
+	# 碰撞、占地、交互距离全部由父实体节点持有，不经过视觉层。
+	if not Data.is_generated_art(asset_id):
 		return
-	var spec: Data.AssetSpec = Data.assets[asset_id]
-	if spec.status != "planned_not_generated" and spec.path.begins_with("res://") and ResourceLoader.exists(spec.path):
-		var sprite := Sprite2D.new()
-		sprite.name = "RealArt"
-		var tex := load(spec.path) as Texture2D
-		sprite.texture = tex
-		var src := tex.get_size()
-		var scale_x := float(spec.display_px.x) / src.x
-		var scale_y := float(spec.display_px.y) / src.y
-		sprite.scale = Vector2(scale_x, scale_y)
-		# 源画布 pivot 对齐本节点原点（地面锚点）
-		var pivot := _source_pivot(spec, src)
-		sprite.position = -pivot * Vector2(scale_x, scale_y)
-		sprite.centered = false
-		add_child(sprite)
+	if shadow_node == null:
+		shadow_node = Node2D.new()
+		shadow_node.name = "CodeShadow"
+		shadow_node.draw.connect(_draw_code_shadow)
+		add_child(shadow_node)
+	if real_sprite == null:
+		real_sprite = Sprite2D.new()
+		real_sprite.name = "RealArt"
+		add_child(real_sprite)
+	Data.art_library.apply_world_sprite(real_sprite, asset_id)
+	real_sprite.modulate = Color(0.62, 0.62, 0.68, 1.0) if empty_state else Color.WHITE
 
 
-func _source_pivot(spec: Data.AssetSpec, src: Vector2) -> Vector2:
-	# asset_manifest 的 pivot_source_px；图标类按中心处理。
-	if spec.display_px == Vector2i(40, 40):
-		return src * 0.5
-	return Vector2.ZERO
+func _draw_code_shadow() -> void:
+	# 素材不烘焙地面投影；接触阴影统一由代码生成（ART_GUIDE 2.1）
+	if not Data.is_generated_art(asset_id) or not SHADOW_SIZES.has(asset_id):
+		return
+	var size: Array = SHADOW_SIZES[asset_id]
+	var rx := float(size[0])
+	var ry := float(size[1])
+	var n := 18
+	var pts := PackedVector2Array()
+	for i: int in range(n):
+		var a := TAU * float(i) / float(n)
+		pts.append(Vector2(cos(a) * rx, sin(a) * ry - 1.0))
+	shadow_node.draw_colored_polygon(pts, Palette.SHADOW)
 
 
 func set_wiggle(t: float) -> void:
@@ -52,7 +67,7 @@ func set_wiggle(t: float) -> void:
 
 func _draw() -> void:
 	if has_node("RealArt"):
-		return
+		return  # 正式素材已渲染，跳过占位绘制
 	match asset_id:
 		"hero_down", "hero_up", "hero_left", "hero_right":
 			_draw_hero(asset_id.substr(5))

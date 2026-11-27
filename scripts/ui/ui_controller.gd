@@ -193,6 +193,11 @@ func _build_build_card() -> void:
 	build_card.add_child(v)
 	build_card_title = UIKit.mk_label("建造", 20, Palette.UI_TITLE)
 	v.add_child(build_card_title)
+	var thumb_row := HBoxContainer.new()
+	thumb_row.add_theme_constant_override("separation", 8)
+	thumb_row.add_child(UIKit.building_thumb("building_campfire", Vector2(76, 76)))
+	thumb_row.add_child(UIKit.building_thumb("building_hut", Vector2(76, 76)))
+	v.add_child(thumb_row)
 	build_card_status = UIKit.mk_label("", 17)
 	build_card_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(build_card_status)
@@ -326,6 +331,7 @@ func _build_panels() -> void:
 		v2.add_theme_constant_override("separation", 4)
 		card.add_child(v2)
 		v2.add_child(UIKit.mk_label(def.name, 18, Palette.UI_TITLE))
+		v2.add_child(UIKit.building_thumb(def.asset_id, Vector2(84, 84)))
 		var cost_l := UIKit.mk_label("", 16)
 		cost_l.name = "Cost"
 		v2.add_child(cost_l)
