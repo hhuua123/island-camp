@@ -18,7 +18,7 @@
 - [x] scenes/main.tscn + scripts/main.gd：窗口最小尺寸、Noto CJK 字体接入、标题↔游戏切换。
 - [x] README 增补实际启动方式。
 - 验证：`--headless --editor --quit` 导入/解析通过；无头运行主场景无脚本错误。
-- Git 检查点：`adfedbd`。
+- Git 检查点：`29714e4`（字体后已移出版本库，见 assets/fonts/FETCH_INSTRUCTIONS.md）。
 
 ## M1 世界、角色、HUD — 已完成（占位素材）并验收
 
