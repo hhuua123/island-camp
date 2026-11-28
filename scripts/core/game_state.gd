@@ -67,6 +67,32 @@ var _autosave_accumulator: float = 0.0
 var _building_seq: int = 1
 
 
+func next_building_id(kind_id: String) -> String:
+	var id := "b_" + kind_id + "_" + str(_building_seq)
+	_building_seq += 1
+	return id
+
+
+func _derive_safe_building_seq(buildings_list: Array, refunded: Array) -> int:
+	## 从现存建筑和历史退款记录推导安全序号起点（v0.3批次0修复）。
+	## 不能只看当前还站着的建筑，还要考虑已拆除退款的ID。
+	var max_seq := 0
+	for b: Dictionary in buildings_list:
+		var id_str := str(b.get("instance_id", ""))
+		var parts := id_str.rsplit("_", true)
+		if parts.size() >= 3:
+			var n := int(parts[parts.size() - 1])
+			if n > max_seq:
+				max_seq = n
+	for id_str: String in refunded:
+		var parts := id_str.rsplit("_", true)
+		if parts.size() >= 3:
+			var n := int(parts[parts.size() - 1])
+			if n > max_seq:
+				max_seq = n
+	return max_seq + 1
+
+
 func _ready() -> void:
 	inventory_service = load("res://scripts/systems/inventory_service.gd").new()
 	crafting_service = load("res://scripts/systems/crafting_service.gd").new()
@@ -153,6 +179,7 @@ func apply_loaded_snapshot(s: Dictionary) -> bool:
 	for rid: String in s.get("refunded_instance_ids", []) as Array:
 		refunded_instance_ids.append(rid)
 	_rebuild_nodes_from_snapshot(s.get("nodes", []) as Array)
+	_building_seq = _derive_safe_building_seq(s.get("buildings", []) as Array, s.get("refunded_instance_ids", []) as Array)
 	mode = Mode.PLAYING
 	world_reload_requested.emit()
 	inventory_changed.emit()
@@ -398,12 +425,6 @@ func building_count(kind_id: String) -> int:
 		if b.kind == kind_id:
 			n += 1
 	return n
-
-
-func next_building_id(kind_id: String) -> String:
-	var id := "b_" + kind_id + "_" + str(_building_seq)
-	_building_seq += 1
-	return id
 
 
 func register_building(rt: BuildingRuntime) -> void:

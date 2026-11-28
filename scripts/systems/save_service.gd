@@ -84,6 +84,7 @@ func serialize(include_player: bool = true) -> Dictionary:
 		"minute_of_day": State.minute_of_day,
 		"effective_seconds": State.effective_seconds,
 		"completed": State.completed,
+		"building_seq": State._building_seq,
 		"mode_playback": "PLAYING",
 	}
 
