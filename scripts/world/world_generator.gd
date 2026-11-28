@@ -47,7 +47,7 @@ func generate_from_seed(seed_text: String) -> bool:
 	_rng_deco = _make_stream(normalized, "decoration")
 
 	terrain.resize(ISLAND_SIZE * ISLAND_SIZE)
-	terrain.fill(0)  # 全水
+	terrain.fill(2)  # 全海水(图集2)
 
 	# 1. 岛形：径向衰减+噪声扰动
 	_generate_island_shape()
@@ -75,11 +75,11 @@ func get_terrain_at(cell: Vector2i) -> int:
 
 func is_land(cell: Vector2i) -> bool:
 	var t := get_terrain_at(cell)
-	return t == 1 or t == 2 or t == 3
+	return t == 0 or t == 1 or t == 4
 
 
 func is_lake(cell: Vector2i) -> bool:
-	return get_terrain_at(cell) == 4
+	return get_terrain_at(cell) == 3
 
 
 func is_walkable(cell: Vector2i) -> bool:
@@ -88,7 +88,7 @@ func is_walkable(cell: Vector2i) -> bool:
 
 func is_buildable(cell: Vector2i) -> bool:
 	var t := get_terrain_at(cell)
-	return t == 2 or t == 3  # 草地和岩地可建
+	return t == 0 or t == 4  # 草地和岩地可建
 
 
 func is_freshwater_shore(cell: Vector2i) -> bool:
@@ -142,12 +142,12 @@ func _generate_island_shape() -> void:
 			if r < threshold:
 				var idx := y * ISLAND_SIZE + x
 				if r > threshold - 0.08:
-					terrain[idx] = 1  # 沙滩边缘
+					terrain[idx] = 1  # 沙滩(图集1)
 				else:
-					terrain[idx] = 2  # 草地
-			# 岩地在部分区域
-			if terrain[y * ISLAND_SIZE + x] == 2 and _rng_terrain.randf() < 0.04:
-				terrain[y * ISLAND_SIZE + x] = 3
+					terrain[idx] = 0  # 草地(图集0)
+			# 岩地(值4，渲染时映射回草地瓦片)
+			if terrain[y * ISLAND_SIZE + x] == 0 and _rng_terrain.randf() < 0.04:
+				terrain[y * ISLAND_SIZE + x] = 4
 
 
 func _generate_lake() -> bool:
@@ -169,8 +169,8 @@ func _generate_lake() -> bool:
 			var r := sqrt(dx * dx + dy * dy)
 			if r < lake_r:
 				var idx := y * ISLAND_SIZE + x
-				if terrain[idx] != 0:  # 只挖陆地
-					terrain[idx] = 4  # 淡水湖
+				if terrain[idx] != 2:  # 只挖非海水区域
+					terrain[idx] = 3  # 淡水湖(图集3)
 					cells.append(cell)
 	lake_cells = cells
 	if cells.size() < LAKE_MIN or cells.size() > LAKE_MAX + 80:
@@ -197,7 +197,7 @@ func _find_spawn_and_bay() -> bool:
 	for y: int in range(4, ISLAND_SIZE - 4):
 		for x: int in range(4, ISLAND_SIZE - 4):
 			var cell := Vector2i(x, y)
-			if get_terrain_at(cell) != 2:
+			if get_terrain_at(cell) != 0:
 				continue
 			# 找最近湖岸距离
 			var min_lake_d := 99999.0
@@ -282,17 +282,17 @@ func _is_suitable_terrain(kind: String, cell: Vector2i) -> bool:
 	var t := get_terrain_at(cell)
 	match kind:
 		"tree":
-			return t == 2  # 草地
+			return t == 0  # 草地
 		"stone":
-			return t == 2 or t == 3  # 草地或岩地
+			return t == 0 or t == 4  # 草地或岩地
 		"fiber":
-			return t == 2
+			return t == 0
 		"berry":
-			return t == 2
+			return t == 0
 		"coconut":
 			return t == 1  # 沙滩
 		"clay":
-			return t == 1 or t == 2  # 沙滩或草地
+			return t == 1 or t == 0  # 沙滩或草地
 	return false
 
 
@@ -353,7 +353,7 @@ func _compute_bbox() -> Rect2i:
 	var max_y := 0
 	for y: int in range(ISLAND_SIZE):
 		for x: int in range(ISLAND_SIZE):
-			if terrain[y * ISLAND_SIZE + x] != 0:
+			if terrain[y * ISLAND_SIZE + x] != 2:
 				min_x = min(min_x, x)
 				min_y = min(min_y, y)
 				max_x = max(max_x, x)

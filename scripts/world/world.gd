@@ -374,9 +374,12 @@ func _determine_mode() -> void:
 
 
 func _terrain_at(cell: Vector2i) -> int:
-	## 统一地形查询：沙盒模式查生成器，旧模式查椭圆。
+	## 统一地形查询：沙盒模式查生成器（岩地4→渲染映射0），旧模式查椭圆。
 	if is_sandbox and sandbox_gen != null:
-		return sandbox_gen.get_terrain_at(cell)
+		var t := sandbox_gen.get_terrain_at(cell)
+		if t == 4:
+			return 0  # 岩地暂用草地瓦片渲染
+		return t
 	# 旧模式：椭圆判定
 	var rx := (float(cell.x) - Data.terrain_center.x) / Data.terrain_radii.x
 	var ry := (float(cell.y) - Data.terrain_center.y) / Data.terrain_radii.y
