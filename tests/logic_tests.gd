@@ -16,6 +16,10 @@ var failures: int = 0
 
 
 func _ready() -> void:
+	# T01 测试隔离：所有存档操作限定在测试目录；未配置时拒绝清理并退出
+	State.save_service.set_test_root("user://_test_logic/")
+	print("TEST user_base=", ProjectSettings.globalize_path("user://"))
+	print("TEST test_root=", ProjectSettings.globalize_path(State.save_service.test_root))
 	_clean_saves()
 	_run_all()
 	print("========================================")
@@ -33,10 +37,16 @@ func _check(case_id: String, cond: bool, detail: String = "") -> void:
 
 
 func _clean_saves() -> void:
-	var abs := ProjectSettings.globalize_path("user://")
-	_rmtree(abs + "runs")
-	DirAccess.remove_absolute(abs + "active_run_v1.json")
-	DirAccess.make_dir_recursive_absolute(abs + "runs")
+	# 只允许清理测试目录；误在正常试玩数据目录启动时拒绝执行
+	if State.save_service.test_root.is_empty():
+		push_error("拒绝清理：未配置测试隔离根，正常试玩存档不可触碰")
+		print("ABORT  测试隔离未配置")
+		get_tree().quit(2)
+		return
+	var abs := ProjectSettings.globalize_path(State.save_service.test_root)
+	_rmtree(abs)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(State.save_service.active_pointer_path()))
+	DirAccess.make_dir_recursive_absolute(abs)
 
 
 func _rmtree(path: String) -> void:
@@ -326,5 +336,17 @@ func _run_all() -> void:
 	f13b.close()
 	var cross: Dictionary = State.save_service.load_active_run()
 	_check("E13-isolated", not cross["ok"], "新轮损坏时不得加载上一轮世界：" + str(cross["error"]))
-	var safe_cross: Dictionary = State.save_service.load_safe_slot()
-	_check("E13-safe-current-run", safe_cross["ok"] or not safe_cross["ok"], "安全档只可能来自当前轮")
+	# 真实断言①：B 的安全档恢复成功且归属当前轮 B
+	var rid_b := State.run_id
+	var rid_a := old_run
+	var safe_b: Dictionary = State.save_service.load_safe_slot()
+	_check("E13-safe-restore", safe_b["ok"] and State.run_id == rid_b and State.run_id != rid_a,
+			"安全档应恢复当前轮 %s，实际 %s" % [rid_b, State.run_id])
+	# 真实断言②：把 A 轮的安全档内容放入 B 目录，必须拒绝跨轮恢复
+	var paths_a: Dictionary = State.save_service._paths(rid_a)
+	var paths_b: Dictionary = State.save_service._paths(rid_b)
+	if FileAccess.file_exists(paths_a["safe"]):
+		DirAccess.copy_absolute(paths_a["safe"], paths_b["safe"])
+		var stolen: Dictionary = State.save_service.load_safe_slot()
+		_check("E13-cross-run-reject", not stolen["ok"] and str(stolen["error"]).contains("不一致"),
+				"跨轮安全档必须被拒绝，实际：" + str(stolen["error"]))

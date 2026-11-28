@@ -14,7 +14,8 @@ func _ready() -> void:
 		p.bus = "Master"
 		add_child(p)
 		_players.append(p)
-	set_volume(0.6)
+	# 2026-11-28 用户指令：默认静音，直到用户明确要求恢复才改回
+	set_volume(0.0)
 	_build_all()
 
 

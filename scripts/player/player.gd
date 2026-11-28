@@ -23,6 +23,8 @@ func _ready() -> void:
 	camera = Camera2D.new()
 	camera.position_smoothing_enabled = true
 	camera.position_smoothing_speed = 8.0
+	# v0.2 镜头候选：为北侧（泉眼方向）留出视野；zoom 保持 1
+	camera.offset = Vector2(-96.0, -128.0)
 	camera.limit_left = 0
 	camera.limit_top = 0
 	camera.limit_right = Data.map_cells.x * Data.grid_px

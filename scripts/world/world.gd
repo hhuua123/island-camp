@@ -34,6 +34,10 @@ func _ready() -> void:
 	ysort.name = "YSort"
 	ysort.y_sort_enabled = true
 	add_child(ysort)
+	# W06/v0.2：地面装饰层——低对比色块、稀疏草叶与岸线柔化（无碰撞、不伪装资源）
+	var decor := GroundDecor.new()
+	decor.name = "GroundDecor"
+	add_child(decor)
 	float_root = Node2D.new()
 	float_root.name = "FloatRoot"
 	float_root.z_index = 50
@@ -41,13 +45,13 @@ func _ready() -> void:
 	spring_art = PlaceholderArt.new()
 	spring_art.setup("spring")
 	spring_art.position = Data.cell_center(Data.freshwater_cell)
-	spring_art.z_index = -5
-	add_child(spring_art)
+	# W02：泉眼加入 YSort 层——位于地表之上，且与人物按脚底正确互相遮挡
+	ysort.add_child(spring_art)
 	_build_night_layer()
-	placement_overlay = Node2D.new()
+	# W03：预览覆盖层用自身 _draw() 绘制（此前 draw 信号指向 World 方法，绘制归属错误）
+	placement_overlay = PlacementOverlayView.new()
 	placement_overlay.name = "PlacementOverlay"
-	placement_overlay.z_index = 100
-	placement_overlay.draw.connect(_draw_placement)
+	placement_overlay.world = self
 	add_child(placement_overlay)
 	interaction = load("res://scripts/systems/interaction_controller.gd").new()
 	interaction.name = "InteractionController"
@@ -231,6 +235,75 @@ func _on_mode_changed(_new_mode: int) -> void:
 
 # ---- 放置预览 ----
 
+## W03：预览覆盖层。网格/占地框由本节点自己的 _draw() 绘制；
+## 建筑半透明预览用与成品相同的 asset_id 与锚点，仅视觉，不参与碰撞。
+class PlacementOverlayView:
+	extends Node2D
+	var world: Node = null
+	var preview_sprite: Sprite2D = null
+	var _last_kind := ""
+	var _last_cell := Vector2i.MIN
+
+	func _init() -> void:
+		z_index = 100
+
+	func _ready() -> void:
+		preview_sprite = Sprite2D.new()
+		preview_sprite.name = "PreviewArt"
+		preview_sprite.visible = false
+		add_child(preview_sprite)
+
+	func _process(_delta: float) -> void:
+		if State.mode != State.Mode.BUILDING or str(world.get("preview_kind")).is_empty():
+			preview_sprite.visible = false
+			queue_redraw()
+			return
+		var kind_id := str(world.get("preview_kind"))
+		var cell: Vector2i = world.get("preview_cell")
+		var ok: bool = world.get("preview_ok")
+		# 与成品一致的建筑图 + 绿/红半透明预览
+		if kind_id != _last_kind:
+			_last_kind = kind_id
+			Data.art_library.apply_world_sprite(preview_sprite, Data.buildings[kind_id].asset_id)
+		preview_sprite.visible = true
+		var def: Data.BuildingDef = Data.buildings[kind_id]
+		preview_sprite.position = Vector2((float(cell.x) + float(def.footprint.x) / 2.0) * float(Data.grid_px),
+				(float(cell.y) + float(def.footprint.y)) * float(Data.grid_px))
+		var tint: Color = Palette.BUILD_OK if ok else Palette.BUILD_DENY
+		preview_sprite.modulate = Color(tint.r, tint.g, tint.b, 0.55)
+		if cell != _last_cell:
+			_last_cell = cell
+		queue_redraw()
+
+	func _draw() -> void:
+		if State.mode != State.Mode.BUILDING or world == null:
+			return
+		var kind_id := str(world.get("preview_kind"))
+		if kind_id.is_empty():
+			return
+		var g := float(Data.grid_px)
+		var zone := Rect2(Vector2(Data.camp_zone.position) * g, Vector2(Data.camp_zone.size) * g)
+		draw_rect(zone, Color(1, 1, 1, 0.35), false, 2.0)
+		for x: int in range(Data.camp_zone.position.x, Data.camp_zone.position.x + Data.camp_zone.size.x + 1):
+			var px := float(x) * g
+			draw_line(Vector2(px, zone.position.y), Vector2(px, zone.position.y + zone.size.y), Color(1, 1, 1, 0.12), 1.0)
+		for y: int in range(Data.camp_zone.position.y, Data.camp_zone.position.y + Data.camp_zone.size.y + 1):
+			var py := float(y) * g
+			draw_line(Vector2(zone.position.x, py), Vector2(zone.position.x + zone.size.x, py), Color(1, 1, 1, 0.12), 1.0)
+		for c: Vector2i in Data.protected_cells:
+			draw_rect(Rect2(Vector2(c) * g, Vector2(g, g)), Color(1, 0.4, 0.3, 0.15), false, 1.0)
+		var cell: Vector2i = world.get("preview_cell")
+		if cell != Vector2i.MIN:
+			var def: Data.BuildingDef = Data.buildings[kind_id]
+			var rect := Rect2(Vector2(cell) * g, Vector2(def.footprint) * g)
+			var ok: bool = world.get("preview_ok")
+			var color := Palette.BUILD_OK if ok else Palette.BUILD_DENY
+			draw_rect(rect, Color(color.r, color.g, color.b, 0.3), true)
+			draw_rect(rect, color, false, 2.0)
+			var door: Vector2i = State.build_service.door_cell(kind_id, cell)
+			draw_rect(Rect2(Vector2(door) * g, Vector2(g, g)), Color(1, 1, 1, 0.5), false, 1.0)
+
+
 func begin_preview(kind_id: String) -> void:
 	preview_kind = kind_id
 	preview_cell = Vector2i.MIN
@@ -267,34 +340,6 @@ func confirm_current_preview() -> bool:
 		State.message.emit(str(check["reason"]), "warn")
 		return false
 	return State.build_service.place(preview_kind, preview_cell)
-
-
-func _draw_placement() -> void:
-	if State.mode != State.Mode.BUILDING or preview_kind.is_empty():
-		return
-	var g := float(Data.grid_px)
-	# 营地区边界与网格
-	var zone := Rect2(Vector2(Data.camp_zone.position) * g, Vector2(Data.camp_zone.size) * g)
-	draw_rect(zone, Color(1, 1, 1, 0.35), false, 2.0)
-	for x: int in range(Data.camp_zone.position.x, Data.camp_zone.position.x + Data.camp_zone.size.x + 1):
-		var px := float(x) * g
-		draw_line(Vector2(px, zone.position.y), Vector2(px, zone.position.y + zone.size.y), Color(1, 1, 1, 0.12), 1.0)
-	for y: int in range(Data.camp_zone.position.y, Data.camp_zone.position.y + Data.camp_zone.size.y + 1):
-		var py := float(y) * g
-		draw_line(Vector2(zone.position.x, py), Vector2(zone.position.x + zone.size.x, py), Color(1, 1, 1, 0.12), 1.0)
-	# 保护格
-	for c: Vector2i in Data.protected_cells:
-		draw_rect(Rect2(Vector2(c) * g, Vector2(g, g)), Color(1, 0.4, 0.3, 0.15), false, 1.0)
-	# 预览建筑
-	if preview_cell != Vector2i.MIN:
-		var def: Data.BuildingDef = Data.buildings[preview_kind]
-		var rect := Rect2(Vector2(preview_cell) * g, Vector2(def.footprint) * g)
-		var color := Palette.BUILD_OK if preview_ok else Palette.BUILD_DENY
-		draw_rect(rect, Color(color.r, color.g, color.b, 0.35), true)
-		draw_rect(rect, color, false, 2.0)
-		# 南侧交互格
-		var door: Vector2i = State.build_service.door_cell(preview_kind, preview_cell)
-		draw_rect(Rect2(Vector2(door) * g, Vector2(g, g)), Color(1, 1, 1, 0.5), false, 1.0)
 
 
 # ---- 世界查询（交互、移动） ----
@@ -383,3 +428,108 @@ func spawn_float_text(text: String, world_pos: Vector2, color: Color = Color.WHI
 func wiggle_node(instance_id: String) -> void:
 	if node_views.has(instance_id):
 		(node_views[instance_id] as Node).wiggle()
+
+
+## 地面装饰（v0.2 W06）：确定性随机、低对比色块、稀疏草叶、岸线柔化。
+## 不参与碰撞、不新增资源；固定种子保证读档后画面一致。
+class GroundDecor:
+	extends Node2D
+	var patches: Array[Dictionary] = []
+	var tufts: Array[Dictionary] = []
+	var coast_edges: Array[Dictionary] = []
+	var foam_edges: Array[Dictionary] = []
+
+	func _init() -> void:
+		z_index = 0
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 20261128
+		var clear := Rect2i(27, 23, 10, 8)
+		for y: int in range(Data.map_cells.y):
+			for x: int in range(Data.map_cells.x):
+				var cell := Vector2i(x, y)
+				if Data.terrain_at(cell) != Data.Terrain.GRASS:
+					continue
+				var center := Data.cell_center(cell)
+				var in_clear := clear.has_point(cell)
+				# 低对比明暗色块（树荫/光照方向），核心空地大幅减少
+				if rng.randf() < (0.05 if in_clear else 0.45):
+					var shade := rng.randf_range(0.045, 0.10) * (1.0 if rng.randf() < 0.5 else -1.0)
+					patches.append({"pos": center + Vector2(rng.randf_range(-18, 18), rng.randf_range(-18, 18)),
+						"rx": rng.randf_range(22.0, 52.0), "ry": rng.randf_range(14.0, 34.0), "shade": shade})
+				# 稀疏草叶簇
+				if rng.randf() < (0.02 if in_clear else 0.22):
+					var n_blades := rng.randi_range(3, 5)
+					var blades: Array = []
+					for i: int in range(n_blades):
+						blades.append(Vector2(rng.randf_range(-9, 9), rng.randf_range(2, 8)))
+					tufts.append({"pos": center + Vector2(rng.randf_range(-22, 22), rng.randf_range(-22, 22)), "blades": blades})
+		# 岸线柔化：草地邻沙 → 软沙过渡；沙地邻水 → 浅色泡沫线
+		for y: int in range(Data.map_cells.y):
+			for x: int in range(Data.map_cells.x):
+				var cell := Vector2i(x, y)
+				var t := Data.terrain_at(cell)
+				for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+					var nb := cell + d
+					if not Data.in_map(nb):
+						continue
+					var nt := Data.terrain_at(nb)
+					if t == Data.Terrain.GRASS and nt == Data.Terrain.SAND:
+						coast_edges.append({"cell": cell, "dir": d})
+					elif t == Data.Terrain.SAND and nt == Data.Terrain.WATER:
+						foam_edges.append({"cell": cell, "dir": d})
+
+	func _draw() -> void:
+		var g := float(Data.grid_px)
+		# 低对比色块
+		for p: Dictionary in patches:
+			var c: Color = Palette.GRASS if float(p["shade"]) < 0.0 else Palette.SAND
+			var col := Color(c.r, c.g, c.b, 1.0).darkened(absf(float(p["shade"])))
+			var n := 14
+			var pts := PackedVector2Array()
+			var pos: Vector2 = p["pos"]
+			for i: int in range(n):
+				var a := TAU * float(i) / float(n)
+				pts.append(pos + Vector2(cos(a) * float(p["rx"]), sin(a) * float(p["ry"])))
+			draw_colored_polygon(pts, Color(col.r, col.g, col.b, 0.35))
+		# 草叶簇
+		var blade_color := Palette.GRASS.darkened(0.16)
+		for t: Dictionary in tufts:
+			var pos: Vector2 = t["pos"]
+			for b: Vector2 in t["blades"]:
+				draw_line(pos, pos - b, blade_color, 1.6)
+		# 草→沙软过渡（贴邻沙格一侧的渐隐条）
+		for e: Dictionary in coast_edges:
+			var cell: Vector2i = e["cell"]
+			var dir: Vector2i = e["dir"]
+			var rect := Rect2(Vector2(cell) * g, Vector2(g, g))
+			var band: Rect2 = rect
+			if dir == Vector2i(1, 0):
+				band = Rect2(rect.position + Vector2(g - 14.0, 0.0), Vector2(14.0, g))
+			elif dir == Vector2i(-1, 0):
+				band = Rect2(rect.position, Vector2(14.0, g))
+			elif dir == Vector2i(0, 1):
+				band = Rect2(rect.position + Vector2(0.0, g - 14.0), Vector2(g, 14.0))
+			elif dir == Vector2i(0, -1):
+				band = Rect2(rect.position, Vector2(g, 14.0))
+			draw_rect(band, Color(Palette.SAND.r, Palette.SAND.g, Palette.SAND.b, 0.55))
+		# 沙→水泡沫线
+		for f: Dictionary in foam_edges:
+			var cell: Vector2i = f["cell"]
+			var dir: Vector2i = f["dir"]
+			var rect := Rect2(Vector2(cell) * g, Vector2(g, g))
+			var line_a := rect.position
+			var line_b := rect.position
+			if dir == Vector2i(1, 0):
+				line_a = rect.position + Vector2(g, 2.0)
+				line_b = rect.position + Vector2(g, g - 2.0)
+			elif dir == Vector2i(-1, 0):
+				line_a = rect.position + Vector2(0.0, 2.0)
+				line_b = rect.position + Vector2(0.0, g - 2.0)
+			elif dir == Vector2i(0, 1):
+				line_a = rect.position + Vector2(2.0, g)
+				line_b = rect.position + Vector2(g - 2.0, g)
+			elif dir == Vector2i(0, -1):
+				line_a = rect.position + Vector2(2.0, 0.0)
+				line_b = rect.position + Vector2(g - 2.0, 0.0)
+			draw_line(line_a, line_b, Color(1.0, 1.0, 1.0, 0.5), 3.0)
+			draw_line(line_a, line_b, Color(Palette.WATER.r, Palette.WATER.g, Palette.WATER.b, 0.6), 1.5)

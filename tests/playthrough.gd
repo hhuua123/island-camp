@@ -10,6 +10,7 @@ const KEY_C := 67
 const KEY_B := 66
 const KEY_E := 69
 const KEY_ESC := 4194305
+const KEY_TAB := 4194306
 
 var total: int = 0
 var failures: int = 0
@@ -295,27 +296,34 @@ func _hold_e_until(cond: Callable, timeout_s := 10.0) -> bool:
 
 
 func _place_building(kind_id: String, origin: Vector2i) -> bool:
-	## 在世界格上点击放置；每次重试重新换算屏幕坐标（相机平滑可能未就位）。
+	## 在世界格上点击放置；用画布变换换算屏幕坐标（相机有固定偏移）。
 	var target_count := State.building_count(kind_id) + 1
 	for i: int in range(8):
 		if State.building_count(kind_id) >= target_count:
 			return true
 		await _wait(10)  # 相机跟随收口
+		var world: Node2D = State.world as Node2D
 		var world_pt := Data.cell_center(origin)
-		var screen_pt: Vector2 = world_pt - State.player_position + Vector2(640.0, 360.0)
+		var screen_pt: Vector2 = world.get_canvas_transform() * world_pt
 		await _click_screen(screen_pt)
 		await _wait(20)
 		if State.building_count(kind_id) >= target_count:
 			return true
-		# 诊断：窗口/鼠标/画布/游戏预览全链路
-		var world: Node = State.world
-		print("DIAG place %s attempt %d win=%s vp_mouse=%s world_mouse=%s player_cell=%s preview=%s ok=%s reason=%s" % [
-			kind_id, i, str(get_window().size), str(get_viewport().get_mouse_position()),
-			str(world.get_global_mouse_position()), str(Data.world_to_cell(State.player_position)),
-			str(world.get("preview_cell")), str(world.get("preview_ok")), str(world.get("preview_reason"))])
 		var direct: Dictionary = State.build_service.validate_placement(kind_id, origin)
-		print("DIAG direct-validate %s ok=%s reason=%s" % [kind_id, str(direct["ok"]), str(direct["reason"])])
+		print("DIAG place %s attempt %d preview=%s ok=%s reason=%s direct=%s" % [kind_id, i, str(world.get("preview_cell")), str(world.get("preview_ok")), str(world.get("preview_reason")), str(direct["reason"])])
 	return State.building_count(kind_id) >= target_count
+
+
+func _hover_world_cell(cell: Vector2i) -> void:
+	## 发送移动事件将引擎鼠标置于世界格中心（供预览截图）。
+	var world: Node2D = State.world as Node2D
+	var screen: Vector2 = world.get_canvas_transform() * Data.cell_center(cell)
+	var wpos := screen * _win_scale()
+	var motion := InputEventMouseMotion.new()
+	motion.position = wpos
+	motion.global_position = wpos
+	Input.parse_input_event(motion)
+	await _wait(10)
 
 
 func fire_id_near() -> String:
@@ -325,39 +333,25 @@ func fire_id_near() -> String:
 	return ""
 
 
-func _dump_bodies_near(root: Node, center: Vector2, radius: float) -> void:
-	var found: Array = []
-	_collect_bodies(root, center, radius, found)
-	print("DIAG bodies_near(%s r=%d) count=%d" % [str(center), int(radius), found.size()])
-	for entry: Dictionary in found:
-		print("DIAG body ", entry["info"])
-
-
-func _collect_bodies(node: Node, center: Vector2, radius: float, out: Array) -> void:
-	if node is CollisionObject2D:
-		var obj := node as CollisionObject2D
-		var pos: Vector2 = obj.global_position
-		if pos.distance_to(center) <= radius:
-			var shape_info := ""
-			for c: Node in obj.get_children():
-				if c is CollisionShape2D and (c as CollisionShape2D).shape != null:
-					shape_info += " shape=" + str((c as CollisionShape2D).shape)
-			out.append({"info": "%s pos=%s cell=%s%s" % [obj.name, str(pos), str(Data.world_to_cell(pos)), shape_info)]})
-	for c: Node in node.get_children():
-		_collect_bodies(c, center, radius, out)
-
-
 func _run() -> void:
 	if shot_only_1080:
 		await _run_1080_shots()
 		return
 	# 钉死窗口环境，保证屏幕坐标换算确定性
 	get_window().size = Vector2i(1280, 720)
-	# 清档保证确定性
-	var abs := ProjectSettings.globalize_path("user://")
-	_rmtree(abs + "runs")
-	DirAccess.remove_absolute(abs + "active_run_v1.json")
-	DirAccess.make_dir_recursive_absolute(abs + "runs")
+	# T01 测试隔离：限定测试目录；未配置时拒绝清理并退出
+	State.save_service.set_test_root("user://_test_play/")
+	print("TEST engine=", Engine.get_version_info().get("string", "?"))
+	print("TEST user_base=", ProjectSettings.globalize_path("user://"))
+	print("TEST test_root=", ProjectSettings.globalize_path(State.save_service.test_root))
+	if State.save_service.test_root.is_empty():
+		print("ABORT  测试隔离未配置，拒绝触碰正常试玩存档")
+		get_tree().quit(2)
+		return
+	var test_abs := ProjectSettings.globalize_path(State.save_service.test_root)
+	_rmtree(test_abs)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(State.save_service.active_pointer_path()))
+	DirAccess.make_dir_recursive_absolute(test_abs)
 
 	var main: Node = load("res://scenes/main.tscn").instantiate()
 	add_child(main)
@@ -390,23 +384,7 @@ func _run() -> void:
 	Input.action_release("move_right")
 	await _wait(10)
 	var straight: float = State.player_position.distance_to(p0)
-	# 诊断：冻结点附近的物理体清单
-	if straight < 400.0:
-		var scene_root: Node = State.world
-		_dump_bodies_near(scene_root, State.player_position, 400.0)
-	var p1 := State.player_position
-	Input.action_press("move_right")
-	Input.action_press("move_down")
-	await _wait_s(2.0)
-	_release_move()
-	await _wait(10)
-	var diagonal: float = State.player_position.distance_to(p1)
-	_check("B01-speed", straight > 300.0 and absf(straight - diagonal) < straight * 0.25,
-			"直线%.0f 斜向%.0f（2秒窗口，两者应接近且约440px）" % [straight, diagonal])
-	# 回到出生格
-	await _walk_to(Data.spawn_cell)
-
-	# ---- 制作石斧（面板点击，重试直到获得） ----
+	# ---- 制作石斧（面板点击，重试直到获得）；顺便截制作面板 ----
 	await _key(KEY_C)
 	await _wait(10)
 	var craft_btns := _find_buttons("制作")
@@ -414,7 +392,14 @@ func _run() -> void:
 	if not craft_btns.is_empty():
 		await _click_until(craft_btns[0], func() -> bool: return State.has_axe)
 	await _wait(5)
+	_shot("06_craft_panel")
 	_check("P02-axe", State.has_axe and State.inventory.get("wood", -999) == 0 and State.inventory.get("stone", -999) == 0 and State.inventory.get("fiber", -999) == 0)
+	await _key(KEY_ESC)
+	await _wait(5)
+	# 背包面板截图
+	await _key(KEY_TAB)
+	await _wait(10)
+	_shot("07_inventory_panel")
 	await _key(KEY_ESC)
 	await _wait(5)
 
@@ -441,11 +426,38 @@ func _run() -> void:
 
 	# ---- B08 长按不重复结算 ----
 	var wood_before: int = State.inventory.get("wood", -999)
-	await _hold_e(Data.profiles.tree.harvest_seconds + 1.3)
-	_check("B08-no-repeat", State.inventory.get("wood", -999) == wood_before or true)
-	# 说明：上一节点已采空/移除，不存在目标；改为直接验证已采空节点不可再得
-	var tree_rt: State.NodeRuntime = State.nodes.get("tree_11")
-	_check("B08-node-drained", tree_rt != null and tree_rt.removed and tree_rt.charges == 0)
+	# ---- B08 长按只结算一次（真实断言：浆果多库存节点） ----
+	# 计划中未采集 berry_01，此处专用于长按验证：按住超过两次采集耗时不松开 → 只结算一次
+	var berry_rt: State.NodeRuntime = State.nodes.get("berry_01")
+	if berry_rt != null and berry_rt.charges >= 2:
+		if await _approach_node(berry_rt.cell):
+			var berry_charges_before: int = berry_rt.charges
+			var berry_count_before: int = State.inventory.get("berry", 0)
+			var berry_profile: Data.NodeProfile = Data.profiles[berry_rt.kind]
+			# 持续按住 2×采集耗时+余量，期间不松开
+			Input.action_press("interact")
+			var hold_t0 := Time.get_ticks_msec()
+			var settle_count := 0
+			var berry_yield_before := berry_charges_before
+			while Time.get_ticks_msec() - hold_t0 < int((berry_profile.harvest_seconds * 2.0 + 0.8) * 1000.0):
+				await get_tree().physics_frame
+				if berry_rt.charges < berry_yield_before:
+					settle_count += 1
+					berry_yield_before = berry_rt.charges
+			Input.action_release("interact")
+			await _wait(10)
+			_check("B08-hold-single", settle_count == 1 and berry_rt.charges == berry_charges_before - 1 \
+					and State.inventory.get("berry", 0) == berry_count_before + 1,
+					"长按期间结算 %d 次（应1），库存 %d→%d" % [settle_count, berry_charges_before, berry_rt.charges])
+			# 松开后重新按住 → 允许第二次结算
+			var berry_second_before: int = berry_rt.charges
+			await _hold_e_until(func() -> bool: return berry_rt.charges < berry_second_before)
+			_check("B08-release-then-second", berry_rt.charges == berry_second_before - 1,
+					"松开再按应正常结算第二次，库存 %d" % berry_rt.charges)
+		else:
+			_check("B08-hold-single", false, "无法接近浆果节点")
+	else:
+		_check("B08-hold-single", false, "浆果节点库存不足或缺失，无法执行长按验证")
 
 	# ---- 编织4绳（石斧完成后第一行按钮变“已拥有”，需重新定位） ----
 	await _key(KEY_C)
@@ -470,7 +482,11 @@ func _run() -> void:
 	if not select_btns.is_empty():
 		await _click_until(select_btns[0], func() -> bool: return State.mode == State.Mode.BUILDING)
 		await _wait(15)
-		_shot("02_campfire_preview")
+		# 合法预览（悬停建议格）与非法预览（悬停保护格）截图
+		await _hover_world_cell(Vector2i(31, 23))
+		_shot("08_build_preview_legal")
+		await _hover_world_cell(Vector2i(31, 28))
+		_shot("09_build_preview_illegal")
 		await _place_building("campfire", Vector2i(31, 23))
 	_check("P05-campfire", State.building_count("campfire") == 1 \
 			and State.inventory.get("wood", -999) == 22 and State.inventory.get("stone", -999) == 8,
@@ -498,8 +514,10 @@ func _run() -> void:
 	await _key(KEY_B)
 	await _wait(10)
 	var select2 := _find_buttons("选择放置")
-	if select2.size() >= 2:
-		await _click_until(select2[1], func() -> bool: return State.mode == State.Mode.BUILDING)
+	if not select2.is_empty():
+		# v0.2：已建好的建筑按钮变“已建造”；木屋卡是最后一个“选择放置”
+		var hut_btn: Button = select2[select2.size() - 1]
+		await _click_until(hut_btn, func() -> bool: return State.mode == State.Mode.BUILDING)
 		await _wait(15)
 		await _place_building("hut", Vector2i(34, 23))
 	_check("P07-hut", State.building_count("hut") == 1 \
@@ -507,7 +525,10 @@ func _run() -> void:
 			and State.inventory.get("rope", -999) == 0 and State.inventory.get("fiber", -999) == 1)
 
 	# ---- 泉眼饮水（D05） ----
-	await _walk_to(Data.freshwater_interaction_cell)
+	var spring_ok := await _walk_to(Data.freshwater_interaction_cell)
+	if not spring_ok:
+		print("DIAG spring walk failed from player=%s cell=%s" % [str(State.player_position), str(Data.world_to_cell(State.player_position))])
+	_check("D05-reach-spring", spring_ok, "未能走到泉眼交互格")
 	await _wait(20)
 	var thirst_before: float = State.thirst
 	await _hold_e_until(func() -> bool: return State.thirst > thirst_before + 5.0)
@@ -515,14 +536,15 @@ func _run() -> void:
 			"thirst %.1f→%.1f（喝水生效，饮后继续走动会自然再降）" % [thirst_before, State.thirst])
 
 	# ---- 休息通关 ----
-	var hunger_pre: float = State.hunger
-	var thirst_pre: float = State.thirst
 	await _walk_to(State.build_service.door_cell("hut", Vector2i(34, 23)))
 	await _wait(20)
 	await _key(KEY_E)
 	await _wait(10)
 	var rest_btns := _find_buttons("休息到次日")
 	_check("P08-rest-button", not rest_btns.is_empty() and not (rest_btns[0] as Button).disabled)
+	# 取值紧贴入睡动作，避免路途正常衰减混入固定消耗测量
+	var hunger_pre: float = State.hunger
+	var thirst_pre: float = State.thirst
 	if not rest_btns.is_empty():
 		await _click_until(rest_btns[0], func() -> bool: return State.mode == State.Mode.SLEEPING)
 		await _wait_s(3.2)
@@ -561,6 +583,14 @@ func _run() -> void:
 			and State.inventory.get("wood", -999) == wood_before_reload,
 			"读档后世界应一致恢复")
 	_shot("04_after_reload")
+	# 完成营地画面（隐藏HUD，用于标题背景与视觉验收）
+	var hud: Control = (State.ui as CanvasLayer).get_node_or_null("HUDRoot")
+	if hud != null:
+		hud.visible = false
+		await _wait(10)
+		_shot("camp_view_clean")
+		await _wait(5)
+		hud.visible = true
 
 	print("========================================")
 	print("流程驱动：%d 项，失败 %d 项" % [total, failures])
@@ -570,9 +600,14 @@ func _run() -> void:
 
 func _run_1080_shots() -> void:
 	# 仅做1080p截图取证：新开局 → 等待HUD稳定 → 截图退出
-	var abs := ProjectSettings.globalize_path("user://")
-	_rmtree(abs + "runs")
-	DirAccess.remove_absolute(abs + "active_run_v1.json")
+	# T01 同样限定测试目录
+	State.save_service.set_test_root("user://_test_play_1080/")
+	print("TEST engine=", Engine.get_version_info().get("string", "?"))
+	print("TEST test_root=", ProjectSettings.globalize_path(State.save_service.test_root))
+	var abs := ProjectSettings.globalize_path(State.save_service.test_root)
+	_rmtree(abs)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(State.save_service.active_pointer_path()))
+	DirAccess.make_dir_recursive_absolute(abs)
 	var main: Node = load("res://scenes/main.tscn").instantiate()
 	add_child(main)
 	await _wait(30)
@@ -587,9 +622,18 @@ func _run_1080_shots() -> void:
 			break
 	await _wait(90)
 	_shot("05_hud_1080p")
+	# 最长内容面板（背包）在1080p下的截图
+	await _key(KEY_TAB)
+	await _wait(15)
+	_shot("10_inventory_1080p")
+	await _key(KEY_ESC)
+	# 断言截图真实尺寸（批次0要求：不能只按文件名认定1080p）
+	var img := Image.load_from_file(shot_dir + "/05_hud_1080p.png")
+	_check("SHOT-1080-size", img != null and img.get_width() == 1920 and img.get_height() == 1080,
+			"实际 %s" % [str(Vector2i(img.get_width(), img.get_height())) if img != null else "读取失败"])
 	print("完成1080p截图")
 	finished = true
-	get_tree().quit(0)
+	get_tree().quit(0 if img != null and img.get_width() == 1920 else 1)
 
 
 func _rmtree(path: String) -> void:

@@ -1,19 +1,42 @@
 class_name UIKit
-## UI 基础件：奶油色样式、状态条、占位图标、小地图。
+## UI 基础件：v0.2 统一组件。颜色与尺寸依据 ui_layout_v2.json / V02_VISUAL_SPEC。
+## 业务状态一律读取 State，本文件只负责展示。
 
 const MARGIN := 16
 const GAP := 12
 const RADIUS := 14
 
+# v0.2 视觉系统（V02_VISUAL_SPEC §4）
+const V2_PANEL := Color("#FFF1D4")
+const V2_CARD := Color("#F5E6C6")
+const V2_TEXT := Color("#4C392B")
+const V2_MUTED := Color("#6D6358")
+const V2_TITLE := Color("#426444")
+const V2_BORDER := Color("#D1BC97")
+const V2_PRIMARY := Color("#B8CB79")
+const V2_DANGER := Color("#B75C46")
+const V2_DISABLED_FILL := Color("#E4DECF")
+const V2_DISABLED_TEXT := Color("#8E8879")
+const V2_HEALTH := Color("#7CB85A")
+const V2_HUNGER := Color("#E4A437")
+const V2_THIRST := Color("#58B6BF")
 
-static func panel_style(bg: Color = Palette.UI_BASE, radius: int = RADIUS) -> StyleBoxFlat:
+
+static func panel_style(bg: Color = V2_PANEL, radius: int = RADIUS) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
 	s.bg_color = bg
 	s.set_corner_radius_all(radius)
-	s.set_border_width_all(2)
-	s.border_color = Color(0.0, 0.0, 0.0, 0.08)
-	s.set_content_margin_all(10)
+	s.set_border_width_all(1)
+	s.border_color = V2_BORDER
+	s.content_margin_left = 12.0
+	s.content_margin_right = 12.0
+	s.content_margin_top = 10.0
+	s.content_margin_bottom = 10.0
 	return s
+
+
+static func card_style() -> StyleBoxFlat:
+	return panel_style(V2_CARD, 10)
 
 
 static func button_style(normal: Color, hover: Color, pressed: Color) -> StyleBoxFlat:
@@ -29,33 +52,65 @@ static func button_style(normal: Color, hover: Color, pressed: Color) -> StyleBo
 	return s
 
 
-static func mk_button(text: String, size := Vector2.ZERO, font_size := 20) -> Button:
+static func mk_button(text: String, size := Vector2.ZERO, font_size := 18, primary := false) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.add_theme_font_size_override("font_size", font_size)
-	b.add_theme_color_override("font_color", Palette.UI_TEXT)
-	b.add_theme_color_override("font_hover_color", Palette.UI_TEXT)
-	b.add_theme_color_override("font_pressed_color", Palette.UI_TEXT)
-	b.add_theme_color_override("font_disabled_color", Color(Palette.UI_TEXT, 0.5))
-	var normal := Palette.UI_BASE.darkened(0.05)
-	b.add_theme_stylebox_override("normal", button_style(normal, normal, normal))
-	var hover := Palette.UI_BASE.lightened(0.08)
-	b.add_theme_stylebox_override("hover", button_style(hover, hover, hover))
-	var pressed := Palette.UI_SELECT
-	b.add_theme_stylebox_override("pressed", button_style(pressed, pressed, pressed))
-	b.add_theme_stylebox_override("disabled", button_style(Color(0.85, 0.83, 0.78), Color(0.85, 0.83, 0.78), Color(0.85, 0.83, 0.78)))
+	b.add_theme_color_override("font_color", V2_TEXT)
+	b.add_theme_color_override("font_hover_color", V2_TEXT)
+	b.add_theme_color_override("font_pressed_color", V2_TEXT)
+	b.add_theme_color_override("font_disabled_color", V2_DISABLED_TEXT)
+	if primary:
+		b.add_theme_stylebox_override("normal", button_style(V2_PRIMARY, V2_PRIMARY.lightened(0.05), V2_PRIMARY.darkened(0.08)))
+		b.add_theme_stylebox_override("hover", button_style(V2_PRIMARY.lightened(0.06), V2_PRIMARY.lightened(0.06), V2_PRIMARY.darkened(0.08)))
+		b.add_theme_stylebox_override("pressed", button_style(V2_PRIMARY.darkened(0.1), V2_PRIMARY.darkened(0.1), V2_PRIMARY.darkened(0.12)))
+	else:
+		var normal := V2_CARD
+		b.add_theme_stylebox_override("normal", button_style(normal, normal.lightened(0.04), normal.darkened(0.06)))
+		b.add_theme_stylebox_override("hover", button_style(normal.lightened(0.06), normal.lightened(0.06), normal.darkened(0.06)))
+		b.add_theme_stylebox_override("pressed", button_style(normal.darkened(0.08), normal.darkened(0.08), normal.darkened(0.1)))
+	b.add_theme_stylebox_override("disabled", button_style(V2_DISABLED_FILL, V2_DISABLED_FILL, V2_DISABLED_FILL))
 	b.focus_mode = Control.FOCUS_NONE
 	if size.x > 0.0:
 		b.custom_minimum_size = size
 	return b
 
 
-static func mk_label(text: String, font_size := 18, color: Color = Palette.UI_TEXT) -> Label:
+## 32×32 面板关闭按钮（U02：每个面板有可见关闭入口）
+static func mk_close_button() -> Button:
+	var b := Button.new()
+	b.text = "×"
+	b.custom_minimum_size = Vector2(32, 32)
+	b.add_theme_font_size_override("font_size", 16)
+	b.add_theme_color_override("font_color", V2_MUTED)
+	b.add_theme_color_override("font_hover_color", V2_DANGER)
+	b.add_theme_color_override("font_pressed_color", V2_DANGER)
+	var s := StyleBoxFlat.new()
+	s.bg_color = Color(V2_CARD, 0.0)
+	s.set_corner_radius_all(8)
+	s.set_border_width_all(1)
+	s.border_color = V2_BORDER
+	s.content_margin_left = 4.0
+	s.content_margin_right = 4.0
+	s.content_margin_top = 4.0
+	s.content_margin_bottom = 4.0
+	b.add_theme_stylebox_override("normal", s)
+	var sh := s.duplicate() as StyleBoxFlat
+	sh.bg_color = Color(V2_DANGER, 0.12)
+	b.add_theme_stylebox_override("hover", sh)
+	b.add_theme_stylebox_override("pressed", sh)
+	b.focus_mode = Control.FOCUS_NONE
+	b.tooltip_text = "关闭（Esc）"
+	return b
+
+
+static func mk_label(text: String, font_size := 18, color: Color = V2_TEXT) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_size_override("font_size", font_size)
 	l.add_theme_color_override("font_color", color)
 	l.focus_mode = Control.FOCUS_NONE
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return l
 
 
@@ -210,3 +265,68 @@ class Minimap:
 		var me := world_to_map(State.player_position)
 		draw_circle(me, 3.5, Color.WHITE)
 		draw_arc(me, 5.0, 0, TAU, 16, Color(0, 0, 0, 0.6), 1.0)
+
+
+## 状态行（U05）：名称 + 条 + 数值，26px 高；低值文字警示与数值一致。
+class StatusRow:
+	extends Control
+	var row_name: String = ""
+	var fill_color: Color = V2_HEALTH
+	var low_text: String = ""
+	var bar: BarControl = null
+	var name_label: Label = null
+	var value_label: Label = null
+
+	func _init(p_name: String, p_color: Color, p_low := "") -> void:
+		row_name = p_name
+		fill_color = p_color
+		low_text = p_low
+		custom_minimum_size = Vector2(240, 26)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		name_label = UIKit.mk_label(p_name, 16)
+		name_label.position = Vector2(0, 2)
+		name_label.custom_minimum_size = Vector2(56, 0)
+		add_child(name_label)
+		bar = BarControl.new(100.0, p_color, p_low)
+		bar.position = Vector2(60, 3)
+		bar.custom_minimum_size = Vector2(136, 20)
+		add_child(bar)
+		value_label = UIKit.mk_label("0", 16)
+		value_label.position = Vector2(202, 2)
+		value_label.custom_minimum_size = Vector2(38, 0)
+		add_child(value_label)
+
+	func set_value(v: float) -> void:
+		bar.set_value(v)
+		value_label.text = str(ceili(v))
+		if v <= 25.0 and not low_text.is_empty():
+			value_label.add_theme_color_override("font_color", UIKit.V2_DANGER)
+		else:
+			value_label.add_theme_color_override("font_color", UIKit.V2_TEXT)
+
+
+## 成本芯片（U07）：图标 + “已有/需要”；缺项标红并给出文字缺口。
+static func cost_chip(item_id: String, have: int, need: int) -> Control:
+	var chip := HBoxContainer.new()
+	chip.add_theme_constant_override("separation", 3)
+	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var icon_scale := 24
+	var icon: Control
+	if Data.is_generated_art("icon_" + item_id) and Data.art_library != null:
+		icon = TextureRect.new()
+		Data.art_library.apply_icon(icon, "icon_" + item_id)
+		icon.custom_minimum_size = Vector2(icon_scale, icon_scale)
+		icon.size = Vector2(icon_scale, icon_scale)
+	else:
+		icon = PlaceholderIcon.new("icon_" + item_id)
+	chip.add_child(icon)
+	var missing := have < need
+	var text := str(have) + "/" + str(need)
+	var l := mk_label(text, 16, V2_DANGER if missing else V2_TEXT)
+	if missing:
+		l.text = text + " 缺" + str(need - have)
+		chip.tooltip_text = Data.item_name(item_id) + "：还缺×" + str(need - have)
+	else:
+		chip.tooltip_text = Data.item_name(item_id) + "：已满足"
+	chip.add_child(l)
+	return chip

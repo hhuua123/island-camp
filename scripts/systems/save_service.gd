@@ -4,15 +4,36 @@ extends Node
 
 signal load_feedback(ok: bool, text: String)
 
+## 测试隔离根（v0.2 T01）：非空时所有存档路径移入该子目录，
+## 正常试玩的 user://runs 与活动指针不受任何测试影响。
+var test_root: String = ""
+
+
+func set_test_root(path: String) -> void:
+	test_root = path
+	if not test_root.is_empty():
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(test_root))
+
+
+func _rooted(path: String) -> String:
+	if test_root.is_empty():
+		return path
+	# path 均以 user:// 开头；测试根已含自身前缀，拼接时剥离路径的 user://
+	return test_root + path.substr("user://".length())
+
+
+func active_pointer_path() -> String:
+	return _rooted("user://active_run_v1.json")
+
 
 func _paths(run_id: String) -> Dictionary:
 	var files: Dictionary = Data.save_cfg.get("files", {}) as Dictionary
 	return {
-		"active": "user://active_run_v1.json",
-		"main": ("user://runs/%s/save_v1.json" % run_id),
-		"backup": ("user://runs/%s/save_v1.bak.json" % run_id),
-		"safe": ("user://runs/%s/safe_v1.json" % run_id),
-		"meta": ("user://runs/%s/run_meta_v1.json" % run_id),
+		"active": active_pointer_path(),
+		"main": _rooted("user://runs/%s/save_v1.json" % run_id),
+		"backup": _rooted("user://runs/%s/save_v1.bak.json" % run_id),
+		"safe": _rooted("user://runs/%s/safe_v1.json" % run_id),
+		"meta": _rooted("user://runs/%s/run_meta_v1.json" % run_id),
 	}
 
 
@@ -46,7 +67,7 @@ func serialize(include_player: bool = true) -> Dictionary:
 		inv[item_id] = State.inventory[item_id]
 	return {
 		"save_version": Data.save_version,
-		"map_version": Data.map_version,
+		"map_version": State.run_map_version,
 		"run_id": State.run_id,
 		"player_x": State.player_position.x,
 		"player_y": State.player_position.y,
@@ -73,8 +94,10 @@ func validate_snapshot(s: Dictionary) -> Dictionary:
 		return {"ok": false, "error": "空存档"}
 	if int(s.get("save_version", -1)) != Data.save_version:
 		return {"ok": false, "error": "存档版本不支持（文件为 v%s，本工程需要 v%d），已保留原文件" % [str(s.get("save_version", "?")), Data.save_version]}
-	if int(s.get("map_version", -1)) != Data.map_version:
-		return {"ok": false, "error": "地图版本不支持，已保留原文件"}
+	# v0.2 兼容集合：仅接受本轮改版涉及的地图版本 {1, 2}；不支持热切换或隐式升级
+	var map_v := int(s.get("map_version", -1))
+	if map_v != 1 and map_v != 2:
+		return {"ok": false, "error": "地图版本不支持（文件为 v%s），已保留原文件" % str(s.get("map_version", "?"))}
 	var rid := str(s.get("run_id", ""))
 	if rid.is_empty():
 		return {"ok": false, "error": "存档缺少 run_id"}
@@ -204,9 +227,9 @@ func start_new_run() -> bool:
 # ---- 读取 ----
 
 func read_active_pointer() -> String:
-	if not FileAccess.file_exists(_paths("")["active"]):
+	if not FileAccess.file_exists(active_pointer_path()):
 		return ""
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(_paths("")["active"]))
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(active_pointer_path()))
 	if parsed is Dictionary:
 		return str((parsed as Dictionary).get("active_run", ""))
 	return ""

@@ -45,6 +45,7 @@ var effective_seconds: float = 0.0
 var completed: bool = false
 var ever_completed: bool = false
 var run_id: String = ""
+var run_map_version: int = 1  # v0.2：每轮地图版本；新局=Data.map_version，旧档=快照自带
 var mode: int = Mode.PLAYING
 var player_position: Vector2 = Vector2.ZERO
 var player_facing: String = "down"
@@ -93,6 +94,7 @@ func reset_for_new_game() -> void:
 	completed = false
 	ever_completed = false
 	run_id = ""
+	run_map_version = Data.map_version
 	mode = Mode.PLAYING
 	player_position = Data.cell_center(Data.spawn_cell)
 	player_facing = "down"
@@ -137,6 +139,7 @@ func apply_loaded_snapshot(s: Dictionary) -> bool:
 	effective_seconds = float(s.get("effective_seconds", 0.0))
 	completed = bool(s.get("completed", false))
 	run_id = str(s.get("run_id", run_id))
+	run_map_version = int(s.get("map_version", 1))
 	player_position = Vector2(float(s.get("player_x", 0.0)), float(s.get("player_y", 0.0)))
 	buildings.clear()
 	for b: Dictionary in s.get("buildings", []) as Array:
@@ -262,24 +265,37 @@ func harvest(node_id: String) -> bool:
 	return true
 
 
-func consume_food(item_id: String) -> bool:
-	# 浆果：饱食满拒绝；椰子：两项都满拒绝。
+func can_consume_food(item_id: String) -> Dictionary:
+	## 无副作用的可用性判断：UI按钮状态与消费事务共用同一条件（v0.2 U03）。
 	var def: Data.ItemDef = Data.items.get(item_id)
 	if def == null or def.category != "food":
-		return false
+		return {"ok": false, "reason": "不是食物"}
 	if inventory.get(item_id, 0) <= 0:
-		message.emit("没有" + def.name, "warn")
-		return false
+		return {"ok": false, "reason": "没有" + def.name}
 	var max_h := float(Data.survival.get("max_hunger", 100.0))
 	var max_t := float(Data.survival.get("max_thirst", 100.0))
 	if def.effect_hunger > 0 and def.effect_thirst > 0:
 		if hunger >= max_h and thirst >= max_t:
-			message.emit("饱食与饮水都已满，无需食用", "warn")
-			return false
+			return {"ok": false, "reason": "饱食和饮水都已满"}
 	elif def.effect_hunger > 0:
 		if hunger >= max_h:
-			message.emit("饱食已满，无需食用", "warn")
-			return false
+			return {"ok": false, "reason": "饱食已满"}
+	return {"ok": true, "reason": ""}
+
+
+func consume_food(item_id: String) -> bool:
+	# 浆果：饱食满拒绝；椰子：两项都满拒绝。提交端保留完整校验。
+	var def: Data.ItemDef = Data.items.get(item_id)
+	if def == null or def.category != "food":
+		return false
+	var check := can_consume_food(item_id)
+	if not check["ok"]:
+		message.emit(str(check["reason"]), "warn")
+		return false
+	if inventory.get(item_id, 0) <= 0:
+		return false
+	var max_h := float(Data.survival.get("max_hunger", 100.0))
+	var max_t := float(Data.survival.get("max_thirst", 100.0))
 	inventory[item_id] = inventory.get(item_id, 0) - 1
 	hunger = minf(max_h, hunger + float(def.effect_hunger))
 	thirst = minf(max_t, thirst + float(def.effect_thirst))
