@@ -46,6 +46,10 @@ func _ready() -> void:
 	for seed_text: String in seeds:
 		_test_seed(seed_text)
 
+	# 拓扑性质检查（每10个种子抽检一次）
+	for i: int in range(0, seeds.size(), 10):
+		_test_seed_topology(seeds[i])
+
 	# 复现性测试（空种子自动随机→不做复现断言）
 	_test_reproducibility("repro_test_1")
 	_test_reproducibility("荒岛")
@@ -130,3 +134,41 @@ func _test_seed_difference() -> void:
 			diff_count += 1
 	_check("different_seeds_produce_different_terrain",
 			diff_count > 100, "地形差异格数 %d（应>100）" % diff_count)
+
+
+func _test_seed_topology(seed_text: String) -> void:
+	## v0.3.1拓扑性质：主岛单连通、无内海洞、湖泊封闭、出生到港湾可达
+	var gen := WorldGenerator.new()
+	if not gen.generate_from_seed(seed_text):
+		return  # 生成失败已在基础测试中报告
+	var land_mask := gen._land_mask()
+	var groups := gen._components(land_mask)
+	_check("topo[%s]_single_land" % seed_text, groups.size() == 1,
+			"陆地分量 %d（应1）" % groups.size())
+	# 内海洞：非外海海水格数应为0（湖除外）
+	var sea_mask := gen._type_mask(WorldGenerator.Terrain.SEA)
+	var sea_groups := gen._components(sea_mask)
+	_check("topo[%s]_single_ocean" % seed_text, sea_groups.size() <= 1,
+			"海水分量 %d（应≤1，>1表示有内海洞）" % sea_groups.size())
+	# 湖泊面积
+	_check("topo[%s]_lake_size" % seed_text, gen.lake_cells.size() >= WorldGenerator.LAKE_MIN,
+			"湖泊 %d < %d" % [gen.lake_cells.size(), WorldGenerator.LAKE_MIN])
+	# 湖泊封闭：最近湖格到最近海格距离 >= 6
+	var min_sea_dist := 99999
+	for lc: Vector2i in gen.lake_cells:
+		var d: int = gen.coast_distance[gen._index(lc)]
+		if d < min_sea_dist:
+			min_sea_dist = d
+	_check("topo[%s]_lake_isolated" % seed_text, min_sea_dist >= 6,
+			"湖泊到海距离 %d < 6" % min_sea_dist)
+	# 出生到港湾步行路径
+	if gen.bay_cell.x >= 0:
+		var path := gen._distances([gen.spawn_cell], true)
+		var bay_steps: int = path[gen._index(gen.bay_cell)]
+		_check("topo[%s]_spawn_to_bay" % seed_text, bay_steps >= 0,
+				"港湾步数 %d（<0不可达）" % bay_steps)
+	# 出生到湖岸
+	if gen.lake_shore_distance[gen._index(gen.spawn_cell)] >= 0:
+		_check("topo[%s]_spawn_to_lake" % seed_text, true)
+	else:
+		_check("topo[%s]_spawn_to_lake" % seed_text, false, "出生到湖岸不可达")
