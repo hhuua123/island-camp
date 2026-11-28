@@ -81,7 +81,9 @@ func get_terrain_at(world_cell: Vector2i) -> int:
 
 
 func is_land(cell: Vector2i) -> bool:
-	return get_terrain_at(cell) == 1 or get_terrain_at(cell) == 2 or get_terrain_at(cell) == 3
+	if generator == null or not generator._inside(cell):
+		return false
+	return generator.is_land(cell)
 
 
 func is_buildable(cell: Vector2i) -> bool:

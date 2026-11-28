@@ -36,9 +36,10 @@ func _ready() -> void:
 	ysort.name = "YSort"
 	ysort.y_sort_enabled = true
 	add_child(ysort)
-	# W06/v0.2：地面装饰层——低对比色块、稀疏草叶与岸线柔化（无碰撞、不伪装资源）
+	# W06/v0.3.1：地面装饰层——统一查当前地形（不再用旧Data椭圆）
 	var decor := GroundDecor.new()
 	decor.name = "GroundDecor"
+	decor.world = self
 	add_child(decor)
 	float_root = Node2D.new()
 	float_root.name = "FloatRoot"
@@ -481,6 +482,7 @@ func wiggle_node(instance_id: String) -> void:
 
 
 ## 地面装饰（v0.2 W06）：确定性随机、低对比色块、稀疏草叶、岸线柔化。
+## v0.3.1修复：所有地形查询统一走 _terrain_at（沙盒/旧Demo双路径）。
 ## 不参与碰撞、不新增资源；固定种子保证读档后画面一致。
 class GroundDecor:
 	extends Node2D
@@ -488,49 +490,62 @@ class GroundDecor:
 	var tufts: Array[Dictionary] = []
 	var coast_edges: Array[Dictionary] = []
 	var foam_edges: Array[Dictionary] = []
+	var world: Node = null  # 引用 world.gd 以调用 _terrain_at
 
 	func _init() -> void:
 		z_index = 0
+
+	func _ready() -> void:
+		_generate()
+
+	func _terrain_at(cell: Vector2i) -> int:
+		## 统一查询：沙盒走生成器，旧Demo走椭圆
+		if world != null:
+			return world.call("_terrain_at", cell)
+		return 2  # 无引用时视为水
+
+	func _is_land(cell: Vector2i) -> bool:
+		var t := _terrain_at(cell)
+		return t == 0 or t == 1 or t == 4  # 草/沙/岩
+
+	func _generate() -> void:
 		var rng := RandomNumberGenerator.new()
 		rng.seed = 20261128
 		var clear := Rect2i(27, 23, 10, 8)
 		for y: int in range(Data.map_cells.y):
 			for x: int in range(Data.map_cells.x):
 				var cell := Vector2i(x, y)
-				if Data.terrain_at(cell) != Data.Terrain.GRASS:
+				if not _is_land(cell):
 					continue
 				var center := Data.cell_center(cell)
 				var in_clear := clear.has_point(cell)
-				# 低对比明暗色块（树荫/光照方向），核心空地大幅减少
 				if rng.randf() < (0.05 if in_clear else 0.45):
 					var shade := rng.randf_range(0.045, 0.10) * (1.0 if rng.randf() < 0.5 else -1.0)
 					patches.append({"pos": center + Vector2(rng.randf_range(-18, 18), rng.randf_range(-18, 18)),
 						"rx": rng.randf_range(22.0, 52.0), "ry": rng.randf_range(14.0, 34.0), "shade": shade})
-				# 稀疏草叶簇
 				if rng.randf() < (0.02 if in_clear else 0.22):
 					var n_blades := rng.randi_range(3, 5)
 					var blades: Array = []
 					for i: int in range(n_blades):
 						blades.append(Vector2(rng.randf_range(-9, 9), rng.randf_range(2, 8)))
 					tufts.append({"pos": center + Vector2(rng.randf_range(-22, 22), rng.randf_range(-22, 22)), "blades": blades})
-		# 岸线柔化：草地邻沙 → 软沙过渡；沙地邻水 → 浅色泡沫线
+		# 岸线柔化：基于当前地形查询（不再用旧Data.terrain_at）
 		for y: int in range(Data.map_cells.y):
 			for x: int in range(Data.map_cells.x):
 				var cell := Vector2i(x, y)
-				var t := Data.terrain_at(cell)
+				var t := _terrain_at(cell)
 				for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 					var nb := cell + d
-					if not Data.in_map(nb):
+					if nb.x < 0 or nb.y < 0 or nb.x >= Data.map_cells.x or nb.y >= Data.map_cells.y:
 						continue
-					var nt := Data.terrain_at(nb)
-					if t == Data.Terrain.GRASS and nt == Data.Terrain.SAND:
+					var nt := _terrain_at(nb)
+					if t == 0 and nt == 1:  # 草邻沙 → 软过渡
 						coast_edges.append({"cell": cell, "dir": d})
-					elif t == Data.Terrain.SAND and nt == Data.Terrain.WATER:
+					elif t == 1 and nt == 2:  # 沙邻海 → 泡沫线
 						foam_edges.append({"cell": cell, "dir": d})
 
 	func _draw() -> void:
 		var g := float(Data.grid_px)
-		# 低对比色块
 		for p: Dictionary in patches:
 			var c: Color = Palette.GRASS if float(p["shade"]) < 0.0 else Palette.SAND
 			var col := Color(c.r, c.g, c.b, 1.0).darkened(absf(float(p["shade"])))
@@ -541,13 +556,11 @@ class GroundDecor:
 				var a := TAU * float(i) / float(n)
 				pts.append(pos + Vector2(cos(a) * float(p["rx"]), sin(a) * float(p["ry"])))
 			draw_colored_polygon(pts, Color(col.r, col.g, col.b, 0.35))
-		# 草叶簇
 		var blade_color := Palette.GRASS.darkened(0.16)
 		for t: Dictionary in tufts:
 			var pos: Vector2 = t["pos"]
 			for b: Vector2 in t["blades"]:
 				draw_line(pos, pos - b, blade_color, 1.6)
-		# 草→沙软过渡（贴邻沙格一侧的渐隐条）
 		for e: Dictionary in coast_edges:
 			var cell: Vector2i = e["cell"]
 			var dir: Vector2i = e["dir"]
@@ -562,7 +575,6 @@ class GroundDecor:
 			elif dir == Vector2i(0, -1):
 				band = Rect2(rect.position, Vector2(g, 14.0))
 			draw_rect(band, Color(Palette.SAND.r, Palette.SAND.g, Palette.SAND.b, 0.55))
-		# 沙→水泡沫线
 		for f: Dictionary in foam_edges:
 			var cell: Vector2i = f["cell"]
 			var dir: Vector2i = f["dir"]

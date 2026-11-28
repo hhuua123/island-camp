@@ -166,6 +166,7 @@ func _build_hud() -> void:
 	day_label.custom_minimum_size = Vector2(0, 28)
 	tv.add_child(day_label)
 	minimap = UIKit.Minimap.new()
+	minimap.world = State.world
 	tv.add_child(minimap)
 	hud_root.add_child(tc)
 

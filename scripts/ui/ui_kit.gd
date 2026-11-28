@@ -218,56 +218,64 @@ static func building_thumb(asset_id: String, thumb_size := Vector2(84, 84)) -> C
 	return PlaceholderIcon.new("icon_" + asset_id)
 
 
-## 简化小地图：静态岛屿底图 + 每帧人物/泉眼/建筑标记。
+## 简化小地图 v0.3.1：按当前地形查询绘制，使用真实世界尺寸统一投影。
 class Minimap:
 	extends Control
-	var terrain_tex: ImageTexture
-	var map_scale := Vector2(2.5, 2.5)
+	var terrain_tex: ImageTexture = null
+	var world: Node = null
 
 	func _init() -> void:
 		custom_minimum_size = Vector2(160, 120)
-		var img := Image.create(160, 120, false, Image.FORMAT_RGBA8)
-		for y: int in range(Data.map_cells.y):
-			for x: int in range(Data.map_cells.x):
-				var t: Data.Terrain = Data.terrain_at(Vector2i(x, y))
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _ready() -> void:
+		_build_terrain_texture()
+
+	func _terrain_at(cell: Vector2i) -> int:
+		if world != null:
+			return world.call("_terrain_at", cell)
+		return 2
+
+	func _build_terrain_texture() -> void:
+		var map_w: int = Data.map_cells.x
+		var map_h: int = Data.map_cells.y
+		var w := int(custom_minimum_size.x)
+		var h := int(custom_minimum_size.y)
+		var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+		for py: int in range(h):
+			for px: int in range(w):
+				var cell := Vector2i(int(float(px) / float(w) * float(map_w)), int(float(py) / float(h) * float(map_h)))
+				var t := _terrain_at(cell)
 				var col := Palette.WATER
-				if t == Data.Terrain.GRASS:
+				if t == 0:
 					col = Palette.GRASS
-				elif t == Data.Terrain.SAND:
+				elif t == 1:
 					col = Palette.SAND
-				var px := int(floor(float(x) * map_scale.x))
-				var py := int(floor(float(y) * map_scale.y))
-				for dy: int in range(3):
-					for dx: int in range(3):
-						if px + dx < 160 and py + dy < 120:
-							img.set_pixel(px + dx, py + dy, col)
+				elif t == 3:
+					col = Color("#6BC8E8")
+				elif t == 4:
+					col = Palette.STONE
+				img.set_pixel(px, py, col)
 		terrain_tex = ImageTexture.create_from_image(img)
 
 	func _process(_d: float) -> void:
 		queue_redraw()
 
 	func world_to_map(p: Vector2) -> Vector2:
-		return p / float(Data.grid_px) * map_scale
+		var map_w: int = Data.map_cells.x
+		var map_h: int = Data.map_cells.y
+		return Vector2(p.x / float(Data.grid_px) / float(map_w) * custom_minimum_size.x,
+				p.y / float(Data.grid_px) / float(map_h) * custom_minimum_size.y)
 
 	func _draw() -> void:
-		draw_texture_rect(terrain_tex, Rect2(Vector2.ZERO, size), false)
-		# 营地区
-		var zone := Rect2(Vector2(Data.camp_zone.position) * map_scale, Vector2(Data.camp_zone.size) * map_scale)
-		draw_rect(zone, Color(1, 1, 1, 0.35), false, 1.0)
-		# 泉眼
-		var spring := world_to_map(Data.cell_center(Data.freshwater_cell))
-		draw_circle(spring, 3.0, Color("#3AA6DD"))
-		# 建筑
+		if terrain_tex != null:
+			draw_texture_rect(terrain_tex, Rect2(Vector2.ZERO, custom_minimum_size), false)
 		for b: State.BuildingRuntime in State.buildings:
 			var p := world_to_map(Data.building_center_world(b.kind, b.origin))
 			draw_circle(p, 3.0, Palette.UI_SELECT if not b.lit else Palette.FLAME)
-		# 人物
 		var me := world_to_map(State.player_position)
 		draw_circle(me, 3.5, Color.WHITE)
-		draw_arc(me, 5.0, 0, TAU, 16, Color(0, 0, 0, 0.6), 1.0)
-
-
-## 状态行（U05）：名称 + 条 + 数值，26px 高；低值文字警示与数值一致。
+		draw_arc(me, 5.0, 0, TAU, 16, Color(0, 0, 0, 0.6), 1.0)## 状态行（U05）：名称 + 条 + 数值，26px 高；低值文字警示与数值一致。
 class StatusRow:
 	extends Control
 	var row_name: String = ""

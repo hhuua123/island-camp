@@ -46,10 +46,11 @@ func _ready() -> void:
 	for seed_text: String in seeds:
 		_test_seed(seed_text)
 
-	# 复现性测试
+	# 复现性测试（空种子自动随机→不做复现断言）
 	_test_reproducibility("repro_test_1")
-	_test_reproducibility("荒岛求生")
-	_test_reproducibility("")
+	_test_reproducibility("荒岛")
+	_test_reproducibility("12345")
+	_test_reproducibility("island")
 
 	# 不同种子差异
 	_test_seed_difference()
