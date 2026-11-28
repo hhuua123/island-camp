@@ -93,16 +93,34 @@ func _select_target() -> void:
 					best_kind = KIND_BUILDING
 					best_id = b.instance_id
 					best_anchor = anchor
-	# 泉眼（按交互格检查）
-	var spring_anchor := Data.cell_center(Data.freshwater_interaction_cell)
-	var spring_dist := State.player_position.distance_to(spring_anchor)
-	if spring_dist <= best_dist:
-		if not State.world.segment_blocked_by_solids(State.player_position, spring_anchor, ""):
-			if spring_dist < best_dist or (absf(spring_dist - best_dist) < 0.001 and best_id.is_empty()):
-				best_dist = spring_dist
-				best_kind = KIND_SPRING
-				best_id = "spring_01"
-				best_anchor = spring_anchor
+	# 泉眼/湖岸饮水（沙盒用湖岸地形查询，旧模式用固定泉眼）
+	if _is_sandbox_mode():
+		var world: Node = State.world
+		var gen: WorldGenerator = world.get("sandbox_gen") if world != null else null
+		if gen != null:
+			var player_cell := Data.world_to_cell(State.player_position)
+			for d: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+				var shore_cell := player_cell + d
+				if gen.is_freshwater_shore(shore_cell):
+					var anchor := Data.cell_center(shore_cell)
+					var dist := State.player_position.distance_to(anchor)
+					if dist <= best_dist:
+						if not State.world.segment_blocked_by_solids(State.player_position, anchor, ""):
+							best_dist = dist
+							best_kind = KIND_SPRING
+							best_id = "lake_shore"
+							best_anchor = anchor
+					break
+	else:
+		var spring_anchor := Data.cell_center(Data.freshwater_interaction_cell)
+		var spring_dist := State.player_position.distance_to(spring_anchor)
+		if spring_dist <= best_dist:
+			if not State.world.segment_blocked_by_solids(State.player_position, spring_anchor, ""):
+				if spring_dist < best_dist or (absf(spring_dist - best_dist) < 0.001 and best_id.is_empty()):
+					best_dist = spring_dist
+					best_kind = KIND_SPRING
+					best_id = "spring_01"
+					best_anchor = spring_anchor
 	if best_id != target_id:
 		cancel_progress()
 		target_kind = best_kind
@@ -238,3 +256,10 @@ class FloatFeedback:
 			parts.append(Data.item_name(item_id) + "+" + str(profile.yield_items[item_id]))
 		State.world.spawn_float_text(" ".join(parts), Data.cell_center(rt.cell), Color("#FFE9B0"))
 		State.world.wiggle_node(rt.instance_id)
+
+
+func _is_sandbox_mode() -> bool:
+	var main: Node = get_tree().get_first_node_in_group("main_bridge")
+	if main != null:
+		return main.get("is_sandbox_mode") == true
+	return false

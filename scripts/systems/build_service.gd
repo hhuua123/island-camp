@@ -63,25 +63,35 @@ func validate_placement(kind_id: String, origin: Vector2i, ctx: Dictionary = {})
 		return {"ok": false, "reason": "未知建筑"}
 	var buildings_list: Array = ctx.get("buildings", State.buildings)
 	var player_pos: Vector2 = ctx.get("player_pos", State.player_position)
+	var is_sandbox: bool = _is_sandbox_mode()
 
-	# 1. 解锁 / 数量限制 / 材料
+	# 1. 解锁 / 材料
 	for flag: String in def.requires:
 		if flag == "has_axe" and not State.has_axe:
 			return {"ok": false, "reason": "需要先制作石斧"}
 		if flag == "campfire_exists" and building_count("campfire", buildings_list) == 0:
 			return {"ok": false, "reason": ERR_NO_FIRE}
-	if building_count(kind_id, buildings_list) >= def.max_count:
-		return {"ok": false, "reason": ERR_DUPLICATE + def.name}
+	# v0.3：沙盒模式取消全局数量限制（自由扩建据点）
+	if not is_sandbox:
+		if building_count(kind_id, buildings_list) >= def.max_count:
+			return {"ok": false, "reason": ERR_DUPLICATE + def.name}
 	if not State.inventory_service.has_all(def.cost):
 		var missing: Array[String] = State.inventory_service.missing_items(def.cost)
 		return {"ok": false, "reason": ERR_MATERIAL + "：" + " ".join(missing)}
 
-	# 2. 营地区与可走陆地；不触海水、保护格、泉眼或其他实体
+	# 2. 占地合法性
 	for c: Vector2i in footprint_cells(kind_id, origin):
-		if not Data.is_in_camp_zone(c) or not Data.is_land(c):
-			return {"ok": false, "reason": ERR_ZONE}
-		if Data.is_protected(c) or c == Data.freshwater_cell or c == Data.freshwater_interaction_cell:
-			return {"ok": false, "reason": ERR_OCCUPIED}
+		if is_sandbox:
+			# 沙盒：岛上合法陆地即可建
+			var world: Node = State.world
+			var gen: WorldGenerator = world.get("sandbox_gen") if world != null else null
+			if gen == null or not gen.is_buildable(c):
+				return {"ok": false, "reason": "只能建在陆地上"}
+		else:
+			if not Data.is_in_camp_zone(c) or not Data.is_land(c):
+				return {"ok": false, "reason": ERR_ZONE}
+			if Data.is_protected(c) or c == Data.freshwater_cell or c == Data.freshwater_interaction_cell:
+				return {"ok": false, "reason": ERR_OCCUPIED}
 		if is_cell_solid(c, buildings_list):
 			return {"ok": false, "reason": ERR_OCCUPIED}
 
@@ -115,10 +125,61 @@ func validate_placement(kind_id: String, origin: Vector2i, ctx: Dictionary = {})
 		if not has_near_fire:
 			return {"ok": false, "reason": ERR_FIRE_FAR}
 
-	# 6. 临时加入占地后 BFS：玩家仍能到达泉眼交互格、出生格、所有建筑交互格
-	if not _reachable_after_place(kind_id, origin, buildings_list, player_pos, ctx):
-		return {"ok": false, "reason": ERR_BLOCKED}
+	# 6. 临时加入占地后 BFS：沙盒只验当前岛局部通路
+	if is_sandbox:
+		# 沙盒模式：仅验玩家仍可到达新建筑的门口（不再要求走到出生点/泉眼）
+		if not _reachable_after_place_local(kind_id, origin, buildings_list, player_pos):
+			return {"ok": false, "reason": ERR_BLOCKED}
+	else:
+		# 旧模式：全图校验（出生点/泉眼/所有建筑门口）
+		if not _reachable_after_place(kind_id, origin, buildings_list, player_pos, ctx):
+			return {"ok": false, "reason": ERR_BLOCKED}
 	return {"ok": true, "reason": ""}
+
+
+func _reachable_after_place_local(kind_id: String, origin: Vector2i, buildings_list: Array, player_pos: Vector2) -> bool:
+	## 沙盒模式局部通路校验：只确认玩家能走到新建筑门口。
+	var start := Data.world_to_cell(player_pos)
+	var world: Node = State.world
+	var gen: WorldGenerator = world.get("sandbox_gen") if world != null else null
+	if gen == null:
+		return true  # 无生成器时跳过（不应发生）
+	# 获取新建筑门口
+	var door := door_cell(kind_id, origin)
+	# 局部 BFS（限制在岛范围内）
+	var solid := solid_cells(buildings_list)
+	for c: Vector2i in footprint_cells(kind_id, origin):
+		solid[c] = "new"
+	var max_radius := 20  # 局部搜索半径
+	var visited: Dictionary = {start: true}
+	var queue: Array[Vector2i] = [start]
+	var steps := 0
+	while not queue.is_empty() and steps < max_radius * max_radius:
+		var cur: Vector2i = queue.pop_front()
+		steps += 1
+		if cur == door:
+			return true
+		for dir: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var nxt := cur + dir
+			if visited.has(nxt):
+				continue
+			if not gen.is_walkable(nxt):
+				continue
+			if solid.has(nxt):
+				continue
+			# 限制搜索范围
+			if (nxt - start).length() > max_radius:
+				continue
+			visited[nxt] = true
+			queue.append(nxt)
+	return false
+
+
+func _is_sandbox_mode() -> bool:
+	var main: Node = get_tree().get_first_node_in_group("main_bridge")
+	if main != null:
+		return main.get("is_sandbox_mode") == true
+	return false
 
 
 func fire_distance_ok(campfire_center: Vector2, other_center: Vector2, kind_id: String = "hut") -> bool:

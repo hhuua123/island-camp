@@ -252,9 +252,43 @@ func tick(delta: float) -> void:
 func _enter_dead() -> void:
 	if mode == Mode.DEAD:
 		return
+	# v0.3批次3：沙盒模式死亡→当前世界重生（保留建筑/等级/蓝图）
+	if _is_sandbox_mode():
+		_sandbox_respawn()
+		return
 	set_mode(Mode.DEAD)
 	sfx.play("fail")
 	died.emit()
+
+
+func _sandbox_respawn() -> void:
+	## 沙盒死亡重生：保留等级、蓝图、建筑；恢复基础生存值并传回出生/港湾。
+	var main: Node = get_tree().get_first_node_in_group("main_bridge")
+	if main == null or main.get("sandbox_world") == null:
+		return
+	var world_inst: WorldInstance = main.get("sandbox_world")
+	var gen: WorldGenerator = world_inst.generator
+	if gen == null:
+		return
+	# 恢复基础值
+	health = 50.0
+	hunger = 40.0
+	thirst = 40.0
+	# 传回出生点（或港湾）
+	player_position = Vector2(gen.spawn_cell.x + 0.5, gen.spawn_cell.y + 0.5) * float(Data.grid_px)
+	# 保持 mode 为 PLAYING（不是 DEAD）
+	mode = Mode.PLAYING
+	stats_changed.emit()
+	message.emit("你在营地附近醒来，感觉虚弱但还活着。", "warn")
+	sfx.play("fail")
+	notify_transaction("sleep")  # 触发一次保存
+
+
+func _is_sandbox_mode() -> bool:
+	var main: Node = get_tree().get_first_node_in_group("main_bridge")
+	if main != null:
+		return main.get("is_sandbox_mode") == true
+	return false
 
 
 # ---- 事务 ----
@@ -288,6 +322,12 @@ func harvest(node_id: String) -> bool:
 	nodes_changed.emit(node_id)
 	quest_changed.emit()
 	sfx.play("harvest")
+	# v0.3：采集经验
+	var prog: Node = get_node_or_null("../ProgressionService")
+	if prog == null:
+		prog = get_tree().root.get_node_or_null("Main/ProgressionService")
+	if prog != null:
+		prog.call("on_harvest", rt.kind)
 	notify_transaction("harvest")
 	return true
 

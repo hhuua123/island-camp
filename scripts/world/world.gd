@@ -29,7 +29,9 @@ var _last_validate_player_pos: Vector2 = Vector2.ZERO
 func _ready() -> void:
 	State.world = self
 	z_index = 0
+	_determine_mode()
 	_build_terrain()
+	ysort = Node2D.new()
 	ysort = Node2D.new()
 	ysort.name = "YSort"
 	ysort.y_sort_enabled = true
@@ -42,11 +44,12 @@ func _ready() -> void:
 	float_root.name = "FloatRoot"
 	float_root.z_index = 50
 	add_child(float_root)
-	spring_art = PlaceholderArt.new()
-	spring_art.setup("spring")
-	spring_art.position = Data.cell_center(Data.freshwater_cell)
-	# W02：泉眼加入 YSort 层——位于地表之上，且与人物按脚底正确互相遮挡
-	ysort.add_child(spring_art)
+	if not is_sandbox:
+		# 旧模式泉眼；沙盒模式下湖岸本身就是水源
+		spring_art = PlaceholderArt.new()
+		spring_art.setup("spring")
+		spring_art.position = Data.cell_center(Data.freshwater_cell)
+		ysort.add_child(spring_art)
 	_build_night_layer()
 	# W03：预览覆盖层用自身 _draw() 绘制（此前 draw 信号指向 World 方法，绘制归属错误）
 	placement_overlay = PlacementOverlayView.new()
@@ -82,24 +85,27 @@ func _build_terrain() -> void:
 	var src := TileSetAtlasSource.new()
 	src.texture = _make_terrain_atlas()
 	src.texture_region_size = Vector2i(Data.grid_px, Data.grid_px)
+	# 沙盒额外：淡水湖瓦片（atlas第4列）
 	src.create_tile(Vector2i(0, 0))
 	src.create_tile(Vector2i(1, 0))
 	src.create_tile(Vector2i(2, 0))
+	if is_sandbox:
+		src.create_tile(Vector2i(3, 0))
 	ts.add_source(src, 0)
 	tile_layer.tile_set = ts
 	add_child(tile_layer)
 	for y: int in range(Data.map_cells.y):
 		for x: int in range(Data.map_cells.x):
-			var t: Data.Terrain = Data.terrain_at(Vector2i(x, y))
-			var atlas := Vector2i(int(t), 0)
-			tile_layer.set_cell(Vector2i(x, y), 0, atlas)
+			var cell := Vector2i(x, y)
+			var atlas := Vector2i(_terrain_at(cell), 0)
+			tile_layer.set_cell(cell, 0, atlas)
 
 
 func _make_terrain_atlas() -> Texture2D:
-	## 正式地表：三张高分辨率整图（1254×1254）各缩为一张 64×64 瓦片。
-	## 逻辑格子/碰撞/海岸规则仍按 64×64 设计（素材包 GODOT_INTEGRATION §3）。
+	## 正式地表+淡水湖：沙盒模式加第4格（淡水蓝）。
 	var ids: Array[String] = ["terrain_grass", "terrain_sand", "terrain_water"]
-	var atlas := Image.create(192, 64, false, Image.FORMAT_RGBA8)
+	var atlas_width := 256 if is_sandbox else 192
+	var atlas := Image.create(atlas_width, 64, false, Image.FORMAT_RGBA8)
 	var any_loaded := false
 	for i: int in range(ids.size()):
 		if not Data.is_generated_art(ids[i]):
@@ -110,16 +116,24 @@ func _make_terrain_atlas() -> Texture2D:
 		var img := tex.get_image()
 		if img.is_compressed():
 			img.decompress()
-		# 源 PNG 为 RGB8（无alpha通道）；blit_rect 跨格式会静默失败，先统一转 RGBA8
 		img.convert(Image.FORMAT_RGBA8)
 		img.resize(64, 64, Image.INTERPOLATE_LANCZOS)
 		atlas.blit_rect(img, Rect2i(0, 0, 64, 64), Vector2i(i * 64, 0))
 		any_loaded = true
-	# 健全性：任一瓦片中心全透明则回退占位图集
-	var probe_px: Color = atlas.get_pixel(32, 32)
-	if not any_loaded or probe_px.a < 0.01:
-		return PlaceholderArt.make_terrain_texture()
-	return ImageTexture.create_from_image(atlas)
+	# 淡水湖瓦片：用海水色调更清亮
+	if is_sandbox:
+		var lake_img := Image.create(64, 64, false, Image.FORMAT_RGBA8)
+		for y: int in range(64):
+			for x: int in range(64):
+				var c := Palette.WATER.lightened(0.15)
+				lake_img.set_pixel(x, y, c)
+		var lake_tex := ImageTexture.create_from_image(lake_img)
+		if lake_tex != null:
+			atlas.blit_rect(lake_img, Rect2i(0, 0, 64, 64), Vector2i(192, 0))
+			any_loaded = true
+	if any_loaded:
+		return ImageTexture.create_from_image(atlas)
+	return PlaceholderArt.make_terrain_texture()
 
 
 func _build_night_layer() -> void:
@@ -344,8 +358,41 @@ func confirm_current_preview() -> bool:
 
 # ---- 世界查询（交互、移动） ----
 
+var is_sandbox := false
+var sandbox_gen: WorldGenerator = null
+
+
+func _determine_mode() -> void:
+	## v0.3：检查是否沙盒模式，获取生成器引用。
+	var main: Node = get_tree().get_first_node_in_group("main_bridge")
+	if main != null and main.get("is_sandbox_mode") == true and main.get("sandbox_world") != null:
+		is_sandbox = true
+		var world_inst: WorldInstance = main.get("sandbox_world")
+		sandbox_gen = world_inst.generator
+		Data.map_cells = Vector2i(WorldGenerator.ISLAND_SIZE, WorldGenerator.ISLAND_SIZE)
+		print("WORLD sandbox mode: %dx%d cells" % [Data.map_cells.x, Data.map_cells.y])
+
+
+func _terrain_at(cell: Vector2i) -> int:
+	## 统一地形查询：沙盒模式查生成器，旧模式查椭圆。
+	if is_sandbox and sandbox_gen != null:
+		return sandbox_gen.get_terrain_at(cell)
+	# 旧模式：椭圆判定
+	var rx := (float(cell.x) - Data.terrain_center.x) / Data.terrain_radii.x
+	var ry := (float(cell.y) - Data.terrain_center.y) / Data.terrain_radii.y
+	var r2 := rx * rx + ry * ry
+	if r2 <= Data.grass_max_r2:
+		return 0  # GRASS
+	if r2 <= Data.land_max_r2:
+		return 1  # SAND
+	return 2  # WATER
+
+
 func is_land_pos(pos: Vector2) -> bool:
-	return Data.is_land(Data.world_to_cell(pos))
+	var cell := Data.world_to_cell(pos)
+	if is_sandbox and sandbox_gen != null:
+		return sandbox_gen.is_land(cell)
+	return Data.is_land(cell)
 
 
 func segment_blocked_by_solids(from: Vector2, to: Vector2, exclude: String) -> bool:
